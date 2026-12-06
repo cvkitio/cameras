@@ -1,0 +1,136 @@
+{
+ "brand": "MOBOTIX",
+ "oems": [
+  "MOBOTIX MOVE line (Mx-SD1A, Mx-VD2A, Mx-BC2A ...): OEM-sourced cameras with a different firmware/API (VAPIX-like /cgi-bin/... and rtsp://{ip}/h264); treat as separate scheme",
+  "Konica Minolta (parent company) resells MOBOTIX cameras (unverified)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "rtsp_over_http": "RTSP-over-HTTP tunnel on the web server ports (option in Admin Menu > Network Setup > Integration Protocols/RTP)",
+   "mxpeg_http": "MxPEG over HTTP on port 80 (MxMC native)"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "meinsm",
+   "note": "MOBOTIX factory default for Mx6 and MOBOTIX 7 (M73/S74/c71/p71/v71/Q71). Password must be changed on first access to the Admin Menu (Quick Installation wizard). Public access is disabled by default on MOBOTIX 7."
+  },
+  {
+   "user": "admin",
+   "pass": "(per MOVE manual)",
+   "note": "MOBOTIX MOVE cameras use a different firmware; check the MOVE quick install (unverified)."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T on MOBOTIX 7 and Mx6 (firmware 5.x+). ONVIF must be selected as integration protocol (Admin Menu > Network Setup > Integration Protocols: ONVIF, Genetec, RTP, or combinations); ONVIF users are managed separately from standard users.",
+ "rtsp_patterns": [
+  {
+   "stream": "profile",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream/profile{n}",
+   "models": "Mx6 and MOBOTIX 7 (M73, S74, c71, p71, v71, Q71) with 'RTP' integration protocol enabled; n = 0..X, the H.264/MJPEG Media profiles defined in the camera (Default H.264 Profile / Default MJPEG Profile predefined). Standard user account.",
+   "source": "https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream/profile0",
+   "models": "First RTP stream profile (usually the Default H.264 Profile; order depends on configuration, unverified)",
+   "source": "https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf"
+  },
+  {
+   "stream": "onvif",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream/onvif-{token}",
+   "models": "ONVIF integration mode; requires an ONVIF user account; URL normally obtained via ONVIF GetStreamUri",
+   "source": "https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf"
+  },
+  {
+   "stream": "genetec",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream/genetec_video{n}",
+   "models": "Genetec integration mode",
+   "source": "https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf"
+  },
+  {
+   "stream": "legacy",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/mobotix.h264",
+   "models": "Older Mx5/Mx6 firmware with RTSP enabled (Admin Menu > Network Setup > RTP); '/mobotix.mjpeg' for MJPEG (unverified - not found in the vendor manuals retrieved)",
+   "source": "unverified (community knowledge; not in fetched MOBOTIX docs)"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/h264",
+   "models": "MOBOTIX MOVE cameras; also /h264_2, /h264_3, /h264_4, /jpeg, or user-defined /stream1..",
+   "source": "https://www.mobotix.com/sites/default/files/2022-03/Mx_RM_MOVE%20Camera%20Standard%20API%20Specification_V1-00_EN_20220330.pdf"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/h264_2",
+   "models": "MOBOTIX MOVE cameras, second H.264 stream",
+   "source": "https://www.mobotix.com/sites/default/files/2022-03/Mx_RM_MOVE%20Camera%20Standard%20API%20Specification_V1-00_EN_20220330.pdf"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/record/current.jpg",
+   "auth": "basic (camera user with live access; public access off by default)",
+   "models": "Mx5/Mx6/MOBOTIX 7; current image settings, supports HTTP keep-alive",
+   "source": "https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf"
+  },
+  {
+   "url": "http://{ip}/cgi-bin/image.jpg?camera=right&size=640x360&quality=60",
+   "auth": "basic",
+   "models": "Mx5/Mx6/MOBOTIX 7; parameters camera (left/right/both on dual-lens), size, quality; ?help lists options",
+   "source": "https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf"
+  },
+  {
+   "url": "http://{ip}/cgi-bin/jpg/image.cgi",
+   "auth": "basic/digest",
+   "models": "MOBOTIX MOVE cameras",
+   "source": "https://www.mobotix.com/sites/default/files/2022-03/Mx_RM_MOVE%20Camera%20Standard%20API%20Specification_V1-00_EN_20220330.pdf"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "http://{ip}/control/faststream.jpg?stream=full",
+   "models": "Mx5/Mx6/MOBOTIX 7, user access (M-JPEG server push); /cgi-bin/faststream.jpg for guest access; add &html for a viewer page; ?help for parameters (e.g. fps, size)",
+   "source": "https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf"
+  }
+ ],
+ "substream_setup": "MOBOTIX native codec is MxPEG (over HTTP, for MxMC). For cvkit enable standard streaming: Admin Menu > Network Setup > Integration Protocols: select RTP (or ONVIF/Genetec+ONVIF). Then define Media profiles (Admin Menu > ... > Media Service / Video profiles; Default H.264 Profile and Default MJPEG Profile predefined): add an H.264 profile at 640x360 (or 768x432/800x450 on MOBOTIX 7), 10-15 fps, bitrate ~512 kbps, GOP = 1-2x fps, H.264 codec profile Main/High. MOBOTIX 7 supports triple H.264/H.265 streaming. Use rtsp://{ip}:554/stream/profile{n}. RTSP is not active until an integration protocol enabling the RTP server is selected.",
+ "quirks": [
+  "RTSP/RTP server is off until an integration protocol (RTP, ONVIF or Genetec) is enabled; native MxPEG streaming over HTTP is the default.",
+  "If Public Access is granted for the Live right in Group ACLs, RTP streams require no authentication.",
+  "RTSP authentication depends on URL type: /stream/onvif-* needs an ONVIF user, other URLs need a standard user.",
+  "Factory IP: cameras boot as DHCP client with an additional fixed 10.x.x.x address printed on the sticker; zeroconf name mx10-x-y-z.local (mDNS).",
+  "Dual-lens/multi-sensor models (S16/M16/S74/Q71) select the sensor via camera=left|right|both (image.jpg) or via per-sensor profiles.",
+  "MOBOTIX 7 security defaults: forced password change on first access, public access disabled, intrusion detection on, offending IPs blocked (repeated wrong passwords from a discovery tool can get the client IP blocked).",
+  "MOBOTIX MOVE products use an entirely different (OEM) firmware with /h264 RTSP paths and /cgi-bin/jpg/image.cgi."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "MxManagementCenter (MxMC; free, auto-discovers cameras and can change network settings); MOBOTIX HUB for VMS",
+  "mdns/ssdp": "Bonjour/zeroconf: mx10-x-y-z.local derived from factory 10.x address; MxMC uses its own broadcast discovery (unverified protocol)"
+ },
+ "manuals": [
+  {
+   "title": "MOBOTIX Camera Software Manual (Mx6 / IoT cameras) 2020-02-07",
+   "model_family": "Mx6 (M16/S16/D26/Q26/c26/p26/v26) and basis for MOBOTIX 7 software",
+   "url": "https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "MOBOTIX M73 Quick Install / Camera Manual V8.29 (2026-11-03)",
+   "model_family": "MOBOTIX 7 M73",
+   "url": "https://www.mobotix.com/sites/default/files/2026-11/Mx_QI_M73_V8.29_EN_20261103.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://www.mobotix.com/en/manuals",
+  "https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf",
+  "https://www.mobotix.com/sites/default/files/2026-11/Mx_QI_M73_V8.29_EN_20261103.pdf",
+  "https://www.mobotix.com/sites/default/files/2022-03/Mx_RM_MOVE%20Camera%20Standard%20API%20Specification_V1-00_EN_20220330.pdf"
+ ]
+}

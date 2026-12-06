@@ -1,0 +1,70 @@
+{
+ "brand": "Wyze",
+ "oems": [
+  "Xiaofang / Dafang (Ingenic T20/T31 hardware shared with Wyze v2/Pan - community firmware context)",
+  "Atom Cam (Japan, same hardware as Wyze v3 - community)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": null,
+  "https": null,
+  "onvif": null,
+  "other": {
+   "note": "stock firmware streams via TUTK/Gwell P2P only; RTSP only on special Wyze RTSP firmware"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "",
+   "pass": "",
+   "note": "No default. On official RTSP firmware the RTSP username/password is set in the Wyze app (Advanced Settings > RTSP) and the app shows the URL."
+  }
+ ],
+ "onvif": "no",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/live",
+   "models": "Wyze Cam v2 (RTSP FW 4.28.x), Wyze Cam Pan v1 (4.29.x), Wyze Cam v3 (RTSP beta FW 4.61.x), v1 (4.19/4.20.x) - official Wyze RTSP firmware (separate download, not OTA); single stream (HD or SD per app setting) (unverified - vendor article behind Cloudflare challenge; versions from docker-wyze-bridge wiki)",
+   "source": "https://support.wyze.com/hc/en-us/articles/360026245231-Wyze-Cam-RTSP"
+  }
+ ],
+ "snapshot_patterns": [],
+ "mjpeg_patterns": [],
+ "other_patterns": [
+  {
+   "protocol": "rtsp",
+   "stream": "main|sub",
+   "url": "rtsp://{bridge_ip}:8554/{camera-name}",
+   "models": "community docker-wyze-bridge (mrlt8): re-streams Wyze cameras over RTSP/RTMP/HLS/WebRTC via Wyze account + native P2P (no firmware mod); supports v2, v3, v3 Pro, v4, Pan/Pan v2/v3/Pan Pro, Outdoor/v2, Floodlight/v2, Doorbell/v2; not OG/Doorbell Pro/Battery Cam Pro; append -sd style sub-stream per bridge config (community)",
+   "source": "https://github.com/mrlt8/docker-wyze-bridge"
+  },
+  {
+   "protocol": "p2p",
+   "stream": "main|sub",
+   "url": "wyze://{ip}?uid={p2p_id}&enr={enr}&mac={mac}&model={model}&subtype=hd|sd&dtls=true",
+   "models": "go2rtc native Wyze source (v1.9.14+), DTLS-enabled firmware; requires Wyze developer API key once (community/secondary)",
+   "source": "https://github.com/AlexxIT/go2rtc/blob/master/internal/wyze/README.md"
+  }
+ ],
+ "substream_setup": "Stock Wyze cameras offer only HD/SD quality toggles in the app; RTSP firmware exposes one stream at the selected quality. For cvkit: prefer a Wyze Bridge/go2rtc 'sd' stream for detection, or replace firmware (Thingino/wz_mini_hacks, community) for proper main/sub RTSP.",
+ "quirks": [
+  "RTSP is NOT available on current stock firmware; Wyze's RTSP firmware is a separate legacy/beta build for v2, Pan v1 and v3 that lags feature/security updates and is effectively deprecated (no RTSP for v3 Pro, v4, Pan v2/v3, OG, doorbells) (unverified status - vendor page inaccessible).",
+  "Flashing RTSP firmware disables some cloud features (unverified).",
+  "Community alternatives: docker-wyze-bridge (P2P re-stream, needs Wyze account), go2rtc wyze:// source, wz_mini_hacks / Thingino custom firmware for Ingenic-based v2/v3/Pan (Frigate docs mention Thingino) - all community, not vendor-supported.",
+  "Newer Wyze firmware may break P2P remote access for the bridge; LAN mode unaffected (bridge README)."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": false,
+  "vendor_tool": "Wyze app (cloud); bridge enumerates cameras via Wyze cloud API",
+  "mdns/ssdp": "unverified"
+ },
+ "manuals": [],
+ "sources": [
+  "https://support.wyze.com/hc/en-us/articles/360026245231-Wyze-Cam-RTSP (vendor; blocked by Cloudflare challenge, not read)",
+  "https://github.com/mrlt8/docker-wyze-bridge (community)",
+  "https://github.com/mrlt8/docker-wyze-bridge/wiki/Advanced-Option (community)",
+  "https://github.com/AlexxIT/go2rtc/blob/master/internal/wyze/README.md (secondary)",
+  "https://docs.frigate.video/configuration/camera_specific (secondary)"
+ ]
+}

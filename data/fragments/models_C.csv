@@ -1,0 +1,137 @@
+brand,model,stream,url_pattern,protocol,port,source
+Reolink,RLC-510A,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-510A,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-511WA,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-511WA,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-810A,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-810A,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-811A,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-811A,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-823A,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-823A,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,Duo 2 PoE,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,Duo 2 PoE,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,E1 Outdoor Pro,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,E1 Outdoor Pro,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,TrackMix PoE,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,TrackMix PoE,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RP-PCT8MD,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RP-PCT8MD,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-510A,main,rtmp://{ip}/bcs/channel0_main.bcs?channel=0&stream=0&user={user}&password={pass},rtmp,1935,https://support.reolink.com/articles/23528840063769-Introduction-to-Real-Time-Messaging-Protocol-RTMP/
+Reolink,RLC-510A,sub,rtmp://{ip}/bcs/channel0_sub.bcs?channel=0&stream=1&user={user}&password={pass},rtmp,1935,https://support.reolink.com/articles/23528840063769-Introduction-to-Real-Time-Messaging-Protocol-RTMP/
+Reolink,RLC-510A,snapshot,http://{ip}/cgi-bin/api.cgi?cmd=Snap&channel=0&rs={random}&user={user}&password={pass},http-snapshot,80,https://support.reolink.com/articles/360007011233-How-to-Capture-Live-JPEG-Image-of-Reolink-Cameras-via-Web-Browsers/
+Reolink,RLC-811A,main,rtmp://{ip}/bcs/channel0_main.bcs?channel=0&stream=0&user={user}&password={pass},rtmp,1935,https://support.reolink.com/articles/23528840063769-Introduction-to-Real-Time-Messaging-Protocol-RTMP/
+Reolink,RLC-811A,sub,rtmp://{ip}/bcs/channel0_sub.bcs?channel=0&stream=1&user={user}&password={pass},rtmp,1935,https://support.reolink.com/articles/23528840063769-Introduction-to-Real-Time-Messaging-Protocol-RTMP/
+Reolink,RLC-811A,snapshot,http://{ip}/cgi-bin/api.cgi?cmd=Snap&channel=0&rs={random}&user={user}&password={pass},http-snapshot,80,https://support.reolink.com/articles/360007011233-How-to-Capture-Live-JPEG-Image-of-Reolink-Cameras-via-Web-Browsers/
+Reolink,TrackMix PoE (tracking lens),main,rtmp://{ip}/bcs/channel0_autotrack_main.bcs?channel=0&stream=0&user={user}&password={pass},rtmp,1935,https://support.reolink.com/articles/23528840063769-Introduction-to-Real-Time-Messaging-Protocol-RTMP/
+Reolink,RLN8-410 NVR,main,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLN8-410 NVR,sub,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLN16-410 NVR,main,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLN16-410 NVR,sub,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,Home Hub / Home Hub Pro,main,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,Home Hub / Home Hub Pro,sub,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Foscam,FI9961EP,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9961EP,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,D2EP,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,D2EP,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9821P,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9821P,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9826P,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9826P,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9831P,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9831P,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9828P,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9828P,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,G4EP,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,G4EP,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,V5P,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,V5P,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,T8EP,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,T8EP,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,SD4,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,SD4,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9821P,mjpeg,http://{ip}:88/cgi-bin/CGIStream.cgi?cmd=GetMJStream&usr={user}&pwd={pass},http-mjpeg,88,https://www.foscam.com/faqs/view.html?id=128
+Foscam,FI9853EP,mjpeg,http://{ip}:88/cgi-bin/CGIStream.cgi?cmd=GetMJStream&usr={user}&pwd={pass},http-mjpeg,88,https://www.foscam.com/faqs/view.html?id=128
+Foscam,FI8910W (legacy SD),mjpeg,http://{ip}:{port}/videostream.cgi?user={user}&pwd={pass},http-mjpeg,80,https://www.foscam.com/faqs/view.html?id=128
+TP-Link Tapo,Tapo C100,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C100,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C110,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C110,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C120,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C120,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C200,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C200,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C210,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C210,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C220,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C220,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C310,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C310,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C320WS,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C320WS,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C500,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C500,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C510W,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C510W,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C520WS,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C520WS,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo D235 (hardwired),main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo D235 (hardwired),sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C246D,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C246D,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C246D telephoto,main,rtsp://{user}:{pass}@{ip}:554/stream6,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C246D telephoto,sub,rtsp://{user}:{pass}@{ip}:554/stream7,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C840,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C840,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C840 telephoto,main,rtsp://{user}:{pass}@{ip}:554/stream6,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C840 telephoto,sub,rtsp://{user}:{pass}@{ip}:554/stream7,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C200,onvif,http://{ip}:2020/onvif/device_service,onvif,2020,https://www.tp-link.com/us/support/faq/4465/
+TP-Link VIGI,VIGI C230I,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C230I,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C330,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C330,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C340,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C340,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C440,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C440,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540V,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540V,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C340-W,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C340-W,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540-W,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540-W,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540,onvif,http://{ip}:80/onvif/device_service,onvif,80,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI NVR1008H,main,rtsp://{user}:{pass}@{ip}:554/live/{channel}/1/avm,rtsp,554,https://www.tp-link.com/us/support/faq/4677/
+TP-Link VIGI,VIGI NVR1008H,sub,rtsp://{user}:{pass}@{ip}:554/live/{channel}/2/avm,rtsp,554,https://www.tp-link.com/us/support/faq/4677/
+TP-Link VIGI,VIGI NVR1016H,main,rtsp://{user}:{pass}@{ip}:554/live/{channel}/1/avm,rtsp,554,https://www.tp-link.com/us/support/faq/4677/
+TP-Link VIGI,VIGI NVR1016H,sub,rtsp://{user}:{pass}@{ip}:554/live/{channel}/2/avm,rtsp,554,https://www.tp-link.com/us/support/faq/4677/
+Ubiquiti UniFi Protect,G4 Bullet (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G4 Bullet (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G4 Instant (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G4 Instant (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G5 Bullet (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G5 Bullet (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G5 Turret Ultra (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G5 Turret Ultra (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G5 Pro (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G5 Pro (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G6 Bullet (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G6 Bullet (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,AI Pro (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,AI Pro (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G4 Doorbell Pro (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G4 Doorbell Pro (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,any Protect camera,snapshot,https://{ip}/proxy/protect/integration/v1/cameras/{camera_id}/snapshot,http-snapshot,443,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Eufy,Indoor Cam (Solo IndoorCam),main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide
+Eufy,Outdoor Cam (Solo OutdoorCam),main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide
+Eufy,eufyCam 2 / 2 Pro (via HomeBase),main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide
+Eufy,eufyCam 3 / 3C (via HomeBase),main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide
+Eufy,Floodlight Cam 2 Pro,main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide
+Eufy,Garage-Control Cam,main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Does-eufy-Garage-Control-Cam-support-RTSP-NAS
+Wyze,Wyze Cam v2 (RTSP FW 4.28.x),main,rtsp://{user}:{pass}@{ip}:554/live,rtsp,554,https://support.wyze.com/hc/en-us/articles/360026245231-Wyze-Cam-RTSP
+Wyze,Wyze Cam Pan v1 (RTSP FW 4.29.x),main,rtsp://{user}:{pass}@{ip}:554/live,rtsp,554,https://support.wyze.com/hc/en-us/articles/360026245231-Wyze-Cam-RTSP
+Wyze,Wyze Cam v3 (RTSP beta FW 4.61.x),main,rtsp://{user}:{pass}@{ip}:554/live,rtsp,554,https://support.wyze.com/hc/en-us/articles/360026245231-Wyze-Cam-RTSP
+Aqara,"Camera Hub G3 (RTSP option, unverified)",main,rtsp://{user}:{pass}@{ip}:8554/360p,rtsp,8554,https://www.aqara.com/en/product/camera-hub-g3/
+Aqara,"Camera Hub G2H Pro (RTSP option, unverified)",main,rtsp://{user}:{pass}@{ip}:8554/360p,rtsp,8554,https://www.aqara.com/en/product/camera-hub-g2h-pro/

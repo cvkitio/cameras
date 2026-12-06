@@ -1,0 +1,76 @@
+brand,model,stream,url_pattern,protocol,port,source
+Hikvision,DS-2CD2143G2-I,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2047G2-L,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2387G2-LU,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2T87G2-L,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2386G2-IU,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD1043G2-I,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2DE4A425IWG-E,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2143G2-I,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/102,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2047G2-L,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/102,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2387G2-LU,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/102,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2143G2-I,snapshot,http://{ip}/ISAPI/Streaming/channels/101/picture,http-snapshot,80,https://www.hikvision.com/content/dam/hikvision/vn/webinar/Thang3_Hikvision_Tich_Hop_He_Thong_Overview-of-3rd-Party-Integration.pdf
+Hikvision,DS-7608NI-I2/8P,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}01,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
+Hikvision,DS-7616NI-I2/16P,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}01,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
+Hikvision,DS-7608NI-M2,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}01,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
+Hikvision,DS-7608NI-I2/8P,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}02,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
+Hikvision,DS-7616NI-I2/16P,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}02,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
+Hikvision,DS-7608NI-I2/8P,snapshot,http://{ip}/ISAPI/ContentMgmt/StreamingProxy/channels/{channel}01/picture,http-snapshot,80,https://www.hikvision.com/content/dam/hikvision/vn/webinar/Thang3_Hikvision_Tich_Hop_He_Thong_Overview-of-3rd-Party-Integration.pdf
+Annke,C800,main,rtsp://{user}:{pass}@{ip}:{port}/H264/ch1/main/av_stream,rtsp,554,https://docs.frigate.video/configuration/camera_specific
+Dahua,IPC-HDW2441T-S,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,IPC-HFW2441S-S,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,IPC-HDW3849H-AS-PV,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,IPC-HDW5442TM-AS,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,IPC-K42,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,IPC-HDW2441T-S,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,https://dahuawiki.com/Remote_Access/RTSP_via_VLC
+Dahua,IPC-HFW2441S-S,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,https://dahuawiki.com/Remote_Access/RTSP_via_VLC
+Dahua,IPC-HDW3849H-AS-PV,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,https://dahuawiki.com/Remote_Access/RTSP_via_VLC
+Dahua,IPC-HDW5442TM-AS,third,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=2,rtsp,554,https://dahuawiki.com/Remote_Access/RTSP_via_VLC
+Dahua,IPC-HDW2441T-S,snapshot,http://{ip}/cgi-bin/snapshot.cgi?channel=1,http-snapshot,80,https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf
+Dahua,NVR4108HS-8P-4KS2,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,NVR5216-16P-4KS2E,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,NVR4108HS-8P-4KS2,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=1,rtsp,554,https://dahuawiki.com/Remote_Access/Embed_Video_Feed_On_Website
+Amcrest,IP8M-T2499EW,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP
+Amcrest,IP8M-2496EW-V2,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP
+Amcrest,IP4M-1052W-AI,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP
+Amcrest,IP5M-1190EW,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP
+Amcrest,IP2M-841B-V3,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP
+Amcrest,IP8M-T2499EW,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf
+Amcrest,IP8M-2496EW-V2,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf
+Amcrest,IP8M-T2499EW,snapshot,http://{ip}/cgi-bin/snapshot.cgi?channel=1,http-snapshot,80,https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf
+Amcrest,IP2M-841B-V3,mjpeg,http://{ip}/cgi-bin/mjpg/video.cgi?channel=1&subtype=1,http-mjpeg,80,https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf
+Amcrest,NV4116E,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/360001211792-RTSP-Stream-URLs-for-NVRs-NVR
+Lorex,E910AB,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0 (unverified per model),rtsp,554,https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr
+Lorex,E863SD,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0 (unverified per model),rtsp,554,https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr
+Lorex,Dahua-based Lorex NVR/DVR (N/NR/D series),main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=0,rtsp,554,https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr
+Lorex,Dahua-based Lorex NVR/DVR (N/NR/D series),sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=1,rtsp,554,https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr
+Lorex,Lorex Connect XC 4K NVR,main,onvif GetStreamUri (RTSP path unpublished),onvif,80,https://www.lorex.com/blogs/help/x-series-lorex-connect-xc-4k-8ch-nvr-faqs-troubleshooting
+Lorex,Lorex Connect X5 4K turret,main,onvif GetStreamUri (RTSP path unpublished),onvif,80,https://www.lorex.com/blogs/help/x-series-lorex-connect-xc-4k-8ch-nvr-faqs-troubleshooting
+Uniview,IPC2124LE-ADF28KM-G,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC2128SB-ADF28KM-I0,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC3614SB-ADF28KM-I0,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC3618SB-ADF28KM-I0,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC2328SB-DZK-I0,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC2124LE-ADF28KM-G,sub,rtsp://{user}:{pass}@{ip}:{port}/media/video2,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC2128SB-ADF28KM-I0,sub,rtsp://{user}:{pass}@{ip}:{port}/media/video2,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC3614SB-ADF28KM-I0,sub,rtsp://{user}:{pass}@{ip}:{port}/media/video2,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC2124LE-ADF28KM-G,snapshot,http://{ip}/images/snapshot.jpg,http-snapshot,80,https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf
+Uniview,NVR301-08S3-P8,main,rtsp://{user}:{pass}@{ip}:{port}/unicast/c{channel}/s0/live,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf
+Uniview,NVR302-16S2-P16,main,rtsp://{user}:{pass}@{ip}:{port}/unicast/c{channel}/s0/live,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf
+Uniview,NVR301-08S3-P8,sub,rtsp://{user}:{pass}@{ip}:{port}/unicast/c{channel}/s1/live,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf
+Uniview,NVR301-08S3-P8,snapshot,http://{ip}/LAPI/V1.0/Channels/{channel}/Media/Video/Streams/0/Snapshot,http-snapshot,80,https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf
+Ezviz,CS-C6N-D0-8B4WF (C6N),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-TY1-R105-1J4WF (TY1),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-H8c-R100-1K2WKFL (H8c),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-H3c-R100-1K2WFL (H3c),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-C3TN-R100-1K2WFL (C3TN),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-H6c-R105-1L2WF (H6c),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-C8W-A0-1J5WKFL (C8W),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-H4-R201-1H3WKF (H4),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-H8c-R100-1K2WKFL (H8c),main,onvif (admin / verification code; firmware >= V5.3.8),onvif,80,https://support.ezviz.com/product/c3tn+color/39666
+Ezviz,CS-H3c-R100-1K2WFL (H3c),main,onvif (admin / verification code; firmware >= V5.3.8),onvif,80,https://support.ezviz.com/product/c3tn+color/39666
+Ezviz,CS-C3TN-R100-1K2WFL (C3TN),main,onvif (admin / verification code; firmware >= V5.3.8),onvif,80,https://support.ezviz.com/product/c3tn+color/39666
+Imou,Bullet 2E,main,rtsp://admin:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=0 (unverified),rtsp,554,https://www.imou.com/support/product-support
+Imou,Cruiser,main,rtsp://admin:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=0 (unverified),rtsp,554,https://www.imou.com/support/product-support
+Imou,Ranger 2,main,rtsp://admin:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=0 (unverified),rtsp,554,https://www.imou.com/support/product-support
+Imou,Bullet 2E,sub,rtsp://admin:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=1 (unverified),rtsp,554,https://www.imou.com/support/product-support

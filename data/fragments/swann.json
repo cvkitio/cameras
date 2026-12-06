@@ -1,0 +1,93 @@
+{
+ "brand": "Swann",
+ "oems": [
+  "Hikvision OEM: older/many NVR-7xxx (e.g. NVR-7090) and some 4K NVRs - /Streaming/Channels/ scheme (community)",
+  "RaySharp OEM (likely): DVR-4xxx/5xxx (e.g. DVR8-4980) - /ch{N}/{M} scheme (community)",
+  "EliteX: own scheme /{X}{Y} (Swann support article)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": null,
+  "onvif": null,
+  "other": {
+   "rtsp_alt": 1085,
+   "rtsp_note": "Swann guide moves RTSP 554->1085 on some NVRs (US/CA) under Network > UPnP"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "password set in recorder startup wizard (no published factory password for current models)"
+  }
+ ],
+ "onvif": "model dependent; Swann support does not assist with RTSP/third-party software; standalone (SWIFI) cameras: RTSP not supported",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/{channel}0",
+   "models": "EliteX NVR (Swann-acknowledged, 'undocumented'): /XY, X=channel 0-based, Y=0 main -> ch1 main=/00 [OEM: Swann EliteX] (official article via search index; support.swann.com blocks automated fetch)",
+   "source": "https://support.swann.com/hc/en-us/articles/60259789314713-Access-Your-Swann-Camera-Using-RTSP"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/{channel}1",
+   "models": "EliteX NVR: Y=1 sub -> ch1 sub=/01 [OEM: Swann EliteX]",
+   "source": "https://support.swann.com/hc/en-us/articles/60259789314713-Access-Your-Swann-Camera-Using-RTSP"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}01",
+   "models": "NVR-7090 and other Hikvision-OEM Swann NVRs [OEM: Hikvision] (community)",
+   "source": "https://www.flynsarmy.com/2023/07/how-to-access-swann-cameras-remotely-without-swannview/"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}02",
+   "models": "Hikvision-OEM Swann 4K NVR (community: /Streaming/Channels/402 = ch4 sub) [OEM: Hikvision]",
+   "source": "https://forum.monoclecam.com/topic/179/swann-dvr-rstp-feeds"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/ch{channel}/0",
+   "models": "DVR8-4980 (channel 1..8, 0 main) [OEM: RaySharp, unverified]; older manual excerpts show /ch01/0 (2-digit) - try both",
+   "source": "https://forum.monoclecam.com/topic/179/swann-dvr-rstp-feeds"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/ch{channel}/1",
+   "models": "DVR8-4980 sub (704x480 max) [OEM: RaySharp, unverified]",
+   "source": "https://forum.monoclecam.com/topic/179/swann-dvr-rstp-feeds"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/ISAPI/Streaming/channels/{channel}01/picture",
+   "auth": "digest",
+   "models": "Hikvision-OEM Swann NVRs only (unverified on Swann; standard Hikvision ISAPI) [OEM: Hikvision]",
+   "source": "https://community.home-assistant.io/t/night-owl-security-system/211892"
+  }
+ ],
+ "mjpeg_patterns": [],
+ "substream_setup": "Recorder: Main Menu > Recording/Record > Encode (or Network > Sub Stream): sub H.264 640x360..704x480, 10-15 fps, ~512 kbps; disable H.264+/H.265+. RTSP enable/port: Network > Port Configuration (only on models whose manual mentions RTSP). sub-stream H.264, 640x360..704x576, 10-15 fps, CBR/VBR ~512 kbps, I-frame interval = 1-2x fps, H.264+/H.265+/smart codec OFF; main stream H.264 or H.265",
+ "quirks": [
+  "Swann: RTSP only on selected products (DVR/NVR 8580, 8600, 8780 series listed; SecureAlert/AllSecure/AdvancedX systems); if the model manual does not mention RTSP it is not supported; standalone cameras not supported.",
+  "Swann tech support does not assist with RTSP or third-party software.",
+  "Some NVRs had RTSP port changed 554 -> 1085 (https://support.swann.com/hc/en-us/articles/4803301185817-Still-no-mobile-access-to-my-NVR-system-even-after-changing-the-RTSP-port-number-554-to-1085).",
+  "Swann is multi-OEM: probe Hikvision (/Streaming/Channels/101), RaySharp (/ch01/0) and EliteX (/00) schemes; ISAPI responses identify Hikvision OEM units.",
+  "support.swann.com and swann.com are behind a Cloudflare JS challenge; official text taken from search-engine index (verify manually)."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": null,
+  "vendor_tool": "SwannView / Swann Security app (P2P)",
+  "mdns/ssdp": "unknown"
+ },
+ "manuals": [],
+ "sources": [
+  "https://support.swann.com/hc/en-us/articles/60259789314713-Access-Your-Swann-Camera-Using-RTSP",
+  "https://support.swann.com/hc/en-us/articles/4803301185817-Still-no-mobile-access-to-my-NVR-system-even-after-changing-the-RTSP-port-number-554-to-1085",
+  "https://www.flynsarmy.com/2023/07/how-to-access-swann-cameras-remotely-without-swannview/",
+  "https://forum.monoclecam.com/topic/179/swann-dvr-rstp-feeds"
+ ]
+}

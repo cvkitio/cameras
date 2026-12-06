@@ -1,0 +1,107 @@
+{
+ "brand": "Zosi",
+ "oems": [
+  "Ansjer Electronics (some Zosi DVRs appear as Ansjer on the network; community)",
+  "HiSilicon IPCAM firmware on PoE cams",
+  "older NVR firmware with Reolink-style h264Preview paths (per Zosi blog)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": null,
+  "onvif": 8000,
+  "other": {
+   "server_port": 5000,
+   "onvif_note": "Zosi blog: Blue Iris discovery port 8000 for IPC-2612D"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "official: DVR/NVR default user admin, no default password (may leave blank); WiFi NVR manual: admin / blank. New password set at first boot (>=6 chars). Zosi blog example uses admin/111111 (example only)."
+  }
+ ],
+ "onvif": "yes on IP cameras ('all ZOSI IP cameras except battery cameras' work with third-party viewers); battery cams no",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/ucast/11",
+   "models": "PoE IPC: C289, C296, C298, C290, C225, C182, C186A, C296A, C1 PRO, C306 PRO, C516, C518, C519, C528, C688, C520M (wired)",
+   "source": "https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:554/ucast/12",
+   "models": "PoE IPC (as above)",
+   "source": "https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/video1",
+   "models": "WiFi standalone cameras",
+   "source": "https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:554/video2",
+   "models": "WiFi standalone cameras",
+   "source": "https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/h264Preview_{channel}_main",
+   "models": "NVR systems (blog; {channel} = 2-digit 01, 03...)",
+   "source": "https://blog.zositech.com/stream-ip-camera-to-youtube/"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:554/h264Preview_{channel}_sub",
+   "models": "NVR systems (blog)",
+   "source": "https://blog.zositech.com/stream-ip-camera-to-youtube/"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/11",
+   "models": "PoE cams reached directly behind DVR/NVR (community); /12 = SD",
+   "source": "https://www.cctvforum.com/topic/53302-hacking-zosi-dvr-goal-to-access-a-standard-vid-stream/"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{ip}:554/video{channel}",
+   "models": "some Ansjer-OEM DVRs: channel 1 = video9, ch2 = video10 ... (community, no auth enforced - security risk)",
+   "source": "https://www.cctvforum.com/topic/53302-hacking-zosi-dvr-goal-to-access-a-standard-vid-stream/"
+  }
+ ],
+ "snapshot_patterns": [],
+ "mjpeg_patterns": [],
+ "substream_setup": "NVR: Main Menu > Record/Encode (Sub Stream) or IPC web UI via Zosi Tool V2; sub H.264 640x360..704x576, 10-15 fps, ~512 kbps; disable H.265+/smart. sub-stream H.264, 640x360..704x576, 10-15 fps, CBR/VBR ~512 kbps, I-frame interval = 1-2x fps, H.264+/H.265+/smart codec OFF; main stream H.264 or H.265",
+ "quirks": [
+  "Path depends on camera type: WiFi standalone (video1/2) vs PoE (ucast/11, ucast/12) vs NVR (h264Preview_NN_main/sub).",
+  "Some Zosi DVR models do not support RTSP at all.",
+  "PoE cams behind NVR live on a separate subnet (e.g. 192.168.138.x / 172.x); reach them via the NVR PoE switch or change IP with Zosi Tool V2.",
+  "Some DVR firmware serves RTSP without enforcing the password (community) - flag as insecure.",
+  "WiFi NVR manual: HTTP 80, server port 5000 defaults."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Zosi Tool V2 (LAN search, Network Config)",
+  "mdns/ssdp": "unknown"
+ },
+ "manuals": [
+  {
+   "title": "ZOSI WiFi NVR User Manual (EN)",
+   "model_family": "Zosi WiFi NVR kits",
+   "url": "https://blog.zositech.com/wp-content/uploads/2023/09/WiFi-NVR-User-Manual_EN.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP",
+  "https://blog.zositech.com/stream-ip-camera-to-youtube/",
+  "https://blog.zositech.com/security-camera-viewers-watch-videos/",
+  "https://supports.zositech.com/hc/en-us/articles/360042116551-How-to-Reset-Zosi-DVR-NVR",
+  "https://blog.zositech.com/wp-content/uploads/2023/09/WiFi-NVR-User-Manual_EN.pdf",
+  "https://www.cctvforum.com/topic/53302-hacking-zosi-dvr-goal-to-access-a-standard-vid-stream/"
+ ]
+}

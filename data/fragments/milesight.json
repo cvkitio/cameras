@@ -1,0 +1,124 @@
+{
+ "brand": "Milesight",
+ "oems": [],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "rtsp_playback": 555,
+   "onvif_note": "manual: HTTP port 80 'the same with ONVIF port'; FAQ appendix lists ONVIF port 2000 (conflict, verify on device)"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "current firmware: no default password; device is 'Inactive' and password (8-32 chars, letter+number) is set at activation via Smart Tools (>=V2.4.0.1) or web. Default IP 192.168.5.190. Sources: https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq ; https://resource.milesight.com/milesight/security/document/user-manual/ipc/milesight-network-camera-user-manual.pdf"
+  },
+  {
+   "user": "admin",
+   "pass": "ms1234",
+   "note": "legacy firmware only (pre-activation era), per Milesight-authored troubleshooting doc hosted by a distributor: https://joyce-it.cz/files/produkty/ip-dohledove-systemy/ovladace-prirucky/TroubleShooting-Milesight.pdf (unverified for current firmware)"
+  }
+ ],
+ "onvif": "yes - Profile S/G/T/M per FAQ; ONVIF enabled by default (Settings > System/More > ONVIF Setting); can be disabled",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/main",
+   "models": "standard network cameras (bullet/dome/turret/pro box, MS-Cxxxx NDAA series)",
+   "source": "https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/sub",
+   "models": "standard network cameras",
+   "source": "https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq"
+  },
+  {
+   "stream": "third",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/third",
+   "models": "standard network cameras (tertiary stream, up to 1080p)",
+   "source": "https://resource.milesight.com/milesight/security/document/user-manual/ipc/milesight-network-camera-user-manual.pdf"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/main",
+   "models": "fisheye: bundle-stream mode primary; multi-channel mode channel 01 (/sub=ch02, /third=ch03, /fourth=ch04, /fifth=ch05)",
+   "source": "https://www.milesight.com/support/download/document-center/ipc-series/fisheye/en/user-manual/rtsp.html"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/channel{channel}/main",
+   "models": "MS-C8477-HPG1 AI dual-sensor camera; channel 1|2; also /channel{channel}/sub and /channel{channel}/third",
+   "source": "https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/sensor{channel}/main",
+   "models": "MS-C5321-FPE AI multi-directional camera, sensor 1-4; /sensor{channel}/sub; bundle stream /bundle/main",
+   "source": "https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/ch_1{channel}",
+   "models": "Milesight NVR: ch_XYY where X=1 main, X=4 sub, YY = channel-1 zero-padded (ch_100 = ch1 main, ch_402 = ch3 sub). {channel} here = 2-digit 00-based index. (article returned 404 on 2026-12-05; taken from search-index copy + Milesight multicast article)",
+   "source": "https://support.milesight.com/support/solutions/articles/69000859092-rtsp-stream-of-milesight-network-camera-nvr-vms"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/ch_4{channel}",
+   "models": "Milesight NVR sub stream (see above); multicast variant appends '&mcast'",
+   "source": "https://support.milesight.com/support/solutions/articles/69000810434-how-to-accesss-milesight-nvr-via-multicast"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/cgi-bin/operator/snapshot.cgi?mainstream",
+   "auth": "basic/digest (unverified)",
+   "models": "older firmware; '?substream' for sub. From Milesight-authored troubleshooting doc hosted by distributor (unverified on current firmware; prefer ONVIF GetSnapshotUri)",
+   "source": "https://joyce-it.cz/files/produkty/ip-dohledove-systemy/ovladace-prirucky/TroubleShooting-Milesight.pdf"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "http://{user}:{pass}@{ip}:{port}/ipcam/mjpeg.cgi",
+   "models": "network cameras main stream when codec set to MJPEG; /ipcam/mjpegcif.cgi = secondary, /ipcam/mjpegthird.cgi = tertiary",
+   "source": "https://resource.milesight.com/milesight/security/document/user-manual/ipc/milesight-network-camera-user-manual.pdf"
+  }
+ ],
+ "substream_setup": "Web > Settings > Video (Media) > Video: Secondary Stream frame sizes 704x576/640x480/640x360/352x288...; set codec H.264, 640x360 or 704x576, 10-15 fps, CBR ~512 kbps, I-frame interval = 1-2x fps, Smart Stream OFF on sub (and ideally main); main H.264 or H.265. Recommended for cvkit: sub-stream H.264, 640x360..704x576, 10-15 fps, CBR/VBR ~512 kbps, I-frame interval = 1-2x fps, H.264+/H.265+/smart codec OFF; main stream H.264 or H.265",
+ "quirks": [
+  "Single slash path (/main). A third-party SDK guide claims '//main' - Milesight docs show single slash; vendor wins.",
+  "Smart Stream (10-level adaptive codec) and H.265+ should be OFF for detector input.",
+  "RTP Packet option 'Better Compatibility' vs 'Better Performance' - switch if image corrupts in third-party clients.",
+  "Playback RTSP port 555 is separate from live port 554.",
+  "Multi-sensor/fisheye models use non-standard paths (channelN/, sensorN/, bundle/, fourth/fifth).",
+  "NVR channel numbering in ch_XYY is 0-based (00 = channel 1)."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Milesight Smart Tools (LAN search, activation, IP change)",
+  "mdns/ssdp": "UPnP supported (Settings > Network > UPnP)"
+ },
+ "manuals": [
+  {
+   "title": "Network Camera User Manual NDAA Series V9.5 (2025-10-27)",
+   "model_family": "Milesight NDAA network cameras (MS-Cxxxx)",
+   "url": "https://resource.milesight.com/milesight/security/document/user-manual/ipc/milesight-network-camera-user-manual.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq",
+  "https://resource.milesight.com/milesight/security/document/user-manual/ipc/milesight-network-camera-user-manual.pdf",
+  "https://www.milesight.com/support/download/document-center/ipc-series/fisheye/en/user-manual/rtsp.html",
+  "https://www.milesight.com/support/download/document-center/nvr-series/web/en/user-manual/camera-management.html",
+  "https://support.milesight.com/support/solutions/articles/69000859092-rtsp-stream-of-milesight-network-camera-nvr-vms",
+  "https://support.milesight.com/support/solutions/articles/69000810434-how-to-accesss-milesight-nvr-via-multicast",
+  "https://www.milesight.com/support/download/document-center/intelligent-traffic/parking/en/user-manual/http.html",
+  "https://joyce-it.cz/files/produkty/ip-dohledove-systemy/ovladace-prirucky/TroubleShooting-Milesight.pdf"
+ ]
+}

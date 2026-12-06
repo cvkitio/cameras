@@ -1,0 +1,118 @@
+{
+ "brand": "i-PRO (formerly Panasonic security cameras)",
+ "oems": [
+  "Panasonic (legacy WV-S/WV-X/WV-U/WV-SF/SW/SP models; same CGI/RTSP scheme, now i-PRO)",
+  "Advidia M-series (i-PRO-made OEM line sold by Advidia/Panasonic i-PRO Americas; partial - documentation hosted on i-pro.com)",
+  "i-PRO mini (WV-B71300 etc., same CGI family, unverified)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "note": "Web guide troubleshooting lists 554, 995, 1883, 883 among ports to check (RTSP/SMTP-SSL/MQTT/MQTTS)"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "(set at first access)",
+   "pass": "",
+   "note": "No factory account: on first browser access (or via i-PRO Configuration Tool) the Administrator registration screen requires creating an admin username and password. Very old Panasonic firmware used admin/12345 (unverified)."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T/M on current i-PRO cameras (see i-PRO ONVIF support page); uses camera user accounts.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_1",
+   "models": "i-PRO/Panasonic H.265-generation cameras (S/X/U series, e.g. WV-S2136L, WV-X2571L, WV-S85702-F3L); stream(1) H.265 or H.264",
+   "source": "https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_2",
+   "models": "stream(2) H.265/H.264",
+   "source": "https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models"
+  },
+  {
+   "stream": "third",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_3",
+   "models": "stream(3); stream_4 also exists on supported models",
+   "source": "https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models"
+  },
+  {
+   "stream": "channel",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_1/ch_{channel}",
+   "models": "Multi-sensor models (WV-S857xx/S8543x) and fisheye quad-stream mode; ch_1..ch_4",
+   "source": "https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models"
+  },
+  {
+   "stream": "default",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput",
+   "models": "Stream/ch omitted: delivers the stream set by /cgi-bin/setdata?rtsp_default_stream=&rtsp_default_ch=",
+   "source": "https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models"
+  },
+  {
+   "stream": "legacy",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/h264/stream_1",
+   "models": "Legacy URL; only works when the stream encoding is H.264 (else 503). Also /Src/MediaInput/h264 and /h264/stream_2..4. Older Panasonic docs/VMS use /MediaInput/h264/stream_1 without '/Src' (unverified on current firmware).",
+   "source": "https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/cgi-bin/camera?resolution=640&stream=1",
+   "auth": "digest (basic selectable)",
+   "models": "i-PRO/Panasonic cameras; resolution width e.g. 640/1280/1920; &ch={channel} on multi-sensor",
+   "source": "https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "http://{ip}/cgi-bin/mjpeg?stream=1",
+   "models": "i-PRO/Panasonic cameras; or ?framerate=15&resolution=640x480; &ch=N for multi-sensor",
+   "source": "https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models"
+  }
+ ],
+ "substream_setup": "Web UI: Live page setup panel > [Stream] tab (or Advanced menu > Image/Audio > Image > Stream). For stream(2): Stream transmission On, Encoding H.264, Image capture size 640x360, Bit rate control CBR/VBR ~512 kbps (Max bit rate), Refresh interval (frame rate) 10-15 fps, I-frame/'Refresh interval' of key frame 1-2 s, Transmission type Unicast port (AUTO). Turn Smart Coding OFF for the detection stream (Image/Audio > Image > Smart Coding: Smart VIQS, Smart P-picture control, GOP control). Stream(1): H.265 or H.264 full resolution. Use rtsp://{ip}/Src/MediaInput/stream_2.",
+ "quirks": [
+  "Legacy /Src/MediaInput/h264 URLs return RTSP 503 when the stream is set to H.265; prefer /Src/MediaInput/stream_N.",
+  "Smart Coding (Smart VIQS, Smart P-picture, GOP control) changes GOP/bitrate dynamically - disable for consistent detection streams. Some frame-rate limits apply when Smart Coding is On.",
+  "No DHCP: falls back to 192.168.0.10 (factory default network setting is DHCP).",
+  "Multi-sensor models use /ch_N suffix; image capture mode determines available resolutions per stream.",
+  "Session limits apply (e.g. H.264/H.265 2 sessions per stream on some models) - avoid opening duplicate streams."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "i-PRO Configuration Tool (iCT) - discovery, IP setting, admin registration, firmware (replaces Panasonic 'IP Setting Software'/Easy IP Setup)",
+  "mdns/ssdp": "UPnP supported (unverified detail); Bonjour not confirmed"
+ },
+ "manuals": [
+  {
+   "title": "i-PRO Command Interface for H.265 models ver 1.17 (CGI/RTSP spec)",
+   "model_family": "i-PRO H.265 cameras (S/X/U series)",
+   "url": "https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "WV-S85702-F3L Web Guide (EN)",
+   "model_family": "i-PRO multi-sensor S85702 / S85402 / U85402",
+   "url": "https://i-pro.com/products_and_solutions/en/surveillance/media/documentation_file/doc/support_and_documentation/wv-s85702-f3l_webguide_en",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "WV-X86531-Z2 Web Guide (EN)",
+   "model_family": "i-PRO X-series PTZ",
+   "url": "https://i-pro.com/products_and_solutions/en/surveillance/media/documentation_file/doc/support_and_documentation/wv-x86531-z2_webguide_en",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://i-pro.com/products_and_solutions/en/surveillance/learning-and-support/device-integration/i-pro-cgi",
+  "https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models",
+  "https://i-pro.com/products_and_solutions/en/surveillance/media/documentation_file/doc/support_and_documentation/wv-s85702-f3l_webguide_en",
+  "https://i-pro.com/products_and_solutions/en/surveillance/learning-and-support/device-integration/onvif-support",
+  "https://i-pro.com/products_and_solutions/en/surveillance/learning-and-support/tools/ict"
+ ]
+}

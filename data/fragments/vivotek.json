@@ -1,0 +1,84 @@
+{
+ "brand": "VIVOTEK",
+ "oems": [
+  "Pelco Sarix Value (IBV/IMV/IJV) uses VIVOTEK-style firmware (root admin, RTSP access names, RTP 5556/5558, Smart Compression) - inferred from its operations manual",
+  "Other OEM/ODM partners unverified"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "rtp_video": "5556 (RTCP 5557)",
+   "rtp_audio": "5558 (RTCP 5559)",
+   "rtp_metadata": "6556 (RTCP 6557)",
+   "note": "values from the Pelco Sarix Value (VIVOTEK-OEM) manual; RTP ports even, 1025-65535"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "root",
+   "pass": "",
+   "note": "Administrator account 'root' is permanent. VIVOTEK-OEM manual (Pelco Sarix Value) states 'By default, the Network Camera is not password-protected' - set the root password first; newer VIVOTEK firmware may force it at first login (unverified)."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T on current models (unverified per model); ONVIF uses the camera's user accounts.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/live.sdp",
+   "models": "VIVOTEK IP cameras (FD/IB/IP/IT/MD/MS/CC/FE series); stream 1. Stream path names are configurable in Media > Video/Streaming settings (secondary source).",
+   "source": "https://raw.githubusercontent.com/home-assistant/core/dev/homeassistant/components/vivotek/camera.py"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/live2.sdp",
+   "models": "Stream 2 (default access name 'live2.sdp', unverified against vendor docs)",
+   "source": "https://www.home-assistant.io/integrations/vivotek/"
+  },
+  {
+   "stream": "third",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/live3.sdp",
+   "models": "Stream 3 on models with 3+ streams (unverified)",
+   "source": "https://www.home-assistant.io/integrations/vivotek/"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/cgi-bin/viewer/video.jpg",
+   "auth": "basic or digest (configurable; HA supports both)",
+   "models": "VIVOTEK IP cameras; path segment is the security level ('viewer' or 'admin'); optional ?channel=0&resolution=WxH&quality=N (params unverified)",
+   "source": "https://raw.githubusercontent.com/HarlemSquirrel/python-vivotek/master/libpyvivotek/vivotek.py"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "http://{ip}/video.mjpg",
+   "models": "Stream configured as MJPEG (stream 1); /video2.mjpg for stream 2 (unverified)",
+   "source": "unverified - VIVOTEK URL-command document not retrievable (site behind Imperva bot protection)"
+  }
+ ],
+ "substream_setup": "Web UI: Configuration > Media > Video (newer UI: Media > Video stream). Select stream 2: codec H.264, 640x360 (or 640x480/704x576 depending on sensor aspect), 10-15 fps, constant bitrate ~512 kbps or VBR with quality cap, GOP/I-frame interval 1-2 s (= 1-2x fps), Smart Stream / Smart Stream II/III and Smart FPS OFF for detection streams. Main stream: H.264 or H.265 at full resolution. Use rtsp://{ip}:554/live2.sdp for stream 2. (Menu paths unverified against current VIVOTEK manuals.) VIVOTEK-OEM manual (Sarix Value): Media > Video > Stream settings; stream 2 default 640x480; disable Smart Compression / Dynamic Intra Frame Period (can stretch I-frame interval to 10 s).",
+ "quirks": [
+  "RTSP authentication mode is selectable: disable / basic / digest (VIVOTEK-OEM manual: VLC works with disable and basic, not digest). HTTP auth basic or digest.",
+  "When a stream is set to JPEG, http://{ip}:{port}/<access name> (e.g. video.mjpg / video1s2.mjpg) delivers server-push MJPEG (VIVOTEK-OEM manual).",
+  "RTSP access names (live.sdp, live2.sdp ...) are configurable per stream, so a camera may use non-default paths; check Media > Streaming / Network > Streaming protocols.",
+  "Snapshot CGI path includes the account privilege level: /cgi-bin/viewer/..., /cgi-bin/operator/..., /cgi-bin/admin/... (python-vivotek uses /cgi-bin/{security_level}/video.jpg).",
+  "Smart Stream (ROI-based bitrate reduction) can cause variable quality outside ROI; disable for detection streams (unverified).",
+  "www.vivotek.com and download.vivotek.com sit behind an Imperva/Incapsula JS bot challenge; vendor manuals and the URL-command document could not be fetched for this research, so most patterns are from Home Assistant / python-vivotek (secondary)."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "VIVOTEK Shepherd (Windows discovery/IP assign/firmware tool; successor of Installation Wizard 2) (unverified)",
+  "mdns/ssdp": "Bonjour (Network > Bonjour) and UPnP present in VIVOTEK-OEM firmware (Pelco Sarix Value manual); native VIVOTEK unverified"
+ },
+ "manuals": [],
+ "sources": [
+  "https://raw.githubusercontent.com/home-assistant/core/dev/homeassistant/components/vivotek/camera.py",
+  "https://raw.githubusercontent.com/home-assistant/home-assistant.io/current/source/_integrations/vivotek.markdown",
+  "https://www.home-assistant.io/integrations/vivotek/",
+  "https://raw.githubusercontent.com/HarlemSquirrel/python-vivotek/master/libpyvivotek/vivotek.py",
+  "https://files.pelco.com/media/wp-content/uploads/2021/06/16153313/C6701M-A_SarixValueSeriesIRCameras_OperationsManual_061621.pdf"
+ ]
+}

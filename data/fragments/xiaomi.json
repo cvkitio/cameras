@@ -1,0 +1,70 @@
+{
+ "brand": "Xiaomi / Aqara",
+ "oems": [
+  "IMILAB / Chuangmi (chuangmi.camera.*) - Xiaomi ecosystem OEM",
+  "Aqara (Lumi) - separate brand in Xiaomi ecosystem",
+  "Yi / Kami (formerly Xiaomi Yi) - separate (community yi-hack)",
+  "Xiaofang/Dafang (Ingenic) - community hacks"
+ ],
+ "default_ports": {
+  "rtsp": null,
+  "http": null,
+  "https": null,
+  "onvif": null,
+  "other": {
+   "aqara_rtsp (unverified)": 8554
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "",
+   "pass": "",
+   "note": "Xiaomi Mi Home cameras: no local credentials (cloud/MISS P2P only). Aqara RTSP (where offered): username/password generated or set in Aqara Home app (unverified)."
+  }
+ ],
+ "onvif": "Xiaomi Mi Home cameras: no official ONVIF/RTSP. Aqara: Camera Hub G2H Pro and G3 reportedly gained an 'RTSP LAN preview' option in the Aqara Home app via firmware update (unverified; not confirmed on an Aqara page - product pages are JS-rendered). No official ONVIF.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:8554/360p",
+   "models": "Aqara Camera Hub G2H Pro / G3 with RTSP enabled in Aqara Home app (path/port unverified - copy URL from app; 720p/1080p paths may exist)",
+   "source": "https://www.aqara.com/en/product/camera-hub-g3/"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{ip}/live/ch00_1",
+   "models": "COMMUNITY ONLY: Xiaomi/Xiaofang/Chuangmi cameras running hacked firmware (e.g. dafang/yi-hack style); not vendor-supported",
+   "source": "https://github.com/AlexxIT/go2rtc/blob/master/README.md"
+  }
+ ],
+ "snapshot_patterns": [],
+ "mjpeg_patterns": [],
+ "other_patterns": [
+  {
+   "protocol": "p2p",
+   "stream": "main|sub",
+   "url": "xiaomi://{userid}:{region}@{ip}?did={did}&model={model}&subtype=hd|sd",
+   "models": "go2rtc xiaomi source (v1.9.13+, community): 'miss' protocol cameras e.g. Xiaomi Smart Camera C200 (chuangmi.camera.046c04), C300 (xiaomi.camera.c01a01), C400 (chuangmi.camera.039a04/039c04), C500 Pro (chuangmi.camera.061a03), C700, Smart Camera 2/3 PTZ, Mi 360 2K/2K Pro; needs Xiaomi account + internet per connection for keys; local stream",
+   "source": "https://github.com/AlexxIT/go2rtc/blob/master/internal/xiaomi/README.md"
+  }
+ ],
+ "substream_setup": "Not applicable for Mi Home cameras (no RTSP). For Aqara RTSP, select resolution in the app (unverified).",
+ "quirks": [
+  "Xiaomi Mi Home / Chuangmi / IMILAB cameras have no official RTSP or ONVIF; local access only via the proprietary 'miss' P2P protocol (community go2rtc source) or hacked firmware - mark as community only.",
+  "Many Xiaomi cameras use HEVC (H.265) by default (go2rtc device list).",
+  "Aqara RTSP availability is region/firmware dependent and unverified here - treat as needs-confirmation.",
+  "Hacked-firmware RTSP (yi-hack, dafang-hacks, Thingino) is community only and voids support."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": false,
+  "vendor_tool": "Mi Home / Aqara Home apps (cloud); miIO UDP 54321 discovery for Mi devices (community, unverified for cameras)",
+  "mdns/ssdp": "Aqara hubs advertise via mDNS/HomeKit (_hap._tcp) (unverified)"
+ },
+ "manuals": [],
+ "sources": [
+  "https://github.com/AlexxIT/go2rtc/blob/master/internal/xiaomi/README.md (secondary/community)",
+  "https://github.com/AlexxIT/go2rtc/blob/master/internal/xiaomi/DEVICES.md (secondary/community)",
+  "https://github.com/AlexxIT/go2rtc/blob/master/README.md (secondary)",
+  "https://www.aqara.com/en/product/camera-hub-g3/ (vendor product page; RTSP not confirmed from fetched content)"
+ ]
+}

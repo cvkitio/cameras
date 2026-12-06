@@ -1,0 +1,81 @@
+{
+ "brand": "TP-Link Tapo",
+ "oems": [
+  "TP-Link Kasa KC-series cameras are a separate product line (not covered; Kasa cams generally have no RTSP - unverified)",
+  "Mercusys MC-series cameras share TP-Link camera platform (unverified)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": null,
+  "https": 443,
+  "onvif": 2020,
+  "other": {
+   "note": "HTTPS 443 is the proprietary encrypted local API used by the Tapo app (not documented for third parties) (unverified)"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "",
+   "pass": "",
+   "note": "No default. RTSP/ONVIF use a separate 'Camera Account' created in the Tapo app (Device Settings > Advanced Settings > Camera Account), username and password 6-32 characters each; distinct from the Tapo cloud account. Avoid special characters if streams fail (vendor FAQ Q13)."
+  }
+ ],
+ "onvif": "yes - Profile S only (no two-way audio, no Profile T/G) on most wired/plug-in cameras; ONVIF service port 2020; discovery only on same subnet; requires Camera Account; dual-lens cameras expose only the wide-angle lens over ONVIF. Battery/solar cameras (C410, C420, C425, C460, C660, C645D, D230) have no RTSP/ONVIF; doorbells D235/D225/TD25 only when hardwired with jumper and always-on mode.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream1",
+   "models": "all RTSP-capable Tapo cameras (C1xx/C2xx/C3xx/C5xx/C7xx); 'high quality'; on some models stream1 resolution follows the app Video Quality setting",
+   "source": "https://www.tp-link.com/us/support/faq/2680/"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream2",
+   "models": "all RTSP-capable Tapo cameras; 'standard/low quality'",
+   "source": "https://www.tp-link.com/us/support/faq/2680/"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream6",
+   "models": "dual-lens cameras (e.g. C246D, C840) telephoto lens high quality",
+   "source": "https://www.tp-link.com/us/support/faq/4465/"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream7",
+   "models": "dual-lens cameras (C246D, C840) telephoto lens low quality",
+   "source": "https://www.tp-link.com/us/support/faq/4465/"
+  }
+ ],
+ "snapshot_patterns": [],
+ "mjpeg_patterns": [],
+ "substream_setup": "Tapo exposes no per-stream encoder settings to third parties; stream2 is a fixed low-resolution H.264 stream (typically 640x360, ~15 fps - unverified per model). Main stream resolution follows Tapo app Camera Settings > Video Quality (set 'Best Quality'/highest resolution). For cvkit use stream2 for detection, stream1 for recording.",
+ "quirks": [
+  "Camera Account must be created in the Tapo app before any RTSP/ONVIF access; it is separate from the TP-Link/Tapo cloud login.",
+  "Stream resource limit: only two of {Tapo Care cloud, microSD/Tapo Hub local recording, NVR/NAS/ONVIF} can be active; if all three are enabled, NVR/ONVIF recording is auto-disabled - disable microSD recording to free RTSP.",
+  "Concurrent stream limit reported as 2x stream1 + 2x stream2 (community source, unverified).",
+  "ONVIF Profile S only: no two-way audio over ONVIF; dual-lens cameras expose only the wide lens via ONVIF (telephoto via stream6/stream7 RTSP).",
+  "Battery/solar models have no RTSP; doorbells D235/D225/TD25 only hardwired + jumper + always-on.",
+  "No official HTTP snapshot or MJPEG endpoint; grab frames from RTSP.",
+  "Vendor recommends not exposing RTSP/ONVIF to the internet; use VPN."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Tapo app (cloud-bound setup); ONVIF WS-Discovery on port 2020 service, same subnet only",
+  "mdns/ssdp": "unverified"
+ },
+ "manuals": [
+  {
+   "title": "Tapo C200 V5 User Guide",
+   "model_family": "Tapo C200 pan/tilt indoor (representative of Tapo app-managed cameras)",
+   "url": "https://www.tp-link.com/en/document/19048/",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://www.tp-link.com/us/support/faq/2680/",
+  "https://www.tp-link.com/us/support/faq/4465/",
+  "https://tp-link.com/en/support/download/tapo-c200/v5/",
+  "https://community.tp-link.com/us/home/kb/detail/412794"
+ ]
+}

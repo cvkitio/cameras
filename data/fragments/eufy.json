@@ -1,0 +1,62 @@
+{
+ "brand": "Eufy (Anker eufy Security)",
+ "oems": [],
+ "default_ports": {
+  "rtsp": 554,
+  "http": null,
+  "https": null,
+  "onvif": null,
+  "other": {}
+ },
+ "default_credentials": [
+  {
+   "user": "",
+   "pass": "",
+   "note": "No default. Enabling NAS (RTSP) in the eufy app generates a random username/password (max 16 bytes, letters/digits/underscore); Basic auth by default, Digest selectable."
+  }
+ ],
+ "onvif": "no - eufy states no plans for SMB/FTP/ONVIF/CFIS on SoloCams and floodlight cameras; eufy consumer cameras are not ONVIF devices (eufy PoE NVR Security System has its own web portal; ONVIF status unverified).",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/live0",
+   "models": "RTSP-capable eufy cameras after enabling app > Camera Settings > (General >) Storage > NAS (RTSP); the app shows the exact URL - always copy it from the app; path 'live0' per community/secondary sources (unverified); 1080p H.264 forced, AAC-LC 16 kHz mono; max 4 clients",
+   "source": "https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide"
+  }
+ ],
+ "snapshot_patterns": [],
+ "mjpeg_patterns": [],
+ "substream_setup": "No substream: eufy RTSP is a single forced 1080p H.264 stream (no resolution switching). cvkit must downscale for detection. Choose 'Continuous' recording mode in the NAS (RTSP) setup, otherwise the stream only exists during events.",
+ "quirks": [
+  "RTSP only streams while active: in Event mode the stream exists only during an event/live view; select Continuous mode for 24/7 pull.",
+  "Supported (vendor): Indoor Cams / Solo IndoorCam (C24/P24 etc.), Outdoor Cams (Solo OutdoorCam), eufyCam/eufyCam E/2/2C/2 Pro/2C Pro/3/3C via HomeBase (HomeBase IP), Floodlight Cam 2 Pro, Garage-Control Cam. NOT supported: SoloCams (E20/E40/L20/L40/S40/S340), wired and battery Video Doorbells, Floodlight Cam 1080p/2K/E 2K, 4G Starlight, S100 Wall Light, smart locks, baby monitors.",
+  "For HomeBase cameras the RTSP endpoint is the HomeBase; set a static DHCP lease for camera/HomeBase - the RTSP URL changes with the IP.",
+  "Synology NAS is the only vendor-verified client.",
+  "Indoor Cam linked to HomeBase 3 loses some standalone features (check RTSP availability after HomeBase 3 pairing - unverified).",
+  "Community P2P alternatives (eufy-security-client/ws, EufyP2PStream) exist for non-RTSP models - community only."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": false,
+  "vendor_tool": "Anker eufy app (cloud); no LAN discovery for RTSP - URL is shown in app",
+  "mdns/ssdp": "unverified"
+ },
+ "manuals": [
+  {
+   "title": "S380 HomeBase (HomeBase 3) Quick Start Guide",
+   "model_family": "HomeBase 3 / S380",
+   "url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000010581/en_US/000010581.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide",
+  "https://service.eufy.com/article-description/Using-NAS-Storage-Step-by-Step",
+  "https://service.eufy.com/article-description/About-NAS-RTSP",
+  "https://service.eufy.com/article-description/Storage-Methods-Compatibility-for-eufy-Device",
+  "https://service.eufy.com/article-description/Does-Floodlight-Cam-support-SMB-FTP-ONVIF-CFIS",
+  "https://service.eufy.com/article-description/Do-SoloCams-support-SMB-FTP-ONVIF-CFIS",
+  "https://service.eufy.com/article-description/Does-eufy-Garage-Control-Cam-support-RTSP-NAS",
+  "https://service.eufy.com/article-description/Does-the-Floodlight-Cam-2-Pro-support-NAS-RTSP",
+  "https://service.eufy.com/article-description/S380-HomeBase-HomeBase-3-manual"
+ ]
+}

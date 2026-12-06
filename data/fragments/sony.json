@@ -1,0 +1,98 @@
+{
+ "brand": "Sony (IPELA / SNC network cameras - discontinued; support transferred to Bosch/Keenfinity)",
+ "oems": [
+  "Sony exited the video-security camera market (business alliance with Bosch, 2020); support articles and Sony technical guides are now hosted by Bosch/Keenfinity",
+  "No rebadges known"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "rtsp_port_change": "camera.cgi?RTSPPort=",
+   "multicast": "configurable via camera.cgi"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "admin",
+   "note": "Widely documented factory default on SNC G5/G6 models (unverified - Sony pro.sony documentation not accessible: Akamai blocks automated access). Later G6 firmware may force a password change at first login (unverified)."
+  }
+ ],
+ "onvif": "yes - ONVIF Profile S on G5/G6 (SNC-xx120/xx600/VB/VM/EB/EM/WR/ZR series) (unverified per model)",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/media/video1",
+   "models": "Sony SNC cameras (e.g. SNC-DH140, SNC-VM600); Image 1 codec",
+   "source": "https://knowledge.keenfinity-group.com/video-systems/article/which-are-the-rtsp-request-urls-of-the-sony-camera"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/media/video2",
+   "models": "Image 2 codec; must not be set to Off (Setup > Camera > Video codec on SNC-DH140; Setting > Video/Audio > Video codec on SNC-VM600)",
+   "source": "https://knowledge.keenfinity-group.com/video-systems/article/which-are-the-rtsp-request-urls-of-the-sony-camera"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/video1",
+   "models": "6th generation (G6, CGIVersion=6.x; SNC-VB600/VM600/EB600/EM600/WR600/ZR550 etc.) per Sony G6 RTSP Technical Guide; ImageCodec1 / Image1 settings",
+   "source": "https://knowledge.keenfinity-group.com/__attachments/a_f5fa68985f1fc42cbb12f366bef8aa63c6a74d785111c5865fc56962c7a406a8/sonyG6TG005_RTSP%20Streaming_Rev_1_0_0.pdf"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/video2",
+   "models": "G6, ImageCodec2 / Image2 settings",
+   "source": "https://knowledge.keenfinity-group.com/__attachments/a_f5fa68985f1fc42cbb12f366bef8aa63c6a74d785111c5865fc56962c7a406a8/sonyG6TG005_RTSP%20Streaming_Rev_1_0_0.pdf"
+  },
+  {
+   "stream": "third",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/video3",
+   "models": "G6, ImageCodec3 / Image3 settings (model dependent)",
+   "source": "https://knowledge.keenfinity-group.com/__attachments/a_f5fa68985f1fc42cbb12f366bef8aa63c6a74d785111c5865fc56962c7a406a8/sonyG6TG005_RTSP%20Streaming_Rev_1_0_0.pdf"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/oneshotimage.jpg",
+   "auth": "basic/digest",
+   "models": "SNC G5/G6 (unverified - from Sony CGI Commands Technical Guide, not retrievable)",
+   "source": "unverified"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/video1",
+   "models": "Motion JPEG is available over RTSP when Image1/2/3 codec is set to JPEG (G6 guide lists H.264 and Motion JPEG as RTSP codecs); HTTP MJPEG endpoint (/image or /mjpeg) unverified",
+   "source": "https://knowledge.keenfinity-group.com/__attachments/a_f5fa68985f1fc42cbb12f366bef8aa63c6a74d785111c5865fc56962c7a406a8/sonyG6TG005_RTSP%20Streaming_Rev_1_0_0.pdf"
+  }
+ ],
+ "substream_setup": "Web UI (admin menu): G5 e.g. SNC-DH140: Setup > Camera > Video codec tab; G6 e.g. SNC-VM600: Setting > Video/Audio > Video codec tab. Set Image 2 codec to H.264 (not Off), 640x360 (or 640x480), 10-15 fps, CBR ~512 kbps, I-picture interval 1-2 s, then use /media/video2 (or /video2 on G6). Image 1: H.264 at full resolution. Sony 'View-DR'/'DEPA' features unrelated; bitrate-saving 'Adaptive rate control' should be off for detection streams (unverified).",
+ "quirks": [
+  "Two URL forms exist: /media/videoN (Bosch/Keenfinity KB, G5 and G6) and /videoN (Sony G6 RTSP Technical Guide). Both are vendor-side sources; try /media/videoN first, then /videoN.",
+  "A stream URL fails if that Image codec is set to Off.",
+  "Identify G6 with http://{ip}/command/inquiry.cgi?inq=system -> CGIVersion=6.x.",
+  "RTSP session timeout configurable (camera.cgi RTSPTimeout); camera does not rely on RTCP BYE - send TEARDOWN.",
+  "Discontinued product line; firmware no longer updated - treat as legacy/insecure."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "SNC toolbox / Network Camera Setup Program (unverified)",
+  "mdns/ssdp": "unverified"
+ },
+ "manuals": [
+  {
+   "title": "Sony Network Camera RTSP Streaming Technical Guide | G6 (Rev 1.0.0)",
+   "model_family": "Sony SNC 6th generation (G6)",
+   "url": "https://knowledge.keenfinity-group.com/__attachments/a_f5fa68985f1fc42cbb12f366bef8aa63c6a74d785111c5865fc56962c7a406a8/sonyG6TG005_RTSP%20Streaming_Rev_1_0_0.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://knowledge.keenfinity-group.com/video-systems/article/which-are-the-rtsp-request-urls-of-the-sony-camera",
+  "https://knowledge.keenfinity-group.com/video-systems/article/sony-cameras",
+  "https://knowledge.keenfinity-group.com/__attachments/a_f5fa68985f1fc42cbb12f366bef8aa63c6a74d785111c5865fc56962c7a406a8/sonyG6TG005_RTSP%20Streaming_Rev_1_0_0.pdf"
+ ]
+}

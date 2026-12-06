@@ -1,0 +1,98 @@
+{
+ "brand": "Amcrest",
+ "oems": [
+  "Dahua (parent firmware; Amcrest IP cameras/NVRs are rebadged Dahua - same RTSP and cgi-bin API)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "tcp_sdk": 37777,
+   "udp_sdk": 37778
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "admin",
+   "note": "Amcrest support: 'If this is the first time accessing the device, the username and password will both be admin'; the camera then forces a password change (8-32 chars, letters+numbers). Newer AI models may require initialization instead (unverified)."
+  }
+ ],
+ "onvif": "yes - Profile S (and T on newer models) on most IP cameras/NVRs; Dahua-style ONVIF user page. Smart-home (cloud) models vary.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0",
+   "models": "Amcrest IP cameras (IP2M/IP4M/IP5M/IP8M series)",
+   "source": "https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1",
+   "models": "Amcrest IP cameras",
+   "source": "https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=0",
+   "models": "Amcrest NVRs (NV41xx/NV42xx/NV48xx) and HD-CVI DVRs",
+   "source": "https://support.amcrest.com/hc/en-us/articles/360001211792-RTSP-Stream-URLs-for-NVRs-NVR"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/h264Preview_{channel}_main",
+   "models": "Alternate NVR/DVR form quoted in one Amcrest article (e.g. h264Preview_01_main); conflicts with the realmonitor form used elsewhere by Amcrest - try realmonitor first (unverified)",
+   "source": "https://support.amcrest.com/hc/en-us/articles/360052688931-Accessing-Amcrest-Products-Using-RTSP"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/cgi-bin/snapshot.cgi?channel=1",
+   "auth": "digest",
+   "models": "All Amcrest IP cameras/NVRs (Amcrest HTTP API 2.12)",
+   "source": "https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "http://{ip}/cgi-bin/mjpg/video.cgi?channel=1&subtype=1",
+   "models": "Only when that stream is set to MJPEG encoding",
+   "source": "https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf"
+  }
+ ],
+ "substream_setup": "Setup > Camera > Video > Sub Stream: H.264, 640x480/640x360 (or D1), 10-15 fps, CBR ~512 kbps, I-frame 1-2x fps, Smart Codec OFF. Keep sub stream H.264 not MJPEG (MJPEG sub stream reported to break snapshot.cgi).",
+ "quirks": [
+  "Amcrest support articles are behind a Cloudflare bot challenge; content here was taken from vendor articles via search index plus the directly downloadable HTTP API PDF.",
+  "Amcrest smart-home/cloud products (e.g. AB2WFSET kit) do not support RTSP; for others the RTSP credentials are the camera's local login, not the Amcrest cloud account.",
+  "Example URLs in Amcrest docs sometimes use port 80 or odd IPs - treat as typos; RTSP default is 554.",
+  "Forum report: some NVR firmware (NV4116E) only accepted '?subtype' instead of '&subtype' (vendor forum, community; unverified).",
+  "snapshot.cgi served from the snapshot schedule; can return HTTP 500 if the sub stream is MJPEG (vendor forum).",
+  "Same password URL-encoding rules as Dahua (no '#' in RTSP passwords)."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Amcrest IP Config Tool (Dahua ConfigTool rebrand) using Dahua DHDiscover UDP 37810 (see dahua fragment) (unverified that it is identical)",
+  "mdns/ssdp": "unverified"
+ },
+ "manuals": [
+  {
+   "title": "Amcrest HTTP Protocol API Specifications Rev 2.12 (2017)",
+   "model_family": "Amcrest/Dahua IP cameras and NVRs (cgi-bin API, RTSP URL)",
+   "url": "https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf",
+  "https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP",
+  "https://support.amcrest.com/hc/en-us/articles/360052688931-Accessing-Amcrest-Products-Using-RTSP",
+  "https://support.amcrest.com/hc/en-us/articles/360058619531-Accessing-Amcrest-Smart-Home-Products-Using-RTSP",
+  "https://support.amcrest.com/hc/en-us/articles/360001211792-RTSP-Stream-URLs-for-NVRs-NVR",
+  "https://support.amcrest.com/hc/en-us/articles/360026991692-Accessing-the-Web-User-Interface",
+  "https://support.amcrest.com/hc/en-us/articles/13512258834445-Accessing-Amcrest-Products-Using-RTSP-IP4M-1052W-AI",
+  "https://amcrest.com/forum/ip-cameras-f18/is-anyone-successfully-getting-snapshots-from-an-i-t13574-s10.html",
+  "https://docs.frigate.video/configuration/camera_specific (secondary; raw: https://raw.githubusercontent.com/blakeblackshear/frigate/dev/docs/docs/configuration/camera_specific.md) (secondary)"
+ ]
+}

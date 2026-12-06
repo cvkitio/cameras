@@ -1,0 +1,107 @@
+{
+ "brand": "Pelco (Motorola Solutions)",
+ "oems": [
+  "Sarix Value series (IBV/IMV/IJV) runs VIVOTEK-style OEM firmware ('root' admin, configurable RTSP access names, RTP 5556/5558, Smart Compression) - use VIVOTEK conventions for these (inferred from the Sarix Value operations manual)",
+  "Sarix Pro 3/4, Sarix Enhanced 3/4, Sarix Multi, Spectra Pro use Pelco's own Sarix firmware",
+  "Avigilon is a sister Motorola brand with separate firmware"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "note": "HTTP must stay 80 for Pelco VMS connections (Sarix Pro 3 manual)",
+   "sarix_value_rtp": "video 5556/RTCP 5557, audio 5558/5559, metadata 6556/6557"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "(created at first login)",
+   "pass": "",
+   "note": "Sarix Pro 3/Enhanced 3+: when connecting for the first time or after factory reset a user account must be created to enable access to video (no default account). Older Sarix (IX/IM, 1.x firmware) shipped admin/admin (unverified)."
+  },
+  {
+   "user": "root",
+   "pass": "",
+   "note": "Sarix Value series: administrator account 'root' (permanent); 'By default, the Network Camera is not password-protected' - set a root password before use."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T on Sarix Pro/Enhanced/Value (WS-Discovery supported by all models per Sarix Pro 3 manual); per-model profile list unverified.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream1",
+   "models": "Sarix Pro 3/4, Sarix Enhanced 3/4, Sarix Multi, Spectra Pro IP (primary stream) (unverified - not stated in retrieved manuals; KB is JS-only)",
+   "source": "unverified; https://www.pelco.com/docs"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream2",
+   "models": "Same, secondary stream (unverified)",
+   "source": "unverified"
+  },
+  {
+   "stream": "third",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream3",
+   "models": "Same, tertiary stream (unverified)",
+   "source": "unverified"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/{access_name}",
+   "models": "Sarix Value (VIVOTEK OEM): rtsp://<ip>:<rtsp port>/<RTSP streaming access name for stream1 or stream2>; access names configured under Security/Network > Streaming (defaults not stated in manual; VIVOTEK default live.sdp/live2.sdp unverified)",
+   "source": "https://files.pelco.com/media/wp-content/uploads/2021/06/16153313/C6701M-A_SarixValueSeriesIRCameras_OperationsManual_061621.pdf"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/jpeg",
+   "auth": "digest/basic depending on 'RTSP/JPEG Require Authentication'",
+   "models": "Sarix Pro/Enhanced (unverified; Pelco KB article 'What is the syntax to access the Sarix JPEG stream' exists but is JS-rendered)",
+   "source": "unverified; https://support.pelco.com/s/article/What-is-the-syntax-to-access-the-sarix-JPEG-stream-1538586593758?language=en_US"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "http://{ip}:{port}/{access_name}",
+   "models": "Sarix Value: stream set to JPEG served as server-push MJPEG at http://<ip>:<http port>/<access name> (e.g. video1s2.mjpg)",
+   "source": "https://files.pelco.com/media/wp-content/uploads/2021/06/16153313/C6701M-A_SarixValueSeriesIRCameras_OperationsManual_061621.pdf"
+  }
+ ],
+ "substream_setup": "Sarix Pro/Enhanced web UI: Video > Video Configuration (Select Preset: Custom). Always configure the Primary Stream first; then Secondary Stream: Compression H.264, resolution 640x360 (aspect 16:9), Rate Control CBR/VBR ~512 kbps, Image Rate 10-15 ips, GOP Length 15-30 (1-2x image rate; range 1-60), Profile Main/High. Under 'Pelco Smart Compression' set Smart Compression Level Off and disable 'Enable Dynamic GOP Length' for detection streams. Network & Security > 'RTSP/JPEG: Require Authentication' should remain on. Sarix Value: Media > Video > Stream settings (stream 2 default 640x480), disable Smart Compression / Dynamic Intra Frame Period.",
+ "quirks": [
+  "Sarix Pro 3: factory default DHCP On; falls back to 192.168.0.20/24 only when DHCP gets no response.",
+  "'Open Authentication' option for RTSP/JPEG disables authentication entirely (not recommended).",
+  "Settings of one stream can limit others; configure primary first.",
+  "Pelco Smart Compression with Dynamic GOP lengthens I-frame interval (Sarix Value up to 10 s) - breaks quick stream start/seek for detection; turn off.",
+  "Sarix Value VLC note: RTSP digest auth mode not supported by VLC (vendor table), basic/disable work.",
+  "Pelco support KB (support.pelco.com, Salesforce) is JavaScript-only; RTSP path names for Sarix Pro/Enhanced could not be verified from vendor text in this run."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Pelco Device Utility (DU2; finds cameras, sets IP, firmware); VideoXpert / Camera Configuration Tool integration",
+  "mdns/ssdp": "Sarix uses SSDP/UPnP discovery broadcasts (Pelco KB title re Sarix 1.9.2.1 SSDP traffic); Sarix Value supports Bonjour (Network > Bonjour) and UPnP"
+ },
+ "manuals": [
+  {
+   "title": "Sarix Pro 3 Series Operations Manual C6628M (2020-09-23)",
+   "model_family": "Sarix Professional 3 (IMP/IBP/IXP/IWP 3 series)",
+   "url": "https://files.pelco.com/media/wp-content/uploads/2020/09/23144637/C6628M_Sarix-Pro-3_Series_Operations-Manual_20200923_VA.pdf",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "Sarix Value Series IR Environmental Cameras Operations Manual C6701M-A (2021-06)",
+   "model_family": "Sarix Value (IBV/IMV/IJV)",
+   "url": "https://files.pelco.com/media/wp-content/uploads/2021/06/16153313/C6701M-A_SarixValueSeriesIRCameras_OperationsManual_061621.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://www.pelco.com/docs",
+  "https://files.pelco.com/media/wp-content/uploads/2020/09/23144637/C6628M_Sarix-Pro-3_Series_Operations-Manual_20200923_VA.pdf",
+  "https://files.pelco.com/media/wp-content/uploads/2021/06/16153313/C6701M-A_SarixValueSeriesIRCameras_OperationsManual_061621.pdf",
+  "https://support.pelco.com/s/article/What-is-the-syntax-to-access-the-sarix-JPEG-stream-1538586593758?language=en_US",
+  "https://support.pelco.com/s/article/Sarix-version-1-9-2-1-reduces-the-SSDP-UPnP-traffic-time-for-discovery-broadcasts-on-Network-1538586584112?language=en_US"
+ ]
+}

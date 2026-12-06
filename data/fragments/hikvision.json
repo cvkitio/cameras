@@ -1,0 +1,162 @@
+{
+ "brand": "Hikvision",
+ "oems": [
+  "HiWatch (Hikvision's own value line; same firmware/URL scheme)",
+  "Annke (many models are Hikvision OEM with /Streaming/Channels/101 and ISAPI; some Annke models e.g. C800 use /H264/ch1/main/av_stream per Frigate docs; partial)",
+  "LTS (LTS Platinum/Platinum Pro IP cameras and NVRs are Hikvision OEM; URL scheme matches) (unverified - no vendor source fetched)",
+  "Ezviz (Hikvision consumer subsidiary; different credentials/paths, see ezviz fragment)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "sdk": 8000,
+   "sdk_tls": 8443,
+   "sadp_udp": 37020,
+   "ws_discovery_udp": 3702,
+   "ssh": 22,
+   "hik_connect_data": 9035
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "No default password on current firmware: device ships 'inactive' and a strong admin password must be set at activation via web (default IP 192.168.1.64), SADP or iVMS/HikCentral client. Source: IPC user manual V5.5.90 s2.1.2 and G5/Web5.0 manual."
+  },
+  {
+   "user": "admin",
+   "pass": "12345",
+   "note": "Legacy firmware only (pre-activation era, roughly pre-2015/firmware < V5.3) (unverified - not confirmed from a fetched vendor doc in this pass)."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T on most current IPCs/NVRs. ONVIF is DISABLED by default and needs a separate ONVIF user: IPC Configuration > Network > Advanced Settings > Integration Protocol > Enable ONVIF > Add (up to 32 users; Media user/Operator/Administrator). 'ONVIF user account is different from the camera user account' and ONVIF users are cleared on restore. NVR: Maintenance > System Service > ONVIF (older) or System > System Settings > Network > Platform Access > ONVIF (V5.04). Hikvision_CGI (ISAPI) toggle is on the same Integration Protocol page.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101",
+   "models": "All current Hikvision IPCs (and HiWatch/most Annke/LTS); channel ID = channel*100 + stream (1 main, 2 sub, 3 third)",
+   "source": "https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/102",
+   "models": "All current Hikvision IPCs",
+   "source": "https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-"
+  },
+  {
+   "stream": "third",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/103",
+   "models": "Higher-end IPCs; third stream may have to be enabled first (System > Maintenance > System Service > Software)",
+   "source": "http://enpinfo.hikvision.com/unzip/20201110210551_77443_doc/GUID-515FF2B5-5E01-4F03-8B81-4CA5BD621965.html"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}01",
+   "models": "Hikvision NVR/DVR: channel N main = N01 (D1=101, D2=201 ... D16=1601); sub = {channel}02. Same ID rule as ISAPI docs ((channel No.)*100+stream type).",
+   "source": "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}02",
+   "models": "Hikvision NVR/DVR sub stream of channel N",
+   "source": "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/ISAPI/Streaming/channels/101",
+   "models": "ISAPI-style RTSP path (developer guide); equivalent to /Streaming/Channels/101",
+   "source": "http://enpinfo.hikvision.com/unzip/20201110210551_77443_doc/GUID-515FF2B5-5E01-4F03-8B81-4CA5BD621965.html"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/h264/ch1/main/av_stream",
+   "models": "Legacy path accepted by older Hikvision/OEM firmware; also cited as the generic third-party example in Hikvision NVR manual V5.04 (rtsp://192.168.0.1:554/ch1/main/av_stream). Annke C800 uses /H264/ch1/main/av_stream (Frigate). Sub: /h264/ch1/sub/av_stream (unverified)",
+   "source": "https://assets.hikvision.com/prd/public/all/doc/m000065341/UD39811B-A_Network-Video-Recorder_User-Manual_V5.04.000_20250425.pdf"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/ISAPI/Streaming/channels/101/picture",
+   "auth": "digest (basic if enabled)",
+   "models": "IPCs with ISAPI (firmware V5.x). Channel-1 form http://{ip}/ISAPI/Streaming/channels/1/picture is the variant given in Hikvision's how-to; both are commonly accepted. Optional ?snapShotImageType=JPEG&videoResolutionWidth=W&videoResolutionHeight=H (falls back to main-stream resolution if unsupported).",
+   "source": "https://www.hikvision.com/content/dam/hikvision/vn/webinar/Thang3_Hikvision_Tich_Hop_He_Thong_Overview-of-3rd-Party-Integration.pdf"
+  },
+  {
+   "url": "http://{ip}/ISAPI/ContentMgmt/StreamingProxy/channels/{channel}01/picture",
+   "auth": "digest",
+   "models": "Hikvision NVR/DVR IP channels (id = channel*100+1), max 1080p",
+   "source": "https://www.hikvision.com/content/dam/hikvision/vn/webinar/Thang3_Hikvision_Tich_Hop_He_Thong_Overview-of-3rd-Party-Integration.pdf"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "http://{ip}/ISAPI/Streaming/channels/102/httpPreview",
+   "models": "IPC firmware >= V4.1 with sub stream set to MJPEG encoding (unverified exact path - Hikvision how-to PDF is captcha-protected for automated fetch)",
+   "source": "https://www.hikvision.com/content/dam/hikvision/en/support/how-to/how-to-document/network-cameras/How-to-Get-IPC-MJPEG-Stream-via-HTTP-Commands.pdf"
+  }
+ ],
+ "substream_setup": "Configuration > Video/Audio > Video, Stream Type = Sub Stream (Web5.0/G5: Configuration > Video/Audio > Video > Sub-Stream). Recommended for cvkit: Video Encoding H.264, resolution 640x360 or 640x480 (D1 704x576/704x480 where offered), 10-15 fps, Bitrate Type Constant (or Variable) ~512 Kbps max, I Frame Interval = 1-2x fps (e.g. 15-30 at 15 fps), SVC OFF, Smoothing low. H.264+/H.265+ are main-stream-only options and should be OFF on any stream cvkit decodes (toggling them requires reboot; while on, I-frame interval/profile/SVC are locked). Main stream: H.264 or H.265 at native resolution; prefer H.264 if the Pi decode path or browsers need it. Third stream (103) may need enabling in System > Maintenance > System Service > Software.",
+ "quirks": [
+  "Port 10554 in the Hikvision USA FAQ examples is the port of Hikvision's own demo system; real devices use 554 for authenticated RTSP too (NVR manual: 'The port is 554 by default'). Vendor FAQ text claiming 10554 is the authenticated default conflicts with the manuals/communication matrix; manuals win.",
+  "RTSP/WEB authentication can be set to digest or basic (Configuration > System > Security > Authentication). Newer firmware also offers RTSP digest algorithm choices (MD5/SHA256); Frigate users report needing 'digest/basic' + 'MD5' for ffmpeg compatibility (secondary, community-reported).",
+  "ONVIF disabled by default and requires a separate ONVIF user (not the admin login); ONVIF users are wiped on factory restore.",
+  "H.264+/H.265+ only exist on the main stream; enabling locks I-frame interval/profile/SVC, needs reboot to toggle and needs ~24 h to adapt. Leave OFF for cvkit to keep a predictable GOP. Some third-party decoders/players have trouble with H.264+/H.265+ (manual: 'Upgrade your video player ... if live view or playback does not work properly').",
+  "G5/Web5.0 firmware: when H.265+ is enabled the I-frame interval is not configurable; enabling Guanlan AI blocks encoding changes.",
+  "SVC (scalable video coding) set to ON/Auto can drop frames; set OFF.",
+  "Account lockout ('illegal login lock') after repeated failed auth can lock out a discovery tool probing default credentials; probe with care.",
+  "Hik-Connect 'stream encryption' (Platform Access > Hik-Connect) can make NVR streams undecodable in browser/clients; disable for third-party use.",
+  "Passwords with reserved URI characters (@ : / ? # % & space) must be percent-encoded in rtsp:// and http:// URLs (e.g. @ -> %40, # -> %23); activation passwords require special characters, so this is common on Hikvision. Safer: pass credentials separately (RTSP DESCRIBE digest) rather than in the URL.",
+  "Max HTTP/RTSP streams per camera are limited (typically ~6-20 depending on model); NVR proxied streams count against the NVR's outgoing bandwidth.",
+  "Default IP 192.168.1.64 with DHCP often enabled on newer firmware; inactive devices only answer SADP/web activation until a password is set."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "SADP (Search Active Devices Protocol): UDP 37020, multicast 239.255.255.250. Discovery needs no login (returns model, serial, MAC, IP, firmware, activation status); modifying params (activation, IP) requires admin password. Hikvision communication matrix lists 'SADP Service Port 37020 UDP'.",
+  "mdns/ssdp": "UPnP/SSDP present on many models (Network > Advanced > UPnP) (unverified default state); no mDNS.",
+  "notes": "Inactive (unactivated) devices are visible via SADP but expose no RTSP until activated."
+ },
+ "manuals": [
+  {
+   "title": "Network Camera User Manual (Baseline) V5.5.90",
+   "model_family": "DS-2CD series IPC (G2/G3 baseline web UI)",
+   "url": "https://assets.hikvision.com/prd/public/all/doc/m000051606/UD15501B-C_Baseline_User-Manual-of-Network-Camera_V5.5.90_20221223.pdf",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "Network Camera User Manual G5 Web5.0 (UD39407B-E, 2026-10)",
+   "model_family": "Current G5 platform IPCs (Web5.0 UI)",
+   "url": "https://assets.hikvision.com/prd/normal/all/doc/sm000059035/UD39407B-E_Network-Camera_User-Manual_G5-Web5.0_20261009.pdf",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "Network Video Recorder User Manual V5.04.000",
+   "model_family": "DS-76xxNI-I2/M2, DS-96xxNI/NXI NVRs",
+   "url": "https://assets.hikvision.com/prd/public/all/doc/m000065341/UD39811B-A_Network-Video-Recorder_User-Manual_V5.04.000_20250425.pdf",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "NVR/DVR Product Communication Matrix (2020)",
+   "model_family": "NVR/DVR (ports incl. SADP 37020, SDK 8000, RTSP 554)",
+   "url": "https://assets.hikvision.com/prd/public/all/doc/m000007984/Hikvision-NVR-and-DVR-Product_Communication-Matrix_Baseline_20200429.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-",
+  "https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-",
+  "http://enpinfo.hikvision.com/unzip/20201110210551_77443_doc/GUID-515FF2B5-5E01-4F03-8B81-4CA5BD621965.html",
+  "https://www.hikvision.com/content/dam/hikvision/vn/webinar/Thang3_Hikvision_Tich_Hop_He_Thong_Overview-of-3rd-Party-Integration.pdf (captcha-protected for automated fetch; content via search index)",
+  "https://www.hikvision.com/content/dam/hikvision/en/support/how-to/how-to-document/network-cameras/How-to-Get-IPC-MJPEG-Stream-via-HTTP-Commands.pdf (captcha-protected; not fetched)",
+  "https://assets.hikvision.com/prd/public/all/doc/m000051606/UD15501B-C_Baseline_User-Manual-of-Network-Camera_V5.5.90_20221223.pdf",
+  "https://assets.hikvision.com/prd/normal/all/doc/sm000059035/UD39407B-E_Network-Camera_User-Manual_G5-Web5.0_20261009.pdf",
+  "https://assets.hikvision.com/prd/public/all/doc/m000065341/UD39811B-A_Network-Video-Recorder_User-Manual_V5.04.000_20250425.pdf",
+  "https://assets.hikvision.com/prd/public/all/doc/m000007984/Hikvision-NVR-and-DVR-Product_Communication-Matrix_Baseline_20200429.pdf",
+  "https://enpinfo.hikvision.com/hkwsen/unzip/20230410194813_20373_doc/GUID-F1E123C0-B6A5-4D2E-9F4C-17FBCDAE502A.html",
+  "https://supportusa.hikvision.com/support/solutions/articles/17000129204-i-can-t-see-the-live-view-of-the-cameras-in-the-web-browser-i-keep-getting-a-message-the-stream-is-",
+  "https://docs.frigate.video/configuration/camera_specific (secondary; raw: https://raw.githubusercontent.com/blakeblackshear/frigate/dev/docs/docs/configuration/camera_specific.md) (secondary)",
+  "https://github.com/AlexxIT/go2rtc/blob/master/README.md (secondary)"
+ ]
+}

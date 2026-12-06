@@ -1,0 +1,152 @@
+{
+ "brand": "Generic cheap ONVIF cameras (HEURISTICS)",
+ "oems": [
+  "Yoosee/Gwell firmware (Sricam, many Amazon/AliExpress no-name WiFi cams) -> onvif1/onvif2",
+  "Jooan, CloudEdge/CAM720 cams -> mixed (onvif1, live/ch00_0, ch0_0.264) (community, unverified)",
+  "HiSilicon 'IPCAM'/minirtsp firmware (Zosi PoE, Night Owl WNIP2, Ansjer) -> /11 /12, /ucast/11, ch0_0.264",
+  "Reolink/Baichuan-derived recorders -> h264Preview_NN_main/sub"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": null,
+  "onvif": null,
+  "other": {
+   "onvif_candidates": [
+    80,
+    5000,
+    8000,
+    8080,
+    8089,
+    8899
+   ],
+   "ws_discovery": "UDP 3702 multicast 239.255.255.250"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "varies per firmware; Yoosee/Sricam device password 888888 by default; always prefer ONVIF discovery + GetStreamUri over guessing"
+  }
+ ],
+ "onvif": "HEURISTIC FRAGMENT. Preferred approach: WS-Discovery Probe (UDP 3702, 239.255.255.250) -> GetCapabilities/GetProfiles -> GetStreamUri/GetSnapshotUri. Only fall back to the path list below when ONVIF is absent or broken.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/onvif1",
+   "models": "HEURISTIC: Yoosee/Gwell-firmware cams (Sricam, Yoosee, some Jooan); vendor blog says 'often reported', test it",
+   "source": "https://business.yoosee.com/blog/yoosee-ip-camera-vlc-rtsp"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:554/onvif2",
+   "models": "HEURISTIC: Yoosee/Gwell family sub stream",
+   "source": "https://business.yoosee.com/blog/yoosee-home-assistant-setup"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/live/ch00_0",
+   "models": "HEURISTIC: some generic/Jooan cams; go2rtc example uses /live/ch00_1 (sub) for a 'glitchy' generic camera (secondary)",
+   "source": "https://github.com/AlexxIT/go2rtc/blob/master/internal/rtsp/README.md"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:554/live/ch00_1",
+   "models": "HEURISTIC: as above",
+   "source": "https://github.com/AlexxIT/go2rtc/blob/master/internal/rtsp/README.md"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/ch0_0.264",
+   "models": "HEURISTIC: minirtsp ('by kaga') firmware, e.g. Night Owl WNIP2 cameras; some variants .h264 (community)",
+   "source": "https://community.home-assistant.io/t/night-owl-wnip2/301944"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:554/ch0_1.264",
+   "models": "HEURISTIC: as above",
+   "source": "https://community.home-assistant.io/t/night-owl-wnip2/301944"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/11",
+   "models": "HEURISTIC: HiSilicon IPCAM firmware (e.g. Zosi PoE cams behind DVR/NVR); community",
+   "source": "https://www.cctvforum.com/topic/53302-hacking-zosi-dvr-goal-to-access-a-standard-vid-stream/"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:554/12",
+   "models": "HEURISTIC: as above",
+   "source": "https://www.cctvforum.com/topic/53302-hacking-zosi-dvr-goal-to-access-a-standard-vid-stream/"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/ucast/11",
+   "models": "HEURISTIC: Zosi PoE cameras (vendor-documented for Zosi)",
+   "source": "https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:554/ucast/12",
+   "models": "HEURISTIC: Zosi PoE cameras",
+   "source": "https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/video1",
+   "models": "HEURISTIC: Zosi WiFi standalone cams (vendor-documented); video2 = sub",
+   "source": "https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/h264Preview_{channel}_main",
+   "models": "HEURISTIC: Reolink-derived recorders (Zosi blog; {channel} 2-digit 01..); _sub for sub",
+   "source": "https://blog.zositech.com/stream-ip-camera-to-youtube/"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{ip}:554/user={user}&password={pass}&channel={channel}&stream=0.sdp?real_stream",
+   "models": "HEURISTIC: Xiongmai modules (see xmeye fragment)",
+   "source": "https://www.xiongmaitech.com/en/index.php/service/problem_info/140/39"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/webcapture.jpg?command=snap&channel=1&user={user}&password={pass}",
+   "auth": "query",
+   "models": "HEURISTIC: Xiongmai",
+   "source": "https://community.home-assistant.io/t/camera-integration-axis-2130-2100-and-xiongmai/135997"
+  }
+ ],
+ "mjpeg_patterns": [],
+ "substream_setup": "Usually only via vendor app (Yoosee/CloudEdge) or web UI if present; many cams fix the sub stream at 640x360/VGA. sub-stream H.264, 640x360..704x576, 10-15 fps, CBR/VBR ~512 kbps, I-frame interval = 1-2x fps, H.264+/H.265+/smart codec OFF; main stream H.264 or H.265",
+ "quirks": [
+  "All entries in this fragment are heuristics for probing, ordered by likelihood; never treat as authoritative.",
+  "Yoosee-family cams are often UDP-only RTSP: Frigate maintainer advised preset-rtsp-udp (https://github.com/blakeblackshear/frigate/discussions/10730); Yoosee blog advises TCP where offered - try both.",
+  "Yoosee: RTSP/ONVIF must be enabled and a device ('NVR'/'visitor') password set in the app; ONVIF port differs from RTSP port and varies by model (5000 reported on Sricam/Yoosee).",
+  "Some budget cams implement streaming but not ONVIF capabilities/discovery correctly, breaking strict ONVIF clients.",
+  "Probe politely: repeated wrong logins can trigger lockouts on some firmware (Yoosee blog).",
+  "Symbols like @ or : in passwords break RTSP URLs on these devices."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "none (app-based P2P); ONVIF WS-Discovery per ONVIF Core spec",
+  "mdns/ssdp": "rare"
+ },
+ "manuals": [],
+ "sources": [
+  "https://business.yoosee.com/blog/yoosee-home-assistant-setup",
+  "https://business.yoosee.com/blog/yoosee-ip-camera-vlc-rtsp",
+  "https://github.com/blakeblackshear/frigate/discussions/10730",
+  "https://github.com/AlexxIT/go2rtc/blob/master/internal/rtsp/README.md",
+  "https://github.com/AlexxIT/go2rtc/blob/master/internal/onvif/README.md",
+  "https://community.home-assistant.io/t/night-owl-wnip2/301944",
+  "https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP",
+  "https://www.cctvforum.com/topic/53302-hacking-zosi-dvr-goal-to-access-a-standard-vid-stream/",
+  "https://blog.zositech.com/stream-ip-camera-to-youtube/",
+  "https://www.xiongmaitech.com/en/index.php/service/problem_info/140/39",
+  "https://community.home-assistant.io/t/camera-integration-axis-2130-2100-and-xiongmai/135997",
+  "https://www.onvif.org/specs/core/ONVIF-Core-Specification.pdf"
+ ]
+}

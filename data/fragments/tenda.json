@@ -1,0 +1,36 @@
+{
+ "brand": "Tenda",
+ "oems": [],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": null,
+  "onvif": null,
+  "other": {}
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "unverified - Tenda consumer CP/CH series are app (TDSEE/Tenda Security) cloud cameras; PoE IT-series/NVR kits use password set at first login (unverified)"
+  }
+ ],
+ "onvif": "unverified - could not confirm on tendacn.com (product pages are JS-rendered and web search budget was exhausted). Consumer Wi-Fi CP3/CP6/CP7/CH3/CH7 cameras: no documented RTSP/ONVIF (unverified). Tenda PoE cameras/NVR kits (IT/IC series) are marketed with ONVIF (unverified).",
+ "rtsp_patterns": [],
+ "snapshot_patterns": [],
+ "mjpeg_patterns": [],
+ "substream_setup": "unknown",
+ "quirks": [
+  "No vendor-confirmed RTSP/ONVIF information gathered; needs manual follow-up on tendacn.com product spec pages (CP3, CP7, CH3, IT7-PRS etc.) or user manuals from the Tenda download center.",
+  "Treat Tenda CP/CH Wi-Fi cameras as cloud-only for cvkit until confirmed."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": null,
+  "vendor_tool": "TDSEE / Tenda Security app (unverified)",
+  "mdns/ssdp": "unverified"
+ },
+ "manuals": [],
+ "sources": [
+  "https://www.tendacn.com/product/cp3 (JS-rendered; no RTSP/ONVIF text retrievable)"
+ ]
+}

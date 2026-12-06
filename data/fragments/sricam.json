@@ -1,0 +1,63 @@
+{
+ "brand": "Sricam",
+ "oems": [
+  "Gwell/Yoosee-type firmware (shares onvif1/onvif2 scheme; unverified per model)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": null,
+  "onvif": 5000,
+  "other": {
+   "onvif_note": "5000 reported for SP013 (community); others report 80/8899 - verify via WS-Discovery"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "888888",
+   "note": "official: default camera (device) password 888888, change during app setup. Username: some models accept empty user (':888888@') per community; admin also reported."
+  }
+ ],
+ "onvif": "partial - many SP0xx models answer ONVIF; app-centric (SriHome) P2P cameras, no official RTSP doc",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:554/onvif1",
+   "models": "SP009, SP013, SP0xx WiFi cams (community; secondary)",
+   "source": "https://matfrapp.blogspot.com/2016/11/sricam-sp009-in-vlc.html"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:554/onvif2",
+   "models": "SP009 (community)",
+   "source": "https://matfrapp.blogspot.com/2016/11/sricam-sp009-in-vlc.html"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://:{pass}@{ip}:554/onvif1",
+   "models": "SP013 - empty username, pass 888888, ONVIF service port 5000 (community)",
+   "source": "https://community.home-assistant.io/t/problem-with-onvif-sricam-camera/36272"
+  }
+ ],
+ "snapshot_patterns": [],
+ "mjpeg_patterns": [],
+ "substream_setup": "No web UI on most models; stream parameters set in SriHome app (if at all). Use onvif2 as detector input. sub-stream H.264, 640x360..704x576, 10-15 fps, CBR/VBR ~512 kbps, I-frame interval = 1-2x fps, H.264+/H.265+/smart codec OFF; main stream H.264 or H.265",
+ "quirks": [
+  "Official site documents only the 888888 default device password; RTSP paths are community-sourced (unverified).",
+  "Likely UDP-only RTSP like other Gwell firmware - see generic-onvif fragment.",
+  "Resetting restores 888888."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "SriHome app (P2P, camera ID on label)",
+  "mdns/ssdp": "none documented"
+ },
+ "manuals": [],
+ "sources": [
+  "https://www.sricam.com/srihome/article/id/5f7f120ac0b641a1aa7e3b051fe0026c.html",
+  "https://community.home-assistant.io/t/problem-with-onvif-sricam-camera/36272",
+  "https://matfrapp.blogspot.com/2016/11/sricam-sp009-in-vlc.html",
+  "https://business.yoosee.com/blog/yoosee-ip-camera-vlc-rtsp"
+ ]
+}

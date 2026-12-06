@@ -1,0 +1,143 @@
+{
+ "brand": "Bosch (video business now operated by Keenfinity Group)",
+ "oems": [
+  "Keenfinity (Bosch Security video spin-off; same CPP/BVIP firmware, docs now on knowledge.keenfinity-group.com and resources.keenfinity.tech)",
+  "Bosch INTEOX (open camera platform, same RTSP scheme plus Azena app web server on 8443)",
+  "Legacy Bosch VIDEOJET encoders and AUTODOME/DINION/FLEXIDOME/MIC cameras share the BVIP RTSP parameter scheme"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "rcp_plus": "RCP+ discovery: UDP 1800 IPv4 multicast; IPv6 UDP 1757 with responses to 1758",
+   "rtsp_tunnel": "80 (rtsp_tunnel tunnels RTSP/RTP over the HTTP port)",
+   "inteox_azena_web": 8443,
+   "ssdp": 1900,
+   "ws_discovery": 3702
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "service",
+   "pass": "",
+   "note": "Built-in accounts service (admin), user, live. No default passwords; current firmware (6.x+, CPP7.3/CPP13/CPP14) forces setting the service-level password at first web access or in Configuration Manager ('Before you can use this device you have to secure it with an initial password'). No pages accessible until set."
+  },
+  {
+   "user": "admin",
+   "pass": "admin",
+   "note": "INTEOX only: Azena app web server https://{ip}:8443/ ships admin/admin and forces a change on first login. Not the camera's video login."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T/M on current CPP platforms (ONVIF compliance since firmware 4.10). ONVIF users are managed with the camera user list (firmware 6.30+ allows named users).",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/?inst=1",
+   "models": "All Bosch IP cameras (DINION, FLEXIDOME, AUTODOME, MIC, INTEOX); inst=1 = encoder stream 1. Plain rtsp://{ip}/ also gives stream 1. The '/?' (slash + question mark) is required.",
+   "source": "https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/?inst=2",
+   "models": "All Bosch IP cameras; encoder stream 2",
+   "source": "https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices"
+  },
+  {
+   "stream": "third",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/?inst=3",
+   "models": "CPP13/CPP14 cameras with 3-4 encoder streams (e.g. 5100i/7100i); inst=3 not listed in the 2016 RTSP doc (unverified)",
+   "source": "https://resources.keenfinity.tech/public/documents/User_manual___FLEXID_Operation_Manual_enUS_96531169419.pdf"
+  },
+  {
+   "stream": "main-h264",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/?inst=1&h26x=4",
+   "models": "Force codec: h26x=0 JPEG, 3 MPEG-4, 4 H.264, 5 H.265 (returns the stream configured with that codec)",
+   "source": "https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices"
+  },
+  {
+   "stream": "channel",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/?line={channel}&inst=2",
+   "models": "Multi-channel VIDEOJET encoders and multi-imager cameras; line is 1-based",
+   "source": "https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices"
+  },
+  {
+   "stream": "tunnel",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/rtsp_tunnel?inst=1",
+   "models": "rtsp_tunnel (path, not query) tunnels over HTTP port 80; also used with rec=1 for replay",
+   "source": "https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices"
+  },
+  {
+   "stream": "multicast",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/?inst=1&multicast=1",
+   "models": "Multicast session (configure groups in camera or via mc_group_video/mc_port_video)",
+   "source": "https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/snap.jpg",
+   "auth": "digest/basic (user:pass in URL also shown in Bosch tech note)",
+   "models": "All Bosch IP cameras; returns max resolution JPEG (JPEG stream)",
+   "source": "https://knowledge.keenfinity-group.com/video-systems/article/how-can-i-get-a-snapshot-image-from-bosch-ip-camer"
+  },
+  {
+   "url": "http://{ip}/snap.jpg?JpegSize=1920x1080",
+   "auth": "digest",
+   "models": "JpegSize=S|M|L|XL or exact WxH; parameter names case-sensitive",
+   "source": "https://knowledge.keenfinity-group.com/video-systems/article/how-can-i-get-a-snapshot-image-from-bosch-ip-camer"
+  },
+  {
+   "url": "http://{ip}/snap.jpg?JpegCam={channel}",
+   "auth": "digest",
+   "models": "Multi-channel encoders and FLEXIDOME panoramic 5100i in edge-dewarp mode (JpegCam=1..3)",
+   "source": "https://resources.keenfinity.tech/public/documents/Configuration_Note_enUS_1552286731.pdf"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/?h26x=0",
+   "models": "JPEG stream via RTSP (firmware 4.10+); no documented plain HTTP multipart MJPEG endpoint - browser push uses snap.jpg polling (pushimage.js)",
+   "source": "https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices"
+  }
+ ],
+ "substream_setup": "Web UI: Configuration > Camera > Encoder Streams. Set Stream limits (stream 1 runs at the max selected resolution; streams 2 and 3 can be downscaled), Coding standard per stream (H.264 for stream 2), then edit the Non-recording profile (and Active/Recording profile if recording) via the pencil icon > Encoder Profile: resolution 640x360 or 704x576-class, frame rate via encoding interval (aim 10-15 fps), Maximum bit rate ~512 kbps, GOP structure IP with I-frame distance 1-2x fps, Intelligent streaming / bitrate optimisation OFF or low for detection streams. Use rtsp://{ip}/?inst=2 for the sub stream; stream 1 (inst=1) H.264 or H.265 at full resolution. Bosch recommends default profiles unless familiar with the parameters.",
+ "quirks": [
+  "URL must contain '/?' before parameters (e.g. rtsp://ip/?inst=2); rtsp_tunnel is a path, not a query parameter.",
+  "When edge/VRM recording is active, the Recording profile overrides the Non-recording profile, so stream settings may change.",
+  "Fourth stream is JPEG-only at max resolution (5100i).",
+  "No DHCP: factory default is DHCP On plus Link-Local (169.254.x.x auto-IP); legacy firmware defaulted to 192.168.0.1 (unverified for current models).",
+  "Password policy: 8-19 chars, upper+lower, digit, special; characters @ & < > : + are not allowed (affects URL-embedded credentials positively).",
+  "H.264 RTP payload type fixed to 35 on older BVIP firmware (per Bosch RTSP tech note, via search index).",
+  "Bosch video documentation migrated from community.boschsecurity.com / cdn.commerce.boschsecurity.com (DNS dead as of 2026-12) to Keenfinity domains."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Bosch Configuration Manager (Windows; sets initial service password), Project Assistant app (mobile), IP Helper (lightweight finder, unverified current availability)",
+  "mdns/ssdp": "Configuration Manager discovers via RCP+ (UDP 1800 IPv4 multicast; 1757/1758 IPv6), SSDP/UPnP (1900) and WS-Discovery (3702)"
+ },
+ "manuals": [
+  {
+   "title": "FLEXIDOME indoor/outdoor 5100i (IR) User Manual 2023-05 V04 (F.01U.394.427)",
+   "model_family": "FLEXIDOME IP 5100i (NDV-5702/5703/5704-A(L), NDE-5702/5703/5704-A(L))",
+   "url": "https://resources.keenfinity.tech/public/documents/User_manual___FLEXID_Operation_Manual_enUS_96531169419.pdf",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "DINION inteox 7100i IR / FLEXIDOME inteox 7100i User Manual",
+   "model_family": "INTEOX 7100i",
+   "url": "https://resources.keenfinity.tech/public/documents/BDL_UM_DINION_inteox_Operation_Manual_enUS_88518322571.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices",
+  "https://knowledge.keenfinity-group.com/video-systems/article/how-can-i-get-a-snapshot-image-from-bosch-ip-camer",
+  "https://knowledge.keenfinity-group.com/video-systems/article/is-there-a-default-password-for-inteox-cameras",
+  "https://resources.keenfinity.tech/public/documents/Configuration_Note_enUS_1552286731.pdf",
+  "https://resources.keenfinity.tech/public/documents/User_manual___FLEXID_Operation_Manual_enUS_96531169419.pdf",
+  "https://resources.keenfinity.tech/public/documents/BDL_UM_DINION_inteox_Operation_Manual_enUS_88518322571.pdf",
+  "https://knowledge.keenfinity-group.com/video-systems/article/what-ports-does-configuration-manager-use-for-devi"
+ ]
+}

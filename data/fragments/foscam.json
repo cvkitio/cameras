@@ -1,0 +1,106 @@
+{
+ "brand": "Foscam",
+ "oems": [
+  "Amcrest (early Foscam-derived models only, historical; current Amcrest is Dahua OEM - unverified)",
+  "Wansview / Tenvis / Agasio used Foscam-clone SD firmware historically (unverified)"
+ ],
+ "default_ports": {
+  "rtsp": 88,
+  "http": 88,
+  "https": 443,
+  "onvif": 888,
+  "other": {
+   "note": "RTSP shares the HTTP port (88) on most HD models; if the Port page shows a separate RTSP port, use that instead (some models list 554 or 443 - check Settings > Network > Port)"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "Factory default administrator is admin with no password; the camera forces a new username/password at first login (newer firmware requires changing the admin username too - unverified). Reset button ~5 s restores defaults."
+  }
+ ],
+ "onvif": "yes - HD models (FI98xx/FI99xx, C/R/G/V/T/D/SD series) support ONVIF (manual: ONVIF 2.2.1, Profile S); default ONVIF port 888 (FI9816P: enable ONVIF/RTSP on the Onvif settings page).",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/videoMain",
+   "models": "Foscam HD cameras (FI98xx/FI99xx, C1/C2/C2M/C5M, R2/R4/R5, X3/X5, G2/G4/G4EP, V5P/V5EP/V8EP, T5EP/T8EP, SD2/SD4/SD8, D2EP/D4Z, S41/F41, VD1); port defaults to 88 (HTTP port)",
+   "source": "https://www.foscam.com/faqs/view.html?id=81"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/videoSub",
+   "models": "Foscam HD cameras",
+   "source": "https://www.foscam.com/faqs/view.html?id=81"
+  },
+  {
+   "stream": "audio",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/audio",
+   "models": "audio only, no video",
+   "source": "https://www.foscam.com/faqs/view.html?id=81"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}:{port}/cgi-bin/CGIProxy.fcgi?cmd=snapPicture2&usr={user}&pwd={pass}",
+   "auth": "query-string usr/pwd",
+   "models": "HD cameras with CGIProxy API (Foscam IPCamera CGI > 1.0.16); returns JPEG directly (snapPicture returns an HTML page linking to a temp JPEG). Not found on a foscam.com page - from Foscam IPCamera CGI User Guide copies hosted by third parties (unverified against official domain)",
+   "source": "https://www.manualslib.com/manual/1466496/Foscam-Cgi.html"
+  },
+  {
+   "url": "http://{ip}:{port}/snapshot.cgi?user={user}&pwd={pass}",
+   "auth": "query-string",
+   "models": "legacy SD (MJPEG-era) cameras FI8904W/FI8905W/FI8910W/FI8918W etc. (unverified, from IPCAM CGI SDK 2.1)",
+   "source": "https://cdn.hackaday.io/files/12452532746368/IPCAM CGI SDK 2.1.pdf"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "http://{ip}:{port}/cgi-bin/CGIStream.cgi?cmd=GetMJStream&usr={user}&pwd={pass}",
+   "models": "HD cameras listed in FAQ 128 (VD1, F41, S41, SD2, D4Z, C2M V5/V6, X3/X5/R3/R5, G4C, SD4, V5EP, V8EP, T5EP, T8EP, V5P, C5M, SD8P, R2C, R4S, G2EP, G4EP, D2EP, FI9821P/FI9826P/FI9831P/FI9828P/FI9803P/FI9853EP/FI9851P etc.); FIRST switch sub stream to MJPEG with http://{ip}:{port}/cgi-bin/CGIProxy.fcgi?cmd=setSubStreamFormat&format=1&usr={user}&pwd={pass} (this replaces the H.264 videoSub)",
+   "source": "https://www.foscam.com/faqs/view.html?id=128"
+  },
+  {
+   "url": "http://{ip}:{port}/videostream.cgi?user={user}&pwd={pass}",
+   "models": "legacy SD cameras FI8910W, FI8910E, FI8918W, FI8919W, FI8916W, FI8908W, FI8905W, FI8904W, FI8905E, FI8909W, FI8907W, FI8906W (MJPEG only, no RTSP)",
+   "source": "https://www.foscam.com/faqs/view.html?id=128"
+  }
+ ],
+ "substream_setup": "Web UI: Settings > Video > Video Settings, sub stream tab: Stream Type (HD/Equilibrium/Smooth/custom), Resolution VGA (640x480/640x360), Frame Rate 10-15, Bit Rate 512K, Key Frame Interval = 1-2x fps, Rate Control CBR or VBR; keep sub stream format H.264 (setSubStreamFormat format=0) - format=1 switches it to MJPEG. Main stream H.264 (H.265 models: keep H.264 if supported). NAA (Network Auto-Adaptability) should stay OFF (default) so bitrate does not fluctuate.",
+ "quirks": [
+  "RTSP is served on the HTTP port (88) unless the Port page lists a dedicated RTSP port - a frequent source of 554 connection failures.",
+  "One FI98xx manual states the dedicated RTSP port default is 443 on models that have one (FI9816P) - verify on the Port page.",
+  "Switching sub stream to MJPEG (setSubStreamFormat&format=1) disables the H.264 videoSub RTSP stream.",
+  "Credentials in RTSP URL can be omitted if the camera allows anonymous (manual examples) - not recommended.",
+  "Legacy SD (FI89xx) cameras are MJPEG/CGI only (videostream.cgi, snapshot.cgi), no RTSP/ONVIF.",
+  "Newer Foscam cloud-centric/battery models (e.g. battery cams, doorbell VD1 on battery) may not expose RTSP (unverified).",
+  "Firmware limits concurrent viewers (multi-camera panel up to 9) - many simultaneous RTSP pulls may fail (unverified)."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Foscam Equipment Search Tool / IP Camera Tool (LAN broadcast; UDP 10000 - unverified)",
+  "mdns/ssdp": "UPnP/SSDP supported on many models (unverified)"
+ },
+ "manuals": [
+  {
+   "title": "User Manual for FI9961EP / D2EP V1.1.2",
+   "model_family": "FI9961EP / D2EP outdoor PoE bullet",
+   "url": "https://us.foscam.com/Uploads/usermanual/2020-04-07/User%20Manual%20for%20FI9961EP%20D2EP%20User%20Manual_V1.1.2_English.pdf",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "User Manual for FI9821P/FI9831P/FI9826P/FI9816P V4.0",
+   "model_family": "indoor pan/tilt HD cameras",
+   "url": "https://www.foscam.com/Uploads/usermanual/2020-05-29/User%20Manual%20for%20FI9821P%20FI9831P%20FI9826P%20FI9816P%20V4.0_English.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://www.foscam.com/faqs/view.html?id=81",
+  "https://www.foscam.com/faqs/view.html?id=128",
+  "https://us.foscam.com/Uploads/usermanual/2020-04-07/User%20Manual%20for%20FI9961EP%20D2EP%20User%20Manual_V1.1.2_English.pdf",
+  "https://www.foscam.com/Uploads/usermanual/2020-05-29/User%20Manual%20for%20FI9821P%20FI9831P%20FI9826P%20FI9816P%20V4.0_English.pdf",
+  "https://www.manualslib.com/manual/1466496/Foscam-Cgi.html (secondary, copy of vendor CGI guide)"
+ ]
+}

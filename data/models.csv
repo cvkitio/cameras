@@ -1,0 +1,376 @@
+brand,model,stream,url_pattern,protocol,port,source
+Amcrest,IP2M-841B-V3,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP
+Amcrest,IP2M-841B-V3,mjpeg,http://{ip}/cgi-bin/mjpg/video.cgi?channel=1&subtype=1,http-mjpeg,80,https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf
+Amcrest,IP4M-1052W-AI,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP
+Amcrest,IP5M-1190EW,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP
+Amcrest,IP8M-2496EW-V2,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP
+Amcrest,IP8M-2496EW-V2,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf
+Amcrest,IP8M-T2499EW,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/33275473076749-Accessing-Amcrest-Products-Using-RTSP
+Amcrest,IP8M-T2499EW,snapshot,http://{ip}/cgi-bin/snapshot.cgi?channel=1,http-snapshot,80,https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf
+Amcrest,IP8M-T2499EW,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf
+Amcrest,NV4116E,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=0,rtsp,554,https://support.amcrest.com/hc/en-us/articles/360001211792-RTSP-Stream-URLs-for-NVRs-NVR
+Annke,C800,main,rtsp://{user}:{pass}@{ip}:{port}/H264/ch1/main/av_stream,rtsp,554,https://docs.frigate.video/configuration/camera_specific
+Aqara,"Camera Hub G2H Pro (RTSP option, unverified)",main,rtsp://{user}:{pass}@{ip}:8554/360p,rtsp,8554,https://www.aqara.com/en/product/camera-hub-g2h-pro/
+Aqara,"Camera Hub G3 (RTSP option, unverified)",main,rtsp://{user}:{pass}@{ip}:8554/360p,rtsp,8554,https://www.aqara.com/en/product/camera-hub-g3/
+Avigilon,H5A Modular,main,rtsp://{user}:{pass}@{ip}:{port}/defaultPrimary?streamType=u,rtsp,554,unverified (vendor page JS-only): https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US
+Avigilon,H5A Modular,sub,rtsp://{user}:{pass}@{ip}:{port}/defaultSecondary?streamType=u,rtsp,554,unverified (vendor page JS-only): https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US
+Avigilon,H5A Multisensor / H6A Dual Head,channel,rtsp://{user}:{pass}@{ip}:{port}/defaultPrimary{channel}?streamType=u,rtsp,554,unverified (vendor page JS-only): https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Multi-sensor-Camera?language=en_US
+Avigilon,H6A Bullet,main,rtsp://{user}:{pass}@{ip}:{port}/defaultPrimary?streamType=u,rtsp,554,unverified (vendor page JS-only): https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US
+Avigilon,H6A Bullet,sub,rtsp://{user}:{pass}@{ip}:{port}/defaultSecondary?streamType=u,rtsp,554,unverified (vendor page JS-only): https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US
+Avigilon,H6A Dome,main,rtsp://{user}:{pass}@{ip}:{port}/defaultPrimary?streamType=u,rtsp,554,unverified (vendor page JS-only): https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US
+Avigilon,H6A Dome,sub,rtsp://{user}:{pass}@{ip}:{port}/defaultSecondary?streamType=u,rtsp,554,unverified (vendor page JS-only): https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US
+Avigilon,H6A PTZ,main,rtsp://{user}:{pass}@{ip}:{port}/defaultPrimary?streamType=u,rtsp,554,unverified (vendor page JS-only): https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US
+Avigilon,H6A PTZ,sub,rtsp://{user}:{pass}@{ip}:{port}/defaultSecondary?streamType=u,rtsp,554,unverified (vendor page JS-only): https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US
+Avigilon,H6X Dome / H6X Bullet,main,rtsp://{user}:{pass}@{ip}:{port}/defaultPrimary?streamType=u,rtsp,554,unverified (vendor page JS-only): https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US
+Avigilon,H6X Dome / H6X Bullet,sub,rtsp://{user}:{pass}@{ip}:{port}/defaultSecondary?streamType=u,rtsp,554,unverified (vendor page JS-only): https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US
+Axis,All AXIS OS devices,onvif,http://{ip}/onvif/device_service,onvif,80,https://www.axis.com/dam/public/86/91/02/initial-device-access-changes-en-US-115245.pdf
+Axis,AXIS M3085-V / M3086-V,main,rtsp://{user}:{pass}@{ip}:{port}/axis-media/media.amp?videocodec=h264,rtsp,554,https://help.axis.com/download/um_axis_m3085_v_t10179857_2607.pdf ; https://developer.axis.com/vapix/network-video/video-streaming/
+Axis,AXIS M3085-V / M3086-V,mjpeg,http://{ip}/axis-cgi/mjpg/video.cgi?resolution=640x360&fps=10,http-mjpeg,80,https://developer.axis.com/vapix/network-video/video-streaming/
+Axis,AXIS M3085-V / M3086-V,snapshot,http://{ip}/axis-cgi/jpg/image.cgi?resolution=640x360,http-snapshot,80,https://developer.axis.com/vapix/network-video/video-streaming/
+Axis,AXIS M3085-V / M3086-V,sub,rtsp://{user}:{pass}@{ip}:{port}/axis-media/media.amp?videocodec=h264&resolution=640x360&fps=15,rtsp,554,https://developer.axis.com/vapix/network-video/video-streaming/
+Axis,AXIS P3265-V / P3265-LVE,main,rtsp://{user}:{pass}@{ip}:{port}/axis-media/media.amp?videocodec=h264,rtsp,554,https://help.axis.com/download/um_p3265_v_t10175574_2607.pdf ; https://developer.axis.com/vapix/network-video/video-streaming/
+Axis,AXIS P3265-V / P3265-LVE,mjpeg,http://{ip}/axis-cgi/mjpg/video.cgi?resolution=640x360&fps=10,http-mjpeg,80,https://developer.axis.com/vapix/network-video/video-streaming/
+Axis,AXIS P3265-V / P3265-LVE,snapshot,http://{ip}/axis-cgi/jpg/image.cgi?resolution=640x360,http-snapshot,80,https://developer.axis.com/vapix/network-video/video-streaming/
+Axis,AXIS P3265-V / P3265-LVE,sub,rtsp://{user}:{pass}@{ip}:{port}/axis-media/media.amp?videocodec=h264&resolution=640x360&fps=15,rtsp,554,https://developer.axis.com/vapix/network-video/video-streaming/
+Axis,Multi-sensor cameras and multi-channel encoders (any AXIS OS),channel,rtsp://{user}:{pass}@{ip}:{port}/axis-media/media.amp?camera={channel},rtsp,554,https://developer.axis.com/vapix/network-video/video-streaming/
+Bosch,All BVIP devices,mjpeg,rtsp://{user}:{pass}@{ip}:{port}/?h26x=0,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices
+Bosch,DINION inteox 7100i IR / FLEXIDOME inteox 7100i,main,rtsp://{user}:{pass}@{ip}:{port}/?inst=1,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices
+Bosch,DINION inteox 7100i IR / FLEXIDOME inteox 7100i,snapshot,http://{ip}/snap.jpg?JpegSize=1920x1080,http-snapshot,80,https://knowledge.keenfinity-group.com/video-systems/article/how-can-i-get-a-snapshot-image-from-bosch-ip-camer
+Bosch,DINION inteox 7100i IR / FLEXIDOME inteox 7100i,sub,rtsp://{user}:{pass}@{ip}:{port}/?inst=2,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices
+Bosch,"FLEXIDOME IP 5100i (NDV-5702-A/AL, NDV-5703-A/AL, NDV-5704-A/AL, NDE-5702-A/AL, NDE-5703-A/AL, NDE-5704-A/AL)",main,rtsp://{user}:{pass}@{ip}:{port}/?inst=1,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices
+Bosch,"FLEXIDOME IP 5100i (NDV-5702-A/AL, NDV-5703-A/AL, NDV-5704-A/AL, NDE-5702-A/AL, NDE-5703-A/AL, NDE-5704-A/AL)",snapshot,http://{ip}/snap.jpg?JpegSize=1920x1080,http-snapshot,80,https://knowledge.keenfinity-group.com/video-systems/article/how-can-i-get-a-snapshot-image-from-bosch-ip-camer
+Bosch,"FLEXIDOME IP 5100i (NDV-5702-A/AL, NDV-5703-A/AL, NDV-5704-A/AL, NDE-5702-A/AL, NDE-5703-A/AL, NDE-5704-A/AL)",sub,rtsp://{user}:{pass}@{ip}:{port}/?inst=2,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices
+Bosch,"FLEXIDOME IP 5100i (NDV-5702-A/AL, NDV-5703-A/AL, NDV-5704-A/AL, NDE-5702-A/AL, NDE-5703-A/AL, NDE-5704-A/AL)",third,rtsp://{user}:{pass}@{ip}:{port}/?inst=3,rtsp,554,unverified inst=3; 3 H.26x streams per https://resources.keenfinity.tech/public/documents/User_manual___FLEXID_Operation_Manual_enUS_96531169419.pdf
+Bosch,VIDEOJET X40 XF E (4-ch encoder),channel,rtsp://{user}:{pass}@{ip}:{port}/?line={channel}&inst=1,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices
+Dahua,IPC-HDW2441T-S,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,IPC-HDW2441T-S,snapshot,http://{ip}/cgi-bin/snapshot.cgi?channel=1,http-snapshot,80,https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf
+Dahua,IPC-HDW2441T-S,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,https://dahuawiki.com/Remote_Access/RTSP_via_VLC
+Dahua,IPC-HDW3849H-AS-PV,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,IPC-HDW3849H-AS-PV,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,https://dahuawiki.com/Remote_Access/RTSP_via_VLC
+Dahua,IPC-HDW5442TM-AS,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,IPC-HDW5442TM-AS,third,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=2,rtsp,554,https://dahuawiki.com/Remote_Access/RTSP_via_VLC
+Dahua,IPC-HFW2441S-S,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,IPC-HFW2441S-S,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,https://dahuawiki.com/Remote_Access/RTSP_via_VLC
+Dahua,IPC-K42,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,NVR4108HS-8P-4KS2,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Dahua,NVR4108HS-8P-4KS2,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=1,rtsp,554,https://dahuawiki.com/Remote_Access/Embed_Video_Feed_On_Website
+Dahua,NVR5216-16P-4KS2E,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
+Eufy,eufyCam 2 / 2 Pro (via HomeBase),main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide
+Eufy,eufyCam 3 / 3C (via HomeBase),main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide
+Eufy,Floodlight Cam 2 Pro,main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide
+Eufy,Garage-Control Cam,main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Does-eufy-Garage-Control-Cam-support-RTSP-NAS
+Eufy,Indoor Cam (Solo IndoorCam),main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide
+Eufy,Outdoor Cam (Solo OutdoorCam),main,rtsp://{user}:{pass}@{ip}:554/live0,rtsp,554,https://service.eufy.com/article-description/Device-NAS-RTSP-Configuration-Guide
+Ezviz,CS-C3TN-R100-1K2WFL (C3TN),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-C3TN-R100-1K2WFL (C3TN),main,onvif (admin / verification code; firmware >= V5.3.8),onvif,80,https://support.ezviz.com/product/c3tn+color/39666
+Ezviz,CS-C6N-D0-8B4WF (C6N),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-C8W-A0-1J5WKFL (C8W),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-H3c-R100-1K2WFL (H3c),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-H3c-R100-1K2WFL (H3c),main,onvif (admin / verification code; firmware >= V5.3.8),onvif,80,https://support.ezviz.com/product/c3tn+color/39666
+Ezviz,CS-H4-R201-1H3WKF (H4),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-H6c-R105-1L2WF (H6c),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-H8c-R100-1K2WKFL (H8c),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Ezviz,CS-H8c-R100-1K2WKFL (H8c),main,onvif (admin / verification code; firmware >= V5.3.8),onvif,80,https://support.ezviz.com/product/c3tn+color/39666
+Ezviz,CS-TY1-R105-1J4WF (TY1),main,rtsp://admin:{pass}@{ip}:554/ch1/main,rtsp,554,https://support.ezviz.com/search?keywords=rtsp
+Foscam,D2EP,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,D2EP,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI8910W (legacy SD),mjpeg,http://{ip}:{port}/videostream.cgi?user={user}&pwd={pass},http-mjpeg,80,https://www.foscam.com/faqs/view.html?id=128
+Foscam,FI9821P,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9821P,mjpeg,http://{ip}:88/cgi-bin/CGIStream.cgi?cmd=GetMJStream&usr={user}&pwd={pass},http-mjpeg,88,https://www.foscam.com/faqs/view.html?id=128
+Foscam,FI9821P,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9826P,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9826P,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9828P,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9828P,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9831P,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9831P,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9853EP,mjpeg,http://{ip}:88/cgi-bin/CGIStream.cgi?cmd=GetMJStream&usr={user}&pwd={pass},http-mjpeg,88,https://www.foscam.com/faqs/view.html?id=128
+Foscam,FI9961EP,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,FI9961EP,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,G4EP,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,G4EP,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,SD4,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,SD4,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,T8EP,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,T8EP,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,V5P,main,rtsp://{user}:{pass}@{ip}:88/videoMain,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+Foscam,V5P,sub,rtsp://{user}:{pass}@{ip}:88/videoSub,rtsp,88,https://www.foscam.com/faqs/view.html?id=81
+generic-onvif,Generic/Jooan-type cams (HEURISTIC),main,rtsp://{user}:{pass}@{ip}:554/live/ch00_0,rtsp,554,https://github.com/AlexxIT/go2rtc/blob/master/internal/rtsp/README.md
+generic-onvif,Generic/Jooan-type cams (HEURISTIC),sub,rtsp://{user}:{pass}@{ip}:554/live/ch00_1,rtsp,554,https://github.com/AlexxIT/go2rtc/blob/master/internal/rtsp/README.md
+generic-onvif,HiSilicon IPCAM firmware (HEURISTIC),main,rtsp://{user}:{pass}@{ip}:554/11,rtsp,554,https://www.cctvforum.com/topic/53302-hacking-zosi-dvr-goal-to-access-a-standard-vid-stream/
+generic-onvif,HiSilicon IPCAM firmware (HEURISTIC),sub,rtsp://{user}:{pass}@{ip}:554/12,rtsp,554,https://www.cctvforum.com/topic/53302-hacking-zosi-dvr-goal-to-access-a-standard-vid-stream/
+generic-onvif,HiSilicon IPCAM firmware ucast variant (HEURISTIC),main,rtsp://{user}:{pass}@{ip}:554/ucast/11,rtsp,554,https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP
+generic-onvif,HiSilicon IPCAM firmware ucast variant (HEURISTIC),sub,rtsp://{user}:{pass}@{ip}:554/ucast/12,rtsp,554,https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP
+generic-onvif,minirtsp firmware cams e.g. Night Owl WNIP2 (HEURISTIC),main,rtsp://{user}:{pass}@{ip}:554/ch0_0.264,rtsp,554,https://community.home-assistant.io/t/night-owl-wnip2/301944
+generic-onvif,minirtsp firmware cams e.g. Night Owl WNIP2 (HEURISTIC),sub,rtsp://{user}:{pass}@{ip}:554/ch0_1.264,rtsp,554,https://community.home-assistant.io/t/night-owl-wnip2/301944
+generic-onvif,Yoosee/Gwell-firmware WiFi cams (HEURISTIC),main,rtsp://{user}:{pass}@{ip}:554/onvif1,rtsp,554,https://business.yoosee.com/blog/yoosee-ip-camera-vlc-rtsp
+generic-onvif,Yoosee/Gwell-firmware WiFi cams (HEURISTIC),sub,rtsp://{user}:{pass}@{ip}:554/onvif2,rtsp,554,https://business.yoosee.com/blog/yoosee-home-assistant-setup
+Grandstream,GSC3610/GSC3615,main,rtsp://{user}:{pass}@{ip}:{port}/0,rtsp,554,https://www.grandstream.com/hubfs/Product_Documentation/GSC36XX_usermanual.pdf
+Grandstream,GSC3610/GSC3615,sub,rtsp://{user}:{pass}@{ip}:{port}/4,rtsp,554,https://www.grandstream.com/hubfs/Product_Documentation/GSC36XX_usermanual.pdf
+Grandstream,GSC3610/GSC3615/GSC3620,main,https://{user}:{pass}@{ip}:{port}/jpeg/mjpeg.html,http-mjpeg,443,https://www.grandstream.com/hubfs/Product_Documentation/GSC36XX_usermanual.pdf
+Grandstream,GSC3610/GSC3615/GSC3620 (anonymous live view enabled),main,https://{ip}:{port}/anonymous/snapshot/view.jpg,http-snapshot,443,https://www.grandstream.com/hubfs/Product_Documentation/GSC36XX_usermanual.pdf
+Grandstream,GSC3620,main,rtsp://{user}:{pass}@{ip}:{port}/0,rtsp,554,https://www.grandstream.com/hubfs/Product_Documentation/GSC362X_usermanual.pdf
+Grandstream,GSC3620,sub,rtsp://{user}:{pass}@{ip}:{port}/4,rtsp,554,https://www.grandstream.com/hubfs/Product_Documentation/GSC362X_usermanual.pdf
+Grandstream,"GSC36XX (fw 1.0.1.3, unverified)",third,rtsp://{user}:{pass}@{ip}:{port}/8,rtsp,554,https://documentation.grandstream.com/knowledge-base/gsc36xx-user-manual/
+Grandstream,GXV3610_HD/FHD v2,main,rtsp://{user}:{pass}@{ip}:{port}/0,rtsp,554,https://www.grandstream.com/hubfs/Product_Documentation/GXV3610hd_fhd_usermanual_v2_english.pdf
+Grandstream,GXV3610_HD/FHD v2,sub,rtsp://{user}:{pass}@{ip}:{port}/4,rtsp,554,https://www.grandstream.com/hubfs/Product_Documentation/GXV3610hd_fhd_usermanual_v2_english.pdf
+Grandstream,GXV36xx/GXV3651FHD/GXV3672/GXV3674 (HTTP API),main,http://{ip}/snapshot/view0.jpg,http-snapshot,80,https://www.grandstream.com/hubfs/Product_Documentation/grandstream_http_api_1.0.0.54.pdf
+Grandstream,GXV36xx/GXV3651FHD/GXV3672/GXV3674 (HTTP API),sub,http://{ip}/snapshot/view4.jpg,http-snapshot,80,https://www.grandstream.com/hubfs/Product_Documentation/grandstream_http_api_1.0.0.54.pdf
+Hanwha Vision,Multi-sensor (PNM series),channel,rtsp://{user}:{pass}@{ip}:{port}/{channel}/profile2/media.smp,rtsp,554,https://support.hanwhavision.com/hc/en-001/articles/47257361792659-What-are-the-RTSP-URLs-of-Hanwha-Devices
+Hanwha Vision,Wisenet NVR/DVR,nvr,rtsp://{user}:{pass}@{ip}:{port}/LiveChannel/{channel}/media.smp,rtsp,554,https://support.hanwhavision.com/hc/en-001/articles/47257361792659-What-are-the-RTSP-URLs-of-Hanwha-Devices
+Hanwha Vision,Wisenet X XNB-6003 / XNB-8003 / XNB-9003,main,rtsp://{user}:{pass}@{ip}:{port}/profile2/media.smp,rtsp,554,https://support.hanwhavision.com/hc/en-us/articles/47256874514195-How-to-use-Wisenet-cameras-with-exacqVision ; https://hvsgmpprdstorage.blob.core.windows.net/pim/XNO-6083R/Manuals_XNO-6083R%2CXNO-8083R%2CXNO-9083R%2CXNB-6003%2CXNB-8003%2CXNB-9003_260101_EN.pdf
+Hanwha Vision,Wisenet X XNB-6003 / XNB-8003 / XNB-9003,main-h265,rtsp://{user}:{pass}@{ip}:{port}/profile3/media.smp,rtsp,554,https://support.hanwhavision.com/hc/en-us/articles/47256874514195-How-to-use-Wisenet-cameras-with-exacqVision
+Hanwha Vision,Wisenet X XNB-6003 / XNB-8003 / XNB-9003,snapshot,http://{ip}/stw-cgi/video.cgi?msubmenu=snapshot&action=view,http-snapshot,80,https://support.hanwhavision.com/hc/en-001/articles/47286253361427-Cameras-How-to-Capture-a-Snapshot-from-a-Multi-sensor-Camera
+Hanwha Vision,Wisenet X XNB-6003 / XNB-8003 / XNB-9003,sub,rtsp://{user}:{pass}@{ip}:{port}/profile{n}/media.smp,rtsp,554,https://support.hanwhavision.com/hc/en-001/articles/47257361792659-What-are-the-RTSP-URLs-of-Hanwha-Devices
+Hanwha Vision,Wisenet X XNO-6083R / XNO-8083R / XNO-9083R,main,rtsp://{user}:{pass}@{ip}:{port}/profile2/media.smp,rtsp,554,https://support.hanwhavision.com/hc/en-us/articles/47256874514195-How-to-use-Wisenet-cameras-with-exacqVision ; https://hvsgmpprdstorage.blob.core.windows.net/pim/XNO-6083R/Manuals_XNO-6083R%2CXNO-8083R%2CXNO-9083R%2CXNB-6003%2CXNB-8003%2CXNB-9003_260101_EN.pdf
+Hanwha Vision,Wisenet X XNO-6083R / XNO-8083R / XNO-9083R,main-h265,rtsp://{user}:{pass}@{ip}:{port}/profile3/media.smp,rtsp,554,https://support.hanwhavision.com/hc/en-us/articles/47256874514195-How-to-use-Wisenet-cameras-with-exacqVision
+Hanwha Vision,Wisenet X XNO-6083R / XNO-8083R / XNO-9083R,snapshot,http://{ip}/stw-cgi/video.cgi?msubmenu=snapshot&action=view,http-snapshot,80,https://support.hanwhavision.com/hc/en-001/articles/47286253361427-Cameras-How-to-Capture-a-Snapshot-from-a-Multi-sensor-Camera
+Hanwha Vision,Wisenet X XNO-6083R / XNO-8083R / XNO-9083R,sub,rtsp://{user}:{pass}@{ip}:{port}/profile{n}/media.smp,rtsp,554,https://support.hanwhavision.com/hc/en-001/articles/47257361792659-What-are-the-RTSP-URLs-of-Hanwha-Devices
+Hikvision,DS-2CD1043G2-I,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2047G2-L,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2047G2-L,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/102,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2143G2-I,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2143G2-I,snapshot,http://{ip}/ISAPI/Streaming/channels/101/picture,http-snapshot,80,https://www.hikvision.com/content/dam/hikvision/vn/webinar/Thang3_Hikvision_Tich_Hop_He_Thong_Overview-of-3rd-Party-Integration.pdf
+Hikvision,DS-2CD2143G2-I,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/102,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2386G2-IU,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2387G2-LU,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2387G2-LU,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/102,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2CD2T87G2-L,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-2DE4A425IWG-E,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129022-do-you-have-an-example-showing-the-format-for-getting-a-rtsp-stream-from-a-camera-
+Hikvision,DS-7608NI-I2/8P,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}01,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
+Hikvision,DS-7608NI-I2/8P,snapshot,http://{ip}/ISAPI/ContentMgmt/StreamingProxy/channels/{channel}01/picture,http-snapshot,80,https://www.hikvision.com/content/dam/hikvision/vn/webinar/Thang3_Hikvision_Tich_Hop_He_Thong_Overview-of-3rd-Party-Integration.pdf
+Hikvision,DS-7608NI-I2/8P,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}02,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
+Hikvision,DS-7608NI-M2,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}01,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
+Hikvision,DS-7616NI-I2/16P,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}01,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
+Hikvision,DS-7616NI-I2/16P,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}02,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
+i-PRO,All i-PRO H.265 cameras,mjpeg,http://{ip}/cgi-bin/mjpeg?stream=1,http-mjpeg,80,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,All i-PRO H.265 cameras,snapshot,http://{ip}/cgi-bin/camera?resolution=640&stream=1,http-snapshot,80,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,"All i-PRO H.265 cameras (legacy, H.264 only)",main,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/h264/stream_1,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S1536LTN,main,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_1,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S1536LTN,sub,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_2,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S15700-V2LK / WV-S15500-V3LN,main,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_1,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S15700-V2LK / WV-S15500-V3LN,sub,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_2,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S22500-V3L,main,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_1,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S22500-V3L,sub,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_2,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S25700-V2LN / WV-S25500-V3LN,main,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_1,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S25700-V2LN / WV-S25500-V3LN,sub,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_2,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S65302-Z2 / WV-S61302-Z4,main,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_1,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S65302-Z2 / WV-S61302-Z4,sub,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_2,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S85702-F3L / WV-S85402-V2L / WV-U85402-V2L (multi-sensor),channel,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_1/ch_{channel},rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-S85702-F3L / WV-S85402-V2L / WV-U85402-V2L (multi-sensor),sub,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_2/ch_{channel},rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-X86531-Z2,main,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_1,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+i-PRO,WV-X86531-Z2,sub,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/stream_2,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
+Imou,Bullet 2E,main,rtsp://admin:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=0 (unverified),rtsp,554,https://www.imou.com/support/product-support
+Imou,Bullet 2E,sub,rtsp://admin:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=1 (unverified),rtsp,554,https://www.imou.com/support/product-support
+Imou,Cruiser,main,rtsp://admin:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=0 (unverified),rtsp,554,https://www.imou.com/support/product-support
+Imou,Ranger 2,main,rtsp://admin:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=0 (unverified),rtsp,554,https://www.imou.com/support/product-support
+Lorex,Dahua-based Lorex NVR/DVR (N/NR/D series),main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=0,rtsp,554,https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr
+Lorex,Dahua-based Lorex NVR/DVR (N/NR/D series),sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=1,rtsp,554,https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr
+Lorex,E863SD,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0 (unverified per model),rtsp,554,https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr
+Lorex,E910AB,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0 (unverified per model),rtsp,554,https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr
+Lorex,Lorex Connect X5 4K turret,main,onvif GetStreamUri (RTSP path unpublished),onvif,80,https://www.lorex.com/blogs/help/x-series-lorex-connect-xc-4k-8ch-nvr-faqs-troubleshooting
+Lorex,Lorex Connect XC 4K NVR,main,onvif GetStreamUri (RTSP path unpublished),onvif,80,https://www.lorex.com/blogs/help/x-series-lorex-connect-xc-4k-8ch-nvr-faqs-troubleshooting
+Milesight,Fisheye cameras (multi-channel mode ch01..05: main/sub/third/fourth/fifth),main,rtsp://{user}:{pass}@{ip}:{port}/main,rtsp,554,https://www.milesight.com/support/download/document-center/ipc-series/fisheye/en/user-manual/rtsp.html
+Milesight,"Milesight NVR (ch_1YY, YY=00-based channel)",main,rtsp://{user}:{pass}@{ip}:{port}/ch_1{channel},rtsp,554,https://support.milesight.com/support/solutions/articles/69000859092-rtsp-stream-of-milesight-network-camera-nvr-vms
+Milesight,"Milesight NVR (ch_4YY, YY=00-based channel)",sub,rtsp://{user}:{pass}@{ip}:{port}/ch_4{channel},rtsp,554,https://support.milesight.com/support/solutions/articles/69000810434-how-to-accesss-milesight-nvr-via-multicast
+Milesight,MS-C5321-FPE AI multi-directional,main,rtsp://{user}:{pass}@{ip}:{port}/sensor{channel}/main,rtsp,554,https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq
+Milesight,MS-C5321-FPE AI multi-directional,sub,rtsp://{user}:{pass}@{ip}:{port}/sensor{channel}/sub,rtsp,554,https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq
+Milesight,MS-C8477-HPG1 AI dual-sensor,main,rtsp://{user}:{pass}@{ip}:{port}/channel{channel}/main,rtsp,554,https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq
+Milesight,MS-C8477-HPG1 AI dual-sensor,sub,rtsp://{user}:{pass}@{ip}:{port}/channel{channel}/sub,rtsp,554,https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq
+Milesight,MS-Cxxxx network cameras (MJPEG codec),main,http://{user}:{pass}@{ip}:{port}/ipcam/mjpeg.cgi,http-mjpeg,80,https://resource.milesight.com/milesight/security/document/user-manual/ipc/milesight-network-camera-user-manual.pdf
+Milesight,MS-Cxxxx network cameras (MJPEG codec),sub,http://{user}:{pass}@{ip}:{port}/ipcam/mjpegcif.cgi,http-mjpeg,80,https://resource.milesight.com/milesight/security/document/user-manual/ipc/milesight-network-camera-user-manual.pdf
+Milesight,MS-Cxxxx network cameras (MJPEG codec),third,http://{user}:{pass}@{ip}:{port}/ipcam/mjpegthird.cgi,http-mjpeg,80,https://resource.milesight.com/milesight/security/document/user-manual/ipc/milesight-network-camera-user-manual.pdf
+Milesight,"MS-Cxxxx network cameras (older firmware, unverified)",main,http://{ip}/cgi-bin/operator/snapshot.cgi?mainstream,http-snapshot,80,https://joyce-it.cz/files/produkty/ip-dohledove-systemy/ovladace-prirucky/TroubleShooting-Milesight.pdf
+Milesight,"MS-Cxxxx standard network cameras (bullet/dome/turret/pro box, NDAA series)",main,rtsp://{user}:{pass}@{ip}:{port}/main,rtsp,554,https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq
+Milesight,"MS-Cxxxx standard network cameras (bullet/dome/turret/pro box, NDAA series)",sub,rtsp://{user}:{pass}@{ip}:{port}/sub,rtsp,554,https://support.milesight.com/support/solutions/articles/69000884009-milesight-network-camera-faq
+Milesight,"MS-Cxxxx standard network cameras (bullet/dome/turret/pro box, NDAA series)",third,rtsp://{user}:{pass}@{ip}:{port}/third,rtsp,554,https://resource.milesight.com/milesight/security/document/user-manual/ipc/milesight-network-camera-user-manual.pdf
+MOBOTIX,MOBOTIX 7 / Mx6 (ONVIF mode),onvif,rtsp://{user}:{pass}@{ip}:{port}/stream/onvif-{token},rtsp,554,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf
+MOBOTIX,MOBOTIX 7 c71 / p71 / v71 / Q71,main,rtsp://{user}:{pass}@{ip}:{port}/stream/profile0,rtsp,554,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf ; https://www.mobotix.com/sites/default/files/2026-11/Mx_QI_M73_V8.29_EN_20261103.pdf
+MOBOTIX,MOBOTIX 7 c71 / p71 / v71 / Q71,mjpeg,http://{ip}/control/faststream.jpg?stream=full,http-mjpeg,80,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf
+MOBOTIX,MOBOTIX 7 c71 / p71 / v71 / Q71,snapshot,http://{ip}/record/current.jpg,http-snapshot,80,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf
+MOBOTIX,MOBOTIX 7 M73,main,rtsp://{user}:{pass}@{ip}:{port}/stream/profile0,rtsp,554,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf ; https://www.mobotix.com/sites/default/files/2026-11/Mx_QI_M73_V8.29_EN_20261103.pdf
+MOBOTIX,MOBOTIX 7 M73,mjpeg,http://{ip}/control/faststream.jpg?stream=full,http-mjpeg,80,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf
+MOBOTIX,MOBOTIX 7 M73,snapshot,http://{ip}/record/current.jpg,http-snapshot,80,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf
+MOBOTIX,MOBOTIX 7 S74,main,rtsp://{user}:{pass}@{ip}:{port}/stream/profile0,rtsp,554,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf ; https://www.mobotix.com/sites/default/files/2026-11/Mx_QI_M73_V8.29_EN_20261103.pdf
+MOBOTIX,MOBOTIX 7 S74,mjpeg,http://{ip}/control/faststream.jpg?stream=full,http-mjpeg,80,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf
+MOBOTIX,MOBOTIX 7 S74,snapshot,http://{ip}/record/current.jpg,http-snapshot,80,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf
+MOBOTIX,MOVE (all),snapshot,http://{ip}/cgi-bin/jpg/image.cgi,http-snapshot,80,https://www.mobotix.com/sites/default/files/2022-03/Mx_RM_MOVE%20Camera%20Standard%20API%20Specification_V1-00_EN_20220330.pdf
+MOBOTIX,MOVE Mx-BC2A-2-IR,main,rtsp://{user}:{pass}@{ip}:{port}/h264,rtsp,554,https://www.mobotix.com/sites/default/files/2022-03/Mx_RM_MOVE%20Camera%20Standard%20API%20Specification_V1-00_EN_20220330.pdf
+MOBOTIX,MOVE Mx-BC2A-2-IR,sub,rtsp://{user}:{pass}@{ip}:{port}/h264_2,rtsp,554,https://www.mobotix.com/sites/default/files/2022-03/Mx_RM_MOVE%20Camera%20Standard%20API%20Specification_V1-00_EN_20220330.pdf
+MOBOTIX,MOVE Mx-SD1A-340-IR,main,rtsp://{user}:{pass}@{ip}:{port}/h264,rtsp,554,https://www.mobotix.com/sites/default/files/2022-03/Mx_RM_MOVE%20Camera%20Standard%20API%20Specification_V1-00_EN_20220330.pdf
+MOBOTIX,MOVE Mx-SD1A-340-IR,sub,rtsp://{user}:{pass}@{ip}:{port}/h264_2,rtsp,554,https://www.mobotix.com/sites/default/files/2022-03/Mx_RM_MOVE%20Camera%20Standard%20API%20Specification_V1-00_EN_20220330.pdf
+MOBOTIX,MOVE Mx-VD2A-2-IR,main,rtsp://{user}:{pass}@{ip}:{port}/h264,rtsp,554,https://www.mobotix.com/sites/default/files/2022-03/Mx_RM_MOVE%20Camera%20Standard%20API%20Specification_V1-00_EN_20220330.pdf
+MOBOTIX,MOVE Mx-VD2A-2-IR,sub,rtsp://{user}:{pass}@{ip}:{port}/h264_2,rtsp,554,https://www.mobotix.com/sites/default/files/2022-03/Mx_RM_MOVE%20Camera%20Standard%20API%20Specification_V1-00_EN_20220330.pdf
+MOBOTIX,Mx6 M16 / S16,main,rtsp://{user}:{pass}@{ip}:{port}/stream/profile0,rtsp,554,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf ; https://www.mobotix.com/sites/default/files/2026-11/Mx_QI_M73_V8.29_EN_20261103.pdf
+MOBOTIX,Mx6 M16 / S16,mjpeg,http://{ip}/control/faststream.jpg?stream=full,http-mjpeg,80,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf
+MOBOTIX,Mx6 M16 / S16,snapshot,http://{ip}/record/current.jpg,http-snapshot,80,https://www.mobotix.com/sites/default/files/2020-02/mx_IOT_CameraSoftwareManual_en_20200207.pdf
+Night Owl,TH82-44P1-2 legacy DVR [OEM: Hikvision],main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/channels/{channel}01,rtsp,554,https://community.home-assistant.io/t/night-owl-security-system/211892
+Night Owl,TH82-44P1-2 legacy DVR [OEM: Hikvision],main,http://{ip}/ISAPI/Streaming/channels/{channel}01/picture,http-snapshot,80,https://community.home-assistant.io/t/night-owl-security-system/211892
+Night Owl,TH82-44P1-2 legacy DVR [OEM: Hikvision],sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/channels/{channel}02,rtsp,554,https://community.home-assistant.io/t/night-owl-security-system/211892
+Night Owl,WNIP-2LTA-BS camera (on kit private WiFi),main,rtsp://{ip}:554/ch0_0.264,rtsp,554,https://community.home-assistant.io/t/night-owl-wnip2/301944
+Night Owl,WNIP2 series wireless NVR (channel 0-based),sub,rtsp://{ip}:554/ch{channel}_1.264,rtsp,554,https://community.home-assistant.io/t/night-owl-wnip2/301944
+Pelco,Sarix Enhanced 4 / Sarix Pro 4,main,rtsp://{user}:{pass}@{ip}:{port}/stream1,rtsp,554,unverified path; model list from https://files.pelco.com/media/wp-content/uploads/2020/09/23144637/C6628M_Sarix-Pro-3_Series_Operations-Manual_20200923_VA.pdf
+Pelco,Sarix Enhanced 4 / Sarix Pro 4,sub,rtsp://{user}:{pass}@{ip}:{port}/stream2,rtsp,554,unverified path; model list from https://files.pelco.com/media/wp-content/uploads/2020/09/23144637/C6628M_Sarix-Pro-3_Series_Operations-Manual_20200923_VA.pdf
+Pelco,Sarix Pro 3 IBP (IBP131-1ER ... IBP532-1ER),main,rtsp://{user}:{pass}@{ip}:{port}/stream1,rtsp,554,unverified path; model list from https://files.pelco.com/media/wp-content/uploads/2020/09/23144637/C6628M_Sarix-Pro-3_Series_Operations-Manual_20200923_VA.pdf
+Pelco,Sarix Pro 3 IBP (IBP131-1ER ... IBP532-1ER),sub,rtsp://{user}:{pass}@{ip}:{port}/stream2,rtsp,554,unverified path; model list from https://files.pelco.com/media/wp-content/uploads/2020/09/23144637/C6628M_Sarix-Pro-3_Series_Operations-Manual_20200923_VA.pdf
+Pelco,Sarix Pro 3 IMP (IMP131-1ERS ... IMP231-1IRS),main,rtsp://{user}:{pass}@{ip}:{port}/stream1,rtsp,554,unverified path; model list from https://files.pelco.com/media/wp-content/uploads/2020/09/23144637/C6628M_Sarix-Pro-3_Series_Operations-Manual_20200923_VA.pdf
+Pelco,Sarix Pro 3 IMP (IMP131-1ERS ... IMP231-1IRS),sub,rtsp://{user}:{pass}@{ip}:{port}/stream2,rtsp,554,unverified path; model list from https://files.pelco.com/media/wp-content/uploads/2020/09/23144637/C6628M_Sarix-Pro-3_Series_Operations-Manual_20200923_VA.pdf
+Pelco,Sarix Value IBV / IMV / IJV (VIVOTEK-OEM firmware),main,rtsp://{user}:{pass}@{ip}:{port}/{access_name},rtsp,554,https://files.pelco.com/media/wp-content/uploads/2021/06/16153313/C6701M-A_SarixValueSeriesIRCameras_OperationsManual_061621.pdf
+Pelco,Sarix Value IBV / IMV / IJV (VIVOTEK-OEM firmware),mjpeg,http://{ip}/{access_name},http-mjpeg,80,https://files.pelco.com/media/wp-content/uploads/2021/06/16153313/C6701M-A_SarixValueSeriesIRCameras_OperationsManual_061621.pdf
+Reolink,Duo 2 PoE,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,Duo 2 PoE,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,E1 Outdoor Pro,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,E1 Outdoor Pro,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,Home Hub / Home Hub Pro,main,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,Home Hub / Home Hub Pro,sub,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-510A,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-510A,main,rtmp://{ip}/bcs/channel0_main.bcs?channel=0&stream=0&user={user}&password={pass},rtmp,1935,https://support.reolink.com/articles/23528840063769-Introduction-to-Real-Time-Messaging-Protocol-RTMP/
+Reolink,RLC-510A,snapshot,http://{ip}/cgi-bin/api.cgi?cmd=Snap&channel=0&rs={random}&user={user}&password={pass},http-snapshot,80,https://support.reolink.com/articles/360007011233-How-to-Capture-Live-JPEG-Image-of-Reolink-Cameras-via-Web-Browsers/
+Reolink,RLC-510A,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-510A,sub,rtmp://{ip}/bcs/channel0_sub.bcs?channel=0&stream=1&user={user}&password={pass},rtmp,1935,https://support.reolink.com/articles/23528840063769-Introduction-to-Real-Time-Messaging-Protocol-RTMP/
+Reolink,RLC-511WA,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-511WA,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-810A,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-810A,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-811A,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-811A,main,rtmp://{ip}/bcs/channel0_main.bcs?channel=0&stream=0&user={user}&password={pass},rtmp,1935,https://support.reolink.com/articles/23528840063769-Introduction-to-Real-Time-Messaging-Protocol-RTMP/
+Reolink,RLC-811A,snapshot,http://{ip}/cgi-bin/api.cgi?cmd=Snap&channel=0&rs={random}&user={user}&password={pass},http-snapshot,80,https://support.reolink.com/articles/360007011233-How-to-Capture-Live-JPEG-Image-of-Reolink-Cameras-via-Web-Browsers/
+Reolink,RLC-811A,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-811A,sub,rtmp://{ip}/bcs/channel0_sub.bcs?channel=0&stream=1&user={user}&password={pass},rtmp,1935,https://support.reolink.com/articles/23528840063769-Introduction-to-Real-Time-Messaging-Protocol-RTMP/
+Reolink,RLC-823A,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLC-823A,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLN16-410 NVR,main,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLN16-410 NVR,sub,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLN8-410 NVR,main,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RLN8-410 NVR,sub,rtsp://{user}:{pass}@{ip}:554/Preview_{channel}_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RP-PCT8MD,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,RP-PCT8MD,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,TrackMix PoE,main,rtsp://{user}:{pass}@{ip}:554/Preview_01_main,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,TrackMix PoE,sub,rtsp://{user}:{pass}@{ip}:554/Preview_01_sub,rtsp,554,https://support.reolink.com/articles/900000630706-Introduction-to-RTSP/
+Reolink,TrackMix PoE (tracking lens),main,rtmp://{ip}/bcs/channel0_autotrack_main.bcs?channel=0&stream=0&user={user}&password={pass},rtmp,1935,https://support.reolink.com/articles/23528840063769-Introduction-to-Real-Time-Messaging-Protocol-RTMP/
+Sony,G6 series (CGIVersion=6.x),main,rtsp://{user}:{pass}@{ip}:{port}/video1,rtsp,554,https://knowledge.keenfinity-group.com/__attachments/a_f5fa68985f1fc42cbb12f366bef8aa63c6a74d785111c5865fc56962c7a406a8/sonyG6TG005_RTSP%20Streaming_Rev_1_0_0.pdf
+Sony,G6 series (CGIVersion=6.x),sub,rtsp://{user}:{pass}@{ip}:{port}/video2,rtsp,554,https://knowledge.keenfinity-group.com/__attachments/a_f5fa68985f1fc42cbb12f366bef8aa63c6a74d785111c5865fc56962c7a406a8/sonyG6TG005_RTSP%20Streaming_Rev_1_0_0.pdf
+Sony,G6 series (CGIVersion=6.x),third,rtsp://{user}:{pass}@{ip}:{port}/video3,rtsp,554,https://knowledge.keenfinity-group.com/__attachments/a_f5fa68985f1fc42cbb12f366bef8aa63c6a74d785111c5865fc56962c7a406a8/sonyG6TG005_RTSP%20Streaming_Rev_1_0_0.pdf
+Sony,SNC-DH140,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/which-are-the-rtsp-request-urls-of-the-sony-camera
+Sony,SNC-DH140,sub,rtsp://{user}:{pass}@{ip}:{port}/media/video2,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/which-are-the-rtsp-request-urls-of-the-sony-camera
+Sony,SNC-DH180,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/which-are-the-rtsp-request-urls-of-the-sony-camera
+Sony,SNC-DH180,sub,rtsp://{user}:{pass}@{ip}:{port}/media/video2,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/which-are-the-rtsp-request-urls-of-the-sony-camera
+Sony,SNC-VM600 (G6),main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/which-are-the-rtsp-request-urls-of-the-sony-camera
+Sony,SNC-VM600 (G6),sub,rtsp://{user}:{pass}@{ip}:{port}/media/video2,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/which-are-the-rtsp-request-urls-of-the-sony-camera
+Sricam,SP009,main,rtsp://{user}:{pass}@{ip}:554/onvif1,rtsp,554,https://matfrapp.blogspot.com/2016/11/sricam-sp009-in-vlc.html
+Sricam,SP009,sub,rtsp://{user}:{pass}@{ip}:554/onvif2,rtsp,554,https://matfrapp.blogspot.com/2016/11/sricam-sp009-in-vlc.html
+Sricam,"SP013 (empty user, ONVIF port 5000)",main,rtsp://:{pass}@{ip}:554/onvif1,rtsp,554,https://community.home-assistant.io/t/problem-with-onvif-sricam-camera/36272
+Swann,"DVR8-4980 [OEM: RaySharp, unverified]",main,rtsp://{user}:{pass}@{ip}:{port}/ch{channel}/0,rtsp,554,https://forum.monoclecam.com/topic/179/swann-dvr-rstp-feeds
+Swann,"DVR8-4980 [OEM: RaySharp, unverified]",sub,rtsp://{user}:{pass}@{ip}:{port}/ch{channel}/1,rtsp,554,https://forum.monoclecam.com/topic/179/swann-dvr-rstp-feeds
+Swann,EliteX NVR [OEM: Swann EliteX],main,rtsp://{user}:{pass}@{ip}:{port}/{channel}0,rtsp,554,https://support.swann.com/hc/en-us/articles/60259789314713-Access-Your-Swann-Camera-Using-RTSP
+Swann,EliteX NVR [OEM: Swann EliteX],sub,rtsp://{user}:{pass}@{ip}:{port}/{channel}1,rtsp,554,https://support.swann.com/hc/en-us/articles/60259789314713-Access-Your-Swann-Camera-Using-RTSP
+Swann,NVR-7090 [OEM: Hikvision],main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}01,rtsp,554,https://www.flynsarmy.com/2023/07/how-to-access-swann-cameras-remotely-without-swannview/
+Swann,Swann 4K NVR (Hikvision-style) [OEM: Hikvision],sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}02,rtsp,554,https://forum.monoclecam.com/topic/179/swann-dvr-rstp-feeds
+TP-Link Tapo,Tapo C100,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C100,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C110,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C110,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C120,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C120,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C200,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C200,onvif,http://{ip}:2020/onvif/device_service,onvif,2020,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C200,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C210,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C210,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C220,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C220,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C246D,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C246D,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C246D telephoto,main,rtsp://{user}:{pass}@{ip}:554/stream6,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C246D telephoto,sub,rtsp://{user}:{pass}@{ip}:554/stream7,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C310,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C310,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C320WS,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C320WS,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C500,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C500,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C510W,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C510W,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C520WS,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C520WS,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo C840,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C840,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C840 telephoto,main,rtsp://{user}:{pass}@{ip}:554/stream6,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo C840 telephoto,sub,rtsp://{user}:{pass}@{ip}:554/stream7,rtsp,554,https://www.tp-link.com/us/support/faq/4465/
+TP-Link Tapo,Tapo D235 (hardwired),main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link Tapo,Tapo D235 (hardwired),sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/2680/
+TP-Link VIGI,VIGI C230I,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C230I,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C330,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C330,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C340,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C340,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C340-W,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C340-W,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C440,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C440,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540,onvif,http://{ip}:80/onvif/device_service,onvif,80,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540-W,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540-W,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540V,main,rtsp://{user}:{pass}@{ip}:554/stream1,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI C540V,sub,rtsp://{user}:{pass}@{ip}:554/stream2,rtsp,554,https://www.tp-link.com/us/support/faq/4201/
+TP-Link VIGI,VIGI NVR1008H,main,rtsp://{user}:{pass}@{ip}:554/live/{channel}/1/avm,rtsp,554,https://www.tp-link.com/us/support/faq/4677/
+TP-Link VIGI,VIGI NVR1008H,sub,rtsp://{user}:{pass}@{ip}:554/live/{channel}/2/avm,rtsp,554,https://www.tp-link.com/us/support/faq/4677/
+TP-Link VIGI,VIGI NVR1016H,main,rtsp://{user}:{pass}@{ip}:554/live/{channel}/1/avm,rtsp,554,https://www.tp-link.com/us/support/faq/4677/
+TP-Link VIGI,VIGI NVR1016H,sub,rtsp://{user}:{pass}@{ip}:554/live/{channel}/2/avm,rtsp,554,https://www.tp-link.com/us/support/faq/4677/
+Ubiquiti UniFi Protect,AI Pro (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,AI Pro (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,any Protect camera,snapshot,https://{ip}/proxy/protect/integration/v1/cameras/{camera_id}/snapshot,http-snapshot,443,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G4 Bullet (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G4 Bullet (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G4 Doorbell Pro (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G4 Doorbell Pro (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G4 Instant (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G4 Instant (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G5 Bullet (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G5 Bullet (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G5 Pro (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G5 Pro (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G5 Turret Ultra (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G5 Turret Ultra (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Ubiquiti UniFi Protect,G6 Bullet (via Protect console),main,rtsps://{ip}:7441/{token}?enableSrtp,rtsp,7441,https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream
+Ubiquiti UniFi Protect,G6 Bullet (via Protect console),sub,rtsp://{ip}:7447/{token},rtsp,7447,https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f
+Uniview,IPC2124LE-ADF28KM-G,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC2124LE-ADF28KM-G,snapshot,http://{ip}/images/snapshot.jpg,http-snapshot,80,https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf
+Uniview,IPC2124LE-ADF28KM-G,sub,rtsp://{user}:{pass}@{ip}:{port}/media/video2,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC2128SB-ADF28KM-I0,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC2128SB-ADF28KM-I0,sub,rtsp://{user}:{pass}@{ip}:{port}/media/video2,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC2328SB-DZK-I0,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC3614SB-ADF28KM-I0,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC3614SB-ADF28KM-I0,sub,rtsp://{user}:{pass}@{ip}:{port}/media/video2,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,IPC3618SB-ADF28KM-I0,main,rtsp://{user}:{pass}@{ip}:{port}/media/video1,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf
+Uniview,NVR301-08S3-P8,main,rtsp://{user}:{pass}@{ip}:{port}/unicast/c{channel}/s0/live,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf
+Uniview,NVR301-08S3-P8,snapshot,http://{ip}/LAPI/V1.0/Channels/{channel}/Media/Video/Streams/0/Snapshot,http-snapshot,80,https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf
+Uniview,NVR301-08S3-P8,sub,rtsp://{user}:{pass}@{ip}:{port}/unicast/c{channel}/s1/live,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf
+Uniview,NVR302-16S2-P16,main,rtsp://{user}:{pass}@{ip}:{port}/unicast/c{channel}/s0/live,rtsp,554,https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf
+VIVOTEK,All VIVOTEK IP cameras,snapshot,http://{ip}/cgi-bin/viewer/video.jpg,http-snapshot,80,https://raw.githubusercontent.com/HarlemSquirrel/python-vivotek/master/libpyvivotek/vivotek.py
+VIVOTEK,IB9389-EHTV-v3,main,rtsp://{user}:{pass}@{ip}:{port}/live.sdp,rtsp,554,https://raw.githubusercontent.com/home-assistant/core/dev/homeassistant/components/vivotek/camera.py (secondary; model names from vivotek.com sitemap)
+VIVOTEK,IB9389-EHTV-v3,sub,rtsp://{user}:{pass}@{ip}:{port}/live2.sdp,rtsp,554,unverified default access name
+VIVOTEK,IP9165-LPR-v2,main,rtsp://{user}:{pass}@{ip}:{port}/live.sdp,rtsp,554,https://raw.githubusercontent.com/home-assistant/core/dev/homeassistant/components/vivotek/camera.py (secondary; model names from vivotek.com sitemap)
+VIVOTEK,IP9165-LPR-v2,sub,rtsp://{user}:{pass}@{ip}:{port}/live2.sdp,rtsp,554,unverified default access name
+VIVOTEK,IP9191-LPC-v2,main,rtsp://{user}:{pass}@{ip}:{port}/live.sdp,rtsp,554,https://raw.githubusercontent.com/home-assistant/core/dev/homeassistant/components/vivotek/camera.py (secondary; model names from vivotek.com sitemap)
+VIVOTEK,IP9191-LPC-v2,sub,rtsp://{user}:{pass}@{ip}:{port}/live2.sdp,rtsp,554,unverified default access name
+VIVOTEK,IT9383-HVW,main,rtsp://{user}:{pass}@{ip}:{port}/live.sdp,rtsp,554,https://raw.githubusercontent.com/home-assistant/core/dev/homeassistant/components/vivotek/camera.py (secondary; model names from vivotek.com sitemap)
+VIVOTEK,IT9383-HVW,sub,rtsp://{user}:{pass}@{ip}:{port}/live2.sdp,rtsp,554,unverified default access name
+Wyze,Wyze Cam Pan v1 (RTSP FW 4.29.x),main,rtsp://{user}:{pass}@{ip}:554/live,rtsp,554,https://support.wyze.com/hc/en-us/articles/360026245231-Wyze-Cam-RTSP
+Wyze,Wyze Cam v2 (RTSP FW 4.28.x),main,rtsp://{user}:{pass}@{ip}:554/live,rtsp,554,https://support.wyze.com/hc/en-us/articles/360026245231-Wyze-Cam-RTSP
+Wyze,Wyze Cam v3 (RTSP beta FW 4.61.x),main,rtsp://{user}:{pass}@{ip}:554/live,rtsp,554,https://support.wyze.com/hc/en-us/articles/360026245231-Wyze-Cam-RTSP
+XMEye/Xiongmai,Xiongmai IPC (ONVIF GetStreamUri underscore form),main,rtsp://{ip}:{port}/user={user}_password={pass}_channel={channel}_stream=0.sdp?real_stream,rtsp,554,https://github.com/home-assistant/core/issues/66554
+XMEye/Xiongmai,Xiongmai IPC web server,sub,http://{ip}/webcapture.jpg?command=snap&channel=1&user={user}&password={pass},http-snapshot,80,https://community.home-assistant.io/t/camera-integration-axis-2130-2100-and-xiongmai/135997
+XMEye/Xiongmai,Xiongmai IPC/DVR/NVR (XM510/XM530/XM550 boards),main,rtsp://{ip}:{port}/user={user}&password={pass}&channel={channel}&stream=0.sdp?real_stream,rtsp,554,https://www.xiongmaitech.com/en/index.php/service/problem_info/140/39
+XMEye/Xiongmai,Xiongmai IPC/DVR/NVR (XM510/XM530/XM550 boards),sub,rtsp://{ip}:{port}/user={user}&password={pass}&channel={channel}&stream=1.sdp?real_stream,rtsp,554,https://www.xiongmaitech.com/en/index.php/service/problem_info/140/39
+Zosi,"Ansjer-OEM DVR (ch1=video9, community)",main,rtsp://{ip}:554/video{channel},rtsp,554,https://www.cctvforum.com/topic/53302-hacking-zosi-dvr-goal-to-access-a-standard-vid-stream/
+Zosi,C289/C296/C298/C290/C225/C182/C186A/C296A/C1 PRO/C306 PRO/C516/C518/C519/C528/C688/C520M (PoE),main,rtsp://{user}:{pass}@{ip}:554/ucast/11,rtsp,554,https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP
+Zosi,C289/C296/C298/C290/C225/C182/C186A/C296A/C1 PRO/C306 PRO/C516/C518/C519/C528/C688/C520M (PoE),sub,rtsp://{user}:{pass}@{ip}:554/ucast/12,rtsp,554,https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP
+Zosi,IPC-2612D (ONVIF discovery port 8000),main,onvif://{user}:{pass}@{ip}:8000,onvif,8000,https://blog.zositech.com/security-camera-viewers-watch-videos/
+Zosi,WiFi standalone cameras,main,rtsp://{user}:{pass}@{ip}:554/video1,rtsp,554,https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP
+Zosi,WiFi standalone cameras,sub,rtsp://{user}:{pass}@{ip}:554/video2,rtsp,554,https://supports.zositech.com/hc/en-us/articles/50660643585177-How-to-View-IPC-Camera-Footage-via-RTSP
+Zosi,Zosi NVR systems,main,rtsp://{user}:{pass}@{ip}:554/h264Preview_{channel}_main,rtsp,554,https://blog.zositech.com/stream-ip-camera-to-youtube/
+Zosi,Zosi NVR systems,sub,rtsp://{user}:{pass}@{ip}:554/h264Preview_{channel}_sub,rtsp,554,https://blog.zositech.com/stream-ip-camera-to-youtube/

@@ -1,0 +1,82 @@
+{
+ "brand": "XMEye / Xiongmai (generic Chinese NETIP modules)",
+ "oems": [
+  "countless white-label IPC/DVR/NVR brands using Xiongmai boards (XM510/XM530/XM550 SoC) and the XMEye/iCSee app - identify by NETIP port 34567 open and 'NETSurveillance'/Sofia web UI"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": null,
+  "onvif": 8899,
+  "other": {
+   "netip_dvrip_sofia": 34567,
+   "onvif_note": "8899 commonly observed on XM boards (unverified, no vendor doc reached)"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "factory default admin with blank password (Xiongmai FAQ via search-index copy; xiongmaitech.com did not resolve from fetch host on 2026-12-05). Default NVR IP 192.168.1.9 per same FAQ (unverified)."
+  }
+ ],
+ "onvif": "yes on most IPC firmware; ONVIF GetStreamUri may return the underscore-style URL with embedded credentials (see CVE-2025-65857); Xiongmai recommends ONVIF (not NETIP) for third-party integration",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{ip}:{port}/user={user}&password={pass}&channel={channel}&stream=0.sdp?real_stream",
+   "models": "Xiongmai IPC/DVR/NVR; channel is 1-based (web UI channel 0 = RTSP channel=1); stream=0 main. Credentials go in the path, not userinfo. (official FAQ via search index - site unreachable)",
+   "source": "https://www.xiongmaitech.com/en/index.php/service/problem_info/140/39"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{ip}:{port}/user={user}&password={pass}&channel={channel}&stream=1.sdp?real_stream",
+   "models": "same; stream=1 = extra/sub stream",
+   "source": "https://www.xiongmaitech.com/en/index.php/service/problem_info/140/39"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{ip}:{port}/user={user}_password={pass}_channel={channel}_stream=0.sdp?real_stream",
+   "models": "underscore variant as returned by ONVIF GetStreamUri on XM IPC (observed channel=0 in this form) - secondary source",
+   "source": "https://github.com/home-assistant/core/issues/66554"
+  },
+  {
+   "stream": "main",
+   "url": "dvrip://{user}:{pass}@{ip}:34567?channel=0&subtype=0",
+   "models": "proprietary NETIP/DVR-IP/Sofia protocol, TCP only, channel 0-based, subtype 0 main / 1 extra (go2rtc dvrip source; secondary)",
+   "source": "https://github.com/AlexxIT/go2rtc/blob/master/internal/dvrip/README.md"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/webcapture.jpg?command=snap&channel=1&user={user}&password={pass}",
+   "auth": "query-string credentials",
+   "models": "XM IPC web server; returns sub-stream resolution JPEG (community, secondary)",
+   "source": "https://community.home-assistant.io/t/camera-integration-axis-2130-2100-and-xiongmai/135997"
+  }
+ ],
+ "mjpeg_patterns": [],
+ "substream_setup": "Web/CMS: Main Menu > System > Encode > Extra Stream: H.264 (disable H.264+/H.265+ 'smart'), D1/VGA/640x360, 10-15 fps, CBR ~512 kbps, GOP 1-2 s. sub-stream H.264, 640x360..704x576, 10-15 fps, CBR/VBR ~512 kbps, I-frame interval = 1-2x fps, H.264+/H.265+/smart codec OFF; main stream H.264 or H.265",
+ "quirks": [
+  "Credentials embedded in the RTSP path; '&' or '_' in password breaks parsing - use alphanumeric passwords.",
+  "Hikvision-style paths are not recognised and may silently fall back to channel 1 (community, unverified).",
+  "Hidden 'default' account seen in the wild (user=default&password=tluafed in a community config) - security risk; cvkit should never use it, but may warn if NETIP 34567 is exposed.",
+  "CVE-2025-65857: XM530 ONVIF GetStreamUri returns RTSP URLs containing hardcoded credentials; some XM530 firmware reportedly ships with RTSP auth disabled (https://github.com/LuisMirandaAcebedo/CVE-2025-65857).",
+  "Xiongmai statement: third-party IPC connecting via proprietary NETIP is unauthorised; use ONVIF (https://www.xiongmaitech.com/en/index.php/news/info/12/70).",
+  "Many units only stream reliably over RTSP/TCP; snapshot is sub-stream resolution."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "XMEye/iCSee 'Device Manager' / DeviceManage.exe uses NETIP broadcast search (UDP 34569, unverified); NETIP control on TCP 34567",
+  "mdns/ssdp": "none documented"
+ },
+ "manuals": [],
+ "sources": [
+  "https://www.xiongmaitech.com/en/index.php/service/problem_info/140/39",
+  "https://www.xiongmaitech.com/en/index.php/news/info/12/70",
+  "https://github.com/AlexxIT/go2rtc/blob/master/internal/dvrip/README.md",
+  "https://github.com/home-assistant/core/issues/66554",
+  "https://community.home-assistant.io/t/camera-integration-axis-2130-2100-and-xiongmai/135997",
+  "https://github.com/LuisMirandaAcebedo/CVE-2025-65857"
+ ]
+}

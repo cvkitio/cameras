@@ -1,0 +1,120 @@
+{
+ "brand": "Hanwha Vision (Wisenet, formerly Samsung Techwin / Hanwha Techwin)",
+ "oems": [
+  "Samsung Techwin / Samsung Wisenet (legacy SNx/SNO/SND/SNP models, same profile<n>/media.smp scheme)",
+  "Hanwha Techwin (2015-2022 brand name)",
+  "Wisenet X / P / Q / T / Wisenet Lite / Wisenet AI lines (all SUNAPI)",
+  "No third-party rebadges of SUNAPI firmware confirmed (unverified)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "device_manager_note": "Device Manager can reassign HTTP/RTSP ports (e.g. 8080/554, 8081/555 in the manual example)",
+   "rtsp_allowed_range": "554 or 1024-65535 (3702, 49152 reserved)",
+   "nvr_rtsp": "NVR RTSP port = last port of the configured Device Port range"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "Admin ID is 'admin'; no default password on Wisenet firmware - password must be set at first login (web UI or Device Manager). SUNAPI and ONVIF are disabled until a password is set (factory-reset protection). Legacy Samsung SN* units shipped with admin/4321 (unverified, old firmware only)."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T (model dependent). Inaccessible until the admin password is set. ONVIF users share the camera user table (Basic > User).",
+ "rtsp_patterns": [
+  {
+   "stream": "profile",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/profile{n}/media.smp",
+   "models": "All Wisenet / Samsung SUNAPI IP cameras. Profile numbers map to the camera's Video profile list, not to fixed resolutions.",
+   "source": "https://support.hanwhavision.com/hc/en-001/articles/47257361792659-What-are-the-RTSP-URLs-of-Hanwha-Devices"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/profile2/media.smp",
+   "models": "Default H.264 profile on Wisenet cameras (Hanwha: profile 1 = MJPEG, profile 2 = H.264, profile 3 = H.265 by default)",
+   "source": "https://support.hanwhavision.com/hc/en-us/articles/47256874514195-How-to-use-Wisenet-cameras-with-exacqVision"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/profile3/media.smp",
+   "models": "Default H.265 profile on Wisenet cameras that support H.265",
+   "source": "https://support.hanwhavision.com/hc/en-us/articles/47256874514195-How-to-use-Wisenet-cameras-with-exacqVision"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/profile{n}/media.smp",
+   "models": "No fixed sub-stream index: create a low-res H.264 profile (often profile 4+ e.g. 'MOBILE') and use its number (unverified default numbering)",
+   "source": "https://support.hanwhavision.com/hc/en-001/articles/47257361792659-What-are-the-RTSP-URLs-of-Hanwha-Devices"
+  },
+  {
+   "stream": "channel",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/{channel}/profile2/media.smp",
+   "models": "Multi-sensor cameras (PNM-series) and multi-channel encoders; sensor/channel index starts at 0",
+   "source": "https://support.hanwhavision.com/hc/en-001/articles/47257361792659-What-are-the-RTSP-URLs-of-Hanwha-Devices"
+  },
+  {
+   "stream": "nvr",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/LiveChannel/{channel}/media.smp",
+   "models": "Wisenet NVRs/DVRs; channel starts at 0; port = last Device Port",
+   "source": "https://support.hanwhavision.com/hc/en-001/articles/47257361792659-What-are-the-RTSP-URLs-of-Hanwha-Devices"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/stw-cgi/video.cgi?msubmenu=snapshot&action=view",
+   "auth": "digest",
+   "models": "SUNAPI cameras (Wisenet X/P/Q/T/Lite)",
+   "source": "https://support.hanwhavision.com/hc/en-001/articles/47286253361427-Cameras-How-to-Capture-a-Snapshot-from-a-Multi-sensor-Camera"
+  },
+  {
+   "url": "http://{ip}/stw-cgi/video.cgi?msubmenu=snapshot&action=view&Profile=1&Channel={channel}",
+   "auth": "digest",
+   "models": "Multi-sensor SUNAPI cameras, Channel=0..3",
+   "source": "https://support.hanwhavision.com/hc/en-001/articles/47286253361427-Cameras-How-to-Capture-a-Snapshot-from-a-Multi-sensor-Camera"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/profile1/media.smp",
+   "models": "Default MJPEG profile is delivered over RTSP (profile 1); HTTP MJPEG via SUNAPI /stw-cgi/video.cgi?msubmenu=stream&action=view&Profile=1 exists on some firmware (unverified)",
+   "source": "https://support.hanwhavision.com/hc/en-us/articles/47256874514195-How-to-use-Wisenet-cameras-with-exacqVision"
+  }
+ ],
+ "substream_setup": "Web UI: Setup > Basic > Video profile (newer UI: Video & Audio > Video profile). Add or edit a profile: codec H.264, 640x360 or 704x480/720x576-class resolution, 10-15 fps, bitrate control CBR or VBR ~512 kbps, GOV length = 1-2x fps, entropy CABAC, WiseStream OFF (or Low) and Dynamic GOV/Dynamic FPS OFF for detection streams. Note its profile number and use /profile{n}/media.smp. Main stream: profile 2 (H.264) or profile 3 (H.265) at native resolution. 'Enable RTSP connection without authentication' (Basic > User > Authentication) should stay off.",
+ "quirks": [
+  "Profile numbers are camera-configurable slots; do not assume profile1=main/profile2=sub as some third-party guides do. Hanwha's own docs: profile 1 = MJPEG, profile 2 = H.264, profile 3 = H.265 (defaults). Conflict with community guides noted; vendor wins.",
+  "Multi-sensor and NVR channel numbering starts at 0.",
+  "No DHCP: falls back to 192.168.1.100; Link-local 169.254.x.x auto-config also available (can be disabled).",
+  "SUNAPI/ONVIF are disabled after factory reset until a password is set.",
+  "Optional 'RTSP connection without authentication' feature exists; when enabled, streams are reachable without credentials.",
+  "WiseStream (II/III) is Hanwha's smart codec; turn off for consistent I-frames on detection streams.",
+  "Official support KB (support.hanwhavision.com, Zendesk) is behind a Cloudflare bot challenge for automated fetches; RTSP facts here were taken from the vendor article text as indexed by search, not fetched directly.",
+  "Wisenet NVRs can also stream per profile over RTSP (see EU KB 360015103759); exact URL suffix not verified here."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Wisenet Device Manager (Windows; search, IP assign, password set) - replaces older 'IP Installer'",
+  "mdns/ssdp": "Bonjour and UPnP supported (enable per camera; hardening guide recommends disabling if unused)"
+ },
+ "manuals": [
+  {
+   "title": "Wisenet X XNO-6083R/XNO-8083R/XNO-9083R, XNB-6003/8003/9003 User Manual (EN, 2026-01)",
+   "model_family": "Wisenet X AI bullet/box (XNO-x083R, XNB-x003)",
+   "url": "https://hvsgmpprdstorage.blob.core.windows.net/pim/XNO-6083R/Manuals_XNO-6083R%2CXNO-8083R%2CXNO-9083R%2CXNB-6003%2CXNB-8003%2CXNB-9003_260101_EN.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://support.hanwhavision.com/hc/en-001/articles/47257361792659-What-are-the-RTSP-URLs-of-Hanwha-Devices",
+  "https://support.hanwhavision.com/hc/en-us/articles/47256874514195-How-to-use-Wisenet-cameras-with-exacqVision",
+  "https://support.hanwhavision.com/hc/en-001/articles/47286253361427-Cameras-How-to-Capture-a-Snapshot-from-a-Multi-sensor-Camera",
+  "https://support.hanwhavision.eu/hc/en-gb/articles/360015103759-NVR-RTSP-streaming-for-each-profile",
+  "https://www.hanwhavision.com/wp-content/uploads/2021/10/IPCameraNetwork_Hardening_Guide_En_20230418.pdf",
+  "https://www.hanwhavision.com/en/products/camera/network/bullet/xno-8083r/",
+  "https://hvsgmpprdstorage.blob.core.windows.net/pim/XNO-6083R/Manuals_XNO-6083R%2CXNO-8083R%2CXNO-9083R%2CXNB-6003%2CXNB-8003%2CXNB-9003_260101_EN.pdf"
+ ]
+}

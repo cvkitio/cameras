@@ -1,0 +1,76 @@
+{
+ "brand": "Avigilon (Motorola Solutions) - ACC/Unity camera line (H4/H5A/H5SL/H6A/H6SL/H6X)",
+ "oems": [
+  "Avigilon Alta (formerly Ava) cameras are cloud-managed and use a different stack; Alta H6A hardware variants exist ('Universal' models can switch to ACC/Unity mode) (unverified)",
+  "Pelco (sister Motorola brand) is a separate firmware line",
+  "No third-party rebadges known"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "acc_discovery": "Proprietary UDP auto-discovery used by ACC (see Avigilon KB 'UDP Ports for Device Auto Discovery in ACC'; port numbers unverified)"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "admin",
+   "note": "Historical default on H3/H4-era firmware (unverified - vendor KB is a JavaScript-only Salesforce site that could not be read). Current firmware requires creating/changing the admin password at first login via web UI, ACC or Camera Configuration Tool (unverified). Avigilon KB notes cameras can now retain the password after a firmware reset."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T on H4 and later (unverified per model); ONVIF users configured in camera web UI.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/defaultPrimary?streamType=u",
+   "models": "Avigilon H.264/H.265 cameras (H4, H5A, H5SL, H6A, H6SL, H6X) and encoders; streamType=u unicast, m multicast (unverified - vendor doc pages exist but are JS-rendered)",
+   "source": "unverified; vendor pages: https://docs.avigilon.com/bundle/ip-fixed-camera-web-interface/page/compression-and-image-rate/RTSP-stream-URI.htm , https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/defaultSecondary?streamType=u",
+   "models": "Same as above; secondary (low-res) stream (unverified)",
+   "source": "unverified; https://support.avigilon.com/s/article/Access-the-RTSP-Stream-or-Latest-JPEG-Image-from-an-H-264-Camera-or-Encoder?language=en_US"
+  },
+  {
+   "stream": "channel",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/defaultPrimary{channel}?streamType=u",
+   "models": "Multi-sensor cameras (H5A multisensor, H4 multisensor) - sensor index appended (exact form unverified; see 'Examples of RTSP Stream URI of an Avigilon Multi-sensor Camera')",
+   "source": "unverified; https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Multi-sensor-Camera?language=en_US"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/media/still.jpg",
+   "auth": "digest/basic (unverified)",
+   "models": "Avigilon H.264+ cameras (KB 'Access the RTSP Stream or Latest JPEG Image from an H.264 Camera or Encoder'; exact path unverified)",
+   "source": "unverified; https://support.avigilon.com/s/article/Access-the-RTSP-Stream-or-Latest-JPEG-Image-from-an-H-264-Camera-or-Encoder?language=en_US"
+  }
+ ],
+ "mjpeg_patterns": [],
+ "substream_setup": "Camera web UI > Compression and Image Rate (doc section 'compression-and-image-rate' in the Avigilon camera web interface guides): set the secondary stream to H.264, ~640x360 (resolution choices are fixed per model, typically a fraction of primary), image rate 10-15 fps, max bit rate ~512 kbps, key frame interval 1-2x image rate; disable 'Idle Scene Mode'/bandwidth-saving features for detection streams; primary H.264/H.265 full resolution. RTSP may need to be enabled in camera web UI/ACC (unverified). (Menu paths unverified beyond the doc section name.)",
+ "quirks": [
+  "Primary/secondary RTSP URIs use names (defaultPrimary/defaultSecondary) with a streamType query parameter rather than numeric paths (unverified).",
+  "Secondary stream resolution is tied to the primary (fixed ratio choices), so 640x360 may not be selectable on all models (unverified).",
+  "ACC uses its own discovery and streaming; RTSP to third-party clients counts against stream limits (unverified).",
+  "All Avigilon technical documentation (docs.avigilon.com, Zoomin) and support KB (support.avigilon.com, Salesforce) are JavaScript-rendered and even PDF 'resource' links return the JS shell to non-browser clients; patterns here could not be verified from vendor text in this run."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Avigilon Camera Configuration Tool (CCT; Windows) and ACC Client auto-discovery",
+  "mdns/ssdp": "unverified"
+ },
+ "manuals": [],
+ "sources": [
+  "https://www.avigilon.com/security-cameras/configuration-tool",
+  "https://docs.avigilon.com/bundle/ip-fixed-camera-web-interface/page/compression-and-image-rate/RTSP-stream-URI.htm",
+  "https://docs.avigilon.com/bundle/multisensor-camera-web-interface/page/compression-and-image-rate/RTSP-stream-URI.htm",
+  "https://support.avigilon.com/s/article/Access-the-RTSP-Stream-or-Latest-JPEG-Image-from-an-H-264-Camera-or-Encoder?language=en_US",
+  "https://support.avigilon.com/s/article/Examples-of-RTSP-Stream-URI-of-an-Avigilon-Single-sensor-Camera?language=en_US",
+  "https://support.avigilon.com/s/article/Which-authentication-are-we-using-on-our-RTSP-streams?language=en_US",
+  "https://support.avigilon.com/s/article/UDP-Ports-for-Device-Auto-Discovery-in-ACC?language=en_US"
+ ]
+}

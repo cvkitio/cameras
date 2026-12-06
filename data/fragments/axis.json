@@ -1,0 +1,136 @@
+{
+ "brand": "Axis",
+ "oems": [
+  "No true rebadges of Axis firmware are known; AXIS Companion and AXIS M-line share the same AXIS OS/VAPIX scheme. 2N (Axis group, intercoms) uses its own firmware but integrates Axis cameras (2N wiki 'Universal Axis camera settings' is a secondary source)."
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "onvif_https": 443,
+   "rtsp_over_http": "80 (RTSP tunnelled over HTTP on the web port, unverified)",
+   "mdns": 5353,
+   "ssdp_upnp": 1900
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "root",
+   "pass": "pass",
+   "note": "Legacy factory default only on firmware released before the Sept-2019 initial-device-access change (e.g. older than 5.51.6 / 8.40.3 LTS / 9.40.1 / 6.50.4 LTS). Removed in factory-defaulted firmware after that."
+  },
+  {
+   "user": "(set at first login)",
+   "pass": "",
+   "note": "Current AXIS OS: 'The device has no default account.' The first visit to the web UI (or VAPIX pwdgrp.cgi / AXIS IP Utility / AXIS Device Manager) creates the administrator account. Until then VAPIX/ONVIF are inactive and authenticated calls return HTTP header 'AXIS-Setup:vapix'. Lost password = factory reset."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T/M on current AXIS OS. ONVIF is inactive in factory default state; first set the VAPIX root/admin password, then create a dedicated ONVIF user in web UI System > ONVIF (or ONVIF CreateUsers via /vapix/services). Device service at /onvif/device_service.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/axis-media/media.amp",
+   "models": "All current AXIS OS cameras/encoders; uses Stream tab defaults (codec, resolution, fps).",
+   "source": "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/axis-media/media.amp?videocodec=h264&resolution=1920x1080",
+   "models": "Explicit codec/resolution; videocodec=h264|h265|jpeg (av1 on newest SoCs); resolution must be one of Properties.Image.Resolution.",
+   "source": "https://developer.axis.com/vapix/network-video/video-streaming/"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/axis-media/media.amp?videocodec=h264&resolution=640x360&fps=15",
+   "models": "Axis has no fixed sub-stream; a lower-res stream is requested per-URL (or via a stream profile). Use a resolution of the same aspect ratio listed in Properties.Image.Resolution.",
+   "source": "https://developer.axis.com/vapix/network-video/video-streaming/"
+  },
+  {
+   "stream": "profile",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/axis-media/media.amp?streamprofile={profile}",
+   "models": "Named stream profile defined in System > Stream profiles; URL params after it override profile values.",
+   "source": "https://developer.axis.com/vapix/network-video/video-streaming/"
+  },
+  {
+   "stream": "channel",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/axis-media/media.amp?camera={channel}",
+   "models": "Multi-sensor cameras, multi-channel encoders (e.g. AXIS P7304/M7104), view areas; camera is 1-based (camera=quad on some multi-view products, unverified).",
+   "source": "https://developer.axis.com/vapix/network-video/video-streaming/"
+  },
+  {
+   "stream": "multicast",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/axis-media/ssm/media.amp",
+   "models": "Source-specific multicast endpoint.",
+   "source": "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/axis-cgi/jpg/image.cgi",
+   "auth": "digest or basic (curl --anyauth in Axis docs; digest default on AXIS OS)",
+   "models": "All AXIS OS devices; optional ?resolution=640x360&compression=25&camera={channel}",
+   "source": "https://developer.axis.com/vapix/network-video/video-streaming/"
+  },
+  {
+   "url": "http://{ip}/axis-cgi/avif/image.cgi?resolution=320x240&compression=25&camera=1",
+   "auth": "digest",
+   "models": "Newer AXIS OS devices with AVIF support",
+   "source": "https://developer.axis.com/vapix/network-video/video-streaming/"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "http://{ip}/axis-cgi/mjpg/video.cgi?resolution=640x360&fps=10&camera={channel}",
+   "models": "All AXIS OS cameras; also accepts streamprofile=",
+   "source": "https://developer.axis.com/vapix/network-video/video-streaming/"
+  },
+  {
+   "url": "http://{ip}/axis-cgi/media.cgi",
+   "models": "Newer AXIS OS: media stream over HTTP (Matroska container, H.264/H.265)",
+   "source": "https://developer.axis.com/vapix/network-video/media-stream-over-http/"
+  }
+ ],
+ "substream_setup": "Axis has no main/sub concept. Web UI: Video > Stream sets defaults used when a URL omits parameters; System > Stream profiles creates named profiles (e.g. 'cvkit-sub': videocodec=h264&resolution=640x360&fps=15&videokeyframeinterval=30&videobitratemode=vbr&videomaxbitrate=512). Recommended for cvkit: request the sub stream as /axis-media/media.amp?videocodec=h264&resolution=640x360&fps=15 (or streamprofile=cvkit-sub); main stream videocodec=h264 or h265 at native resolution. Zipstream (Video > Stream > Zipstream) is Axis' smart codec: set Off or Low for detection streams and turn Dynamic GOP off so I-frame interval stays at 1-2x fps. Note: if any rate-control param is in the URL, videobitratemode must also be given or the camera returns 400.",
+ "quirks": [
+  "Factory-defaulted devices on firmware since late 2019 have no password; VAPIX and ONVIF stay inactive until an admin account is created; authenticated requests are answered with header 'AXIS-Setup:vapix' (use this to detect an uninitialised camera).",
+  "Preview mode: on factory-default AXIS OS devices, live view is shown without login for a limited time after power-up (installer aid).",
+  "No DHCP: AXIS OS 12.0+ falls back to link-local 169.254.0.0/16; AXIS OS 11.11 and earlier fall back to 192.168.0.90/24.",
+  "UPnP discovery must be enabled manually (System > Network) on AXIS OS 12.0+.",
+  "Settings precedence: Image tab affects all streams; Stream tab = defaults for requests without params; Stream profile overrides Stream tab; URL params override profile.",
+  "Web UI cannot display H.265 (browser limitation); H.265 still streams over RTSP.",
+  "If any rate-control option is in the RTSP URL, a 400 Bad Request is returned unless videobitratemode is also specified.",
+  "Multiple clients requesting different resolutions/compressions reduce frame rate; use identical streams/stream profiles.",
+  "Old mDNS service types (_axis-video._tcp, _axis-nvr._tcp) announced as deprecated in a future LTS; AXIS OS 11.4+ adds two new VAPIX HTTP/HTTPS mDNS services (names believed to be _vapix-http._tcp/_vapix-https._tcp, unverified)."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "AXIS IP Utility (Windows, same L2 segment) and AXIS Device Manager; both can set the initial password",
+  "mdns/ssdp": "Bonjour/mDNS _axis-video._tcp (legacy, deprecation announced) plus new VAPIX HTTP/HTTPS services on AXIS OS 11.4+; UPnP/SSDP (off by default on AXIS OS 12+); DHCP lease table; HTTP header AXIS-Setup:vapix identifies uninitialised units"
+ },
+ "manuals": [
+  {
+   "title": "AXIS P3265-V Dome Camera User Manual (rev 2607)",
+   "model_family": "AXIS P32 (P3265-V, P3265-LVE)",
+   "url": "https://help.axis.com/download/um_p3265_v_t10175574_2607.pdf",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "AXIS M3085-V Dome Camera (AXIS M30 series) User Manual (rev 2607)",
+   "model_family": "AXIS M30 (M3085-V/M3086-V/M3088-V)",
+   "url": "https://help.axis.com/download/um_axis_m3085_v_t10179857_2607.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://developer.axis.com/video-streaming-and-recording/video-streaming/reference/rtsp-endpoints/",
+  "https://developer.axis.com/vapix/network-video/video-streaming/",
+  "https://developer.axis.com/vapix/network-video/media-stream-over-http/",
+  "https://developer.axis.com/vapix/network-video/stream-profiles/",
+  "https://www.axis.com/dam/public/86/91/02/initial-device-access-changes-en-US-115245.pdf",
+  "https://help.axis.com/download/um_access_your_device_t10118032_2411.pdf",
+  "https://www.axis.com/for-developers/news/mdns-service",
+  "https://help.axis.com/download/um_axis_m3085_v_t10179857_2607.pdf"
+ ]
+}

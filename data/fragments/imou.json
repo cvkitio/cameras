@@ -1,0 +1,65 @@
+{
+ "brand": "Imou",
+ "oems": [
+  "Dahua (Imou is Dahua's consumer brand; Dahua-style RTSP) (unverified - no official Imou RTSP doc found)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "tcp_sdk": 37777,
+   "note": "Dahua heritage (unverified)"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "{safety_code}",
+   "note": "Older Imou models: password = 'safety code' printed on the device label (unverified)."
+  },
+  {
+   "user": "admin",
+   "pass": "{device_password}",
+   "note": "Newer Imou models: device password set during app setup (Imou Life > Device > Device Password/Security); used for RTSP/ONVIF (unverified). Imou Open Platform: video decryption key defaults to device serial unless a custom key/device password is set."
+  }
+ ],
+ "onvif": "partial - some models expose ONVIF/RTSP (wired/Wi-Fi plug-in cameras); battery and doorbell models generally do not (unverified).",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://admin:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=0",
+   "models": "Imou Wi-Fi/PoE cameras e.g. Bullet 2E, Cruiser, Ranger 2 (unverified)",
+   "source": "https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://admin:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=1",
+   "models": "Imou cameras (unverified)",
+   "source": "https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf"
+  }
+ ],
+ "snapshot_patterns": [],
+ "mjpeg_patterns": [],
+ "substream_setup": "Imou Life app offers only HD/SD selection; no codec/GOP control. Use subtype=1 (SD) for detection.",
+ "quirks": [
+  "No official Imou RTSP documentation could be retrieved (imou.com support/FAQ pages are JS-rendered; open.imoulife.com docs describe cloud HLS/RTMP only). All local RTSP details are unverified and derived from Dahua heritage.",
+  "Imou Open Platform capability 'ESV1' indicates streams with 0x95 extension-header encryption; encrypted streams may not decode in standard RTSP clients (unverified impact on local RTSP).",
+  "Cloud live URLs (HLS/FLV/RTMP via Open Platform getLiveStreamInfo) require an Imou developer account - not suitable for cvkit local ingest.",
+  "Battery and doorbell models usually have no RTSP (unverified)."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Possibly Dahua DHDiscover UDP 37810 (unverified)",
+  "mdns/ssdp": "unverified"
+ },
+ "manuals": [],
+ "sources": [
+  "https://www.imou.com/support/product-support",
+  "https://open.imoulife.com/book/js/sdk.html",
+  "https://open.imoulife.com/book/faq/ability.html",
+  "https://open.imoulife.com/book/http/device/live/getLiveStreamInfo.html",
+  "https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf"
+ ]
+}

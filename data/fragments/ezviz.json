@@ -1,0 +1,90 @@
+{
+ "brand": "Ezviz",
+ "oems": [
+  "Hikvision (Ezviz is Hikvision's consumer subsidiary; firmware/SADP heritage shared, but RTSP path and credentials differ)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "sdk": 8000,
+   "note": "HTTP/ONVIF/SDK ports per Hikvision heritage (unverified for Ezviz)"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "{verification_code}",
+   "note": "Password = 6 capital-letter device verification code on the device label (also in app: Settings > Device Info/About > Device QR Code). It is both the video-encryption password and the 'local connectivity' login for SADP, RTSP, netSDK, ONVIF; changing it via Device Settings > Privacy Settings > Change Encryption Password changes both."
+  }
+ ],
+ "onvif": "partial - only listed models with recent firmware (e.g. H8c/H3c/C3TN/H6c/TY1/C6N/CP1/C8W/H4/E6 at firmware V5.3.8/V5.3.2 build 2023-2024 or later) and X5S/X5C/X4 recorders. Login admin / verification code.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://admin:{pass}@{ip}:554/ch1/main",
+   "models": "Ezviz Wi-Fi/PoE cameras (C6N, TY1, TY2, C3TN, H-series); {pass} = verification code",
+   "source": "https://support.ezviz.com/search?keywords=rtsp"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://admin:{pass}@{ip}:554/ch1/sub",
+   "models": "Ezviz cameras (unverified - symmetric to documented /ch1/main)",
+   "source": "https://support.ezviz.com/search?keywords=rtsp"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://admin:{pass}@{ip}:554/H.264",
+   "models": "Path shown in Ezviz community article; reported failing on battery models like C3A (vendor community, older)",
+   "source": "https://community.ezvizlife.com/hc/en-us/articles/360034827754-How-to-configure-RTSP-stream-"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://admin:{pass}@{ip}:554/Streaming/Channels/101",
+   "models": "Hikvision-style path reported to work on many Ezviz cameras (community; unverified); sub /Streaming/Channels/102",
+   "source": "https://community.ezvizlife.com/hc/en-us/articles/360034827754-How-to-configure-RTSP-stream-"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/ISAPI/Streaming/channels/101/picture",
+   "auth": "digest",
+   "models": "Hikvision-heritage ISAPI on some Ezviz models (unverified; many Ezviz firmwares disable HTTP)",
+   "source": "https://www.hikvision.com/content/dam/hikvision/vn/webinar/Thang3_Hikvision_Tich_Hop_He_Thong_Overview-of-3rd-Party-Integration.pdf"
+  }
+ ],
+ "mjpeg_patterns": [],
+ "substream_setup": "Ezviz app exposes only resolution presets (HD/SD) - no codec/GOP control on most models. Use the sub stream for detection where available; some models offer H.265 toggle in app (unverified). If the camera has ONVIF, read the sub-stream profile via ONVIF GetProfiles.",
+ "quirks": [
+  "Username is always 'admin'; password is the label verification code unless changed in the app (encryption password).",
+  "Smart video doorphone/doorbells do not support RTSP or ONVIF (Ezviz FAQ); battery cameras usually lack RTSP (community).",
+  "go2rtc author: Ezviz has an 'awful RTSP protocol implementation, many bugs in SDP' (secondary) - prefer ffmpeg/go2rtc with TCP transport and tolerant SDP parsing.",
+  "Video encryption enabled in the app may affect local streams (unverified); RTSP uses the same encryption password.",
+  "ONVIF only on listed models after specific firmware; older firmware no ONVIF.",
+  "Verification code is uppercase letters only so URL-encoding is rarely needed; a user-changed encryption password may need percent-encoding."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Hikvision SADP (UDP 37020 multicast 239.255.255.250) - Ezviz FAQ lists SADP among local connectivity features using the verification code",
+  "mdns/ssdp": "unverified"
+ },
+ "manuals": [
+  {
+   "title": "EZVIZ C6N Quick Start Guide EN V1.0.0",
+   "model_family": "C6N indoor PT Wi-Fi camera",
+   "url": "https://mfs.ezvizlife.com/C6N_QSG_EN(V1.0.0).pdf?ver=22254",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://support.ezviz.com/search?keywords=rtsp",
+  "https://support.ezviz.com/product/c6n/9046",
+  "https://support.ezviz.com/product/ty1/27458",
+  "https://support.ezviz.com/product/c3tn+color/39666",
+  "https://support.ezviz.com/en-au/faq/article/Does-the-smart-video-doorphone-support-RTSP-or-ONVIF",
+  "https://community.ezvizlife.com/hc/en-us/articles/360034827754-How-to-configure-RTSP-stream- (vendor community; fetch failed, content via search index)",
+  "https://github.com/AlexxIT/go2rtc/blob/master/README.md (secondary)"
+ ]
+}

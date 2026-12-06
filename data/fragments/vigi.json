@@ -1,0 +1,108 @@
+{
+ "brand": "TP-Link VIGI",
+ "oems": [
+  "Omada (TP-Link business) - VIGI cameras are managed under the Omada/VIGI ecosystem; same firmware family"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "onvif_legacy": 2020,
+   "openapi_https": 20443,
+   "openapi_discovery_udp (ODP)": 23001
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "No default password; the admin password is created at first access (web UI, VIGI app, VIGI Security Manager or when adopted by a VIGI NVR). RTSP/ONVIF use the same camera account."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T (vendor FAQ 4201); enable at Settings > Network Settings > Advanced > ONVIF ('Open Network Video Interface'); default ONVIF port 80 (older firmware 2020; manual says 80 and 2020). Wireless and 4G VIGI models may default to SHA-256 HTTP digest for ONVIF - switch Digest Authentication Algorithm to MD5 or MD5/SHA256 for clients without SHA-256. ONVIF Connection Type can be HTTP, HTTPS/HTTP or HTTPS (TLS).",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream1",
+   "models": "all VIGI IP cameras (C230I, C330, C340, C440, C540, C540V, C540-W, C340-W, InSight series)",
+   "source": "https://www.tp-link.com/us/support/faq/4201/"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream2",
+   "models": "all VIGI IP cameras",
+   "source": "https://www.tp-link.com/us/support/faq/4201/"
+  },
+  {
+   "stream": "third",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/stream3",
+   "models": "models with Third Stream ('MD') enabled (unverified URL - manual documents streamNo convention and Third Stream but only lists stream1/stream2)",
+   "source": "https://www.tp-link.com/au/document/20556/"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/multicastStream1",
+   "models": "when multicast enabled (multicastStreamN)",
+   "source": "https://www.tp-link.com/au/document/20556/"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/live/{channel}/1/avm",
+   "models": "VIGI NVR RTSP server (latest NVR firmware; Settings > Network > Network Service > RTSP, enabled by default, MD5 auth default); channel 1..N, channel 0 = Channel-Zero mosaic (main only); NVR credentials",
+   "source": "https://www.tp-link.com/us/support/faq/4677/"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/live/{channel}/2/avm",
+   "models": "VIGI NVR RTSP server sub stream",
+   "source": "https://www.tp-link.com/us/support/faq/4677/"
+  }
+ ],
+ "snapshot_patterns": [],
+ "mjpeg_patterns": [
+  {
+   "url": "(via RTSP third stream when encoding set to MJPEG)",
+   "models": "MJPEG encoding available only on Third Stream; no documented HTTP MJPEG URL",
+   "source": "https://www.tp-link.com/au/document/20556/"
+  }
+ ],
+ "substream_setup": "Settings > Camera > Stream > Video: Stream Type Substream -> H.264, 640x360/640x480 (or 704x576), 10-15 fps, CBR ~512 kbps; main stream H.264 (or H.265) with Smart Coding OFF (Frigate notes VIGI main stream must be H.264 + Smart Coding off to avoid playback corruption). Third Stream ('MD') can be used as a dedicated AI-analysis stream. Leave 'Enable RTSP over TLS (RTSPS)' and SRTP off unless the client supports them.",
+ "quirks": [
+  "Newer firmware supports RTSP over TLS (rtsps://) and ONVIF over TLS; if enabled, non-TLS clients fail - check Settings > Network Service > RTSP(S) > Enable RTSP over TLS.",
+  "Wireless/4G models may default to SHA-256 digest auth for ONVIF/RTSP; many clients (and ffmpeg builds) only do MD5 - set MD5 or MD5/SHA256.",
+  "Enabling SRTP on the NVR RTSP server blocks third-party clients.",
+  "ONVIF port moved from 2020 (old firmware) to 80 (current).",
+  "Smart Coding (H.265+/H.264+ style) should be OFF for third-party recording (Frigate docs, secondary).",
+  "Active stream count limit per camera; exceed it and RTSP fails (vendor troubleshooting FAQ 4623).",
+  "VIGI IPC OpenAPI (HTTPS, port 20443, ODP discovery UDP 23001) is documented by TP-Link for integrators; useful for discovery/config (manual saved)."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "VIGI Security Manager / VIGI Config Tool / VIGI app; OpenAPI Discovery Protocol (ODP) local port 23001",
+  "mdns/ssdp": "unverified"
+ },
+ "manuals": [
+  {
+   "title": "VIGI Wired IPC User Guide",
+   "model_family": "VIGI wired IP cameras (C3xx/C4xx/C5xx)",
+   "url": "https://www.tp-link.com/au/document/20556/",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "VIGI IPC OpenAPI Document V1.1",
+   "model_family": "VIGI IP cameras",
+   "url": "https://www.tp-link.com/au/document/127722/",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://www.tp-link.com/us/support/faq/4201/",
+  "https://www.tp-link.com/in/support/faq/3718/",
+  "https://www.tp-link.com/us/support/faq/4623/",
+  "https://www.tp-link.com/us/support/faq/4677/",
+  "https://www.tp-link.com/au/support/download/vigi-c540/",
+  "https://docs.frigate.video/configuration/camera_specific (secondary)"
+ ]
+}

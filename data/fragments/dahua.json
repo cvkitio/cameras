@@ -1,0 +1,141 @@
+{
+ "brand": "Dahua",
+ "oems": [
+  "Amcrest (US Dahua OEM; same /cam/realmonitor and cgi-bin API; see amcrest fragment)",
+  "Lorex (Dahua subsidiary 2018-2023, sold to Skywatch Feb 2023; older recorders/cameras are Dahua firmware; newer Lorex Connect X-series may differ; see lorex fragment)",
+  "EmpireTech (Andy/Dahua OEM reseller of Dahua IPC/NVRs; Dahua firmware, same URL scheme) (unverified - no vendor page fetched)",
+  "Imou (Dahua consumer brand; see imou fragment)",
+  "Many other OEMs share the scheme (Q-See, IC Realtime, Speco OEM lines) (unverified)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "tcp_sdk": 37777,
+   "udp_sdk": 37778,
+   "rtmp": 1935,
+   "dhdiscover_udp": 37810,
+   "upgrade": 3800,
+   "ws_discovery_udp": 3702
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "Current firmware (2017+): no default password; device must be initialized (admin password 8-32 chars, excluding ' \" ; : &) via web at 192.168.1.108, ConfigTool, NVR or DSS. Source: Dahua initialization/password reset guide and Web3.0 manual s3."
+  },
+  {
+   "user": "admin",
+   "pass": "admin",
+   "note": "Legacy firmware before initialization was introduced (pre-~2017); also 888888/666666 accounts on some very old DVRs (unverified for 888888/666666)."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T on most current IPCs/NVRs. ONVIF enabled by default with ONVIF authentication ON (Setting > Network > Port > ONVIF). ONVIF users managed at Setting > System > Account > ONVIF User; admin is normally present. Older IPC firmware did not sync the ONVIF password when the main admin password changed (vendor manual) - change it manually.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0",
+   "models": "All Dahua IPCs (and OEMs Amcrest/older Lorex/EmpireTech/Imou)",
+   "source": "https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1",
+   "models": "All Dahua IPCs - extra stream 1",
+   "source": "https://dahuawiki.com/Remote_Access/RTSP_via_VLC"
+  },
+  {
+   "stream": "third",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=2",
+   "models": "Models with Sub Stream 2 (extra stream 2), typically 720p/1080p",
+   "source": "https://dahuawiki.com/Remote_Access/RTSP_via_VLC"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=0",
+   "models": "Dahua NVR/XVR: channel starts from 1 (channel=N for camera N)",
+   "source": "https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=1",
+   "models": "Dahua NVR/XVR sub stream",
+   "source": "https://dahuawiki.com/Remote_Access/Embed_Video_Feed_On_Website"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0&unicast=true&proto=Onvif",
+   "models": "Variant with ONVIF-style RTP payload (helps some clients e.g. VLC, go2rtc two-way audio)",
+   "source": "https://dahuawiki.com/Remote_Access/RTSP_via_VLC"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/live",
+   "models": "Short alias shown on Dahua wiki example list (main stream) (unverified which firmware)",
+   "source": "https://dahuawiki.com/Remote_Access/RTSP_via_VLC"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/cgi-bin/snapshot.cgi?channel=1",
+   "auth": "digest (basic on old firmware)",
+   "models": "Dahua IPC/NVR HTTP API (channel from 1, default 1); NVR: channel={channel}. Image size follows Snapshot settings (Setting > Storage/Camera > Snapshot)",
+   "source": "https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "http://{ip}/cgi-bin/mjpg/video.cgi?channel=1&subtype=1",
+   "models": "Only when the chosen stream is set to MJPEG encoding (usually sub stream); subtype 0 main, 1 extra1, 2 extra2",
+   "source": "https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf"
+  }
+ ],
+ "substream_setup": "Setting > Camera > Video > Video (Web3.0: Setup > Camera > Video). Enable Sub Stream (1). Recommended for cvkit: Encode Mode H.264 (H.264H/H.264M also fine; avoid H.264B unless needed), resolution 640x360/640x480 or D1 704x576 (sub stream 1 is usually capped at D1/VGA; sub stream 2 (subtype=2) offers 720p/1080p on many models), 10-15 fps, Bit Rate Type CBR ~512 Kbps, I Frame interval = 1-2x fps, Encoding Strategy = General (Smart Codec OFF, AI Codec OFF). Main stream H.264 or H.265; Smart Codec also disables third stream, ROI and smart events.",
+ "quirks": [
+  "Password must not contain '#' when used in the RTSP URL (Dahua wiki); initialization already forbids ' \" ; : &. Percent-encode other reserved chars (@ -> %40, : -> %3A, / -> %2F, ? -> %3F, % -> %25).",
+  "subtype=0 main, 1 extra stream 1, 2 extra stream 2; frigate notes some new high-end models have subtype=3 (secondary).",
+  "Smart Codec / AI Codec: when enabled the camera drops third stream, ROI and smart-event detection, and AI codec forces CBR; set Encoding Strategy = General for cvkit. Old Dahua wiki says smart codec is OK with H.264 for VLC.",
+  "Old Dahua wiki guidance for VLC: stream must be H.264 (not H.265) and bitrate <= 4096 kbps (legacy client limitation).",
+  "Default TCP 37777 / UDP 37778 are Dahua's proprietary SDK ports used by SmartPSS/DSS/apps; ports 37780-37880 (incl. 37810) are reserved and cannot be assigned by users.",
+  "Multicast defaults: main 224.1.2.4 (Web3.0 manual) with sub-stream ports 40016/40032.",
+  "snapshot.cgi returns the image generated by the snapshot schedule; can be slow or 500 when sub stream is MJPEG (Amcrest forum reports).",
+  "Account lockout after repeated failed logins (default 5 attempts, 30 min) (unverified exact numbers) - discovery probing with guessed creds can lock the admin account.",
+  "Some firmware requires RTSP over TCP for 4K main streams to avoid UDP packet loss (unverified, common practice)."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "ConfigTool / SmartPSS 'Device search' using Dahua DHDiscover ('DVR DHCPDiscover'): UDP JSON protocol on port 37810 (responses come from 37810; method client.notifyDevInfo returns vendor, device type, model, firmware, serial, MAC, IPv4/IPv6, HTTP port, TCP port 37777, channel counts). Uses broadcast/multicast on the LAN (multicast group 239.255.255.251 unverified). Unauthenticated; abused for DDoS amplification so must never be internet-exposed. Source: Shadowserver report (secondary); no official Dahua spec fetched.",
+  "mdns/ssdp": "UPnP/SSDP on many models (Network > UPnP) (unverified default state)."
+ },
+ "manuals": [
+  {
+   "title": "Network Camera Web 3.0 Operation Manual V2.1.5",
+   "model_family": "Dahua IPC (WizSense/WizMind web 3.0 UI)",
+   "url": "https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "Device Initialization and Password Reset for Networking Cameras V1 (2017)",
+   "model_family": "Dahua IPC firmware with initialization",
+   "url": "https://www.dahuasecurity.com/asset/upload/uploads/soft/20181120/Initialization_and_password_reset_for_networking_cameras_V1_EN_20171109.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://dahuawiki.com/Remote_Access/RTSP_via_VLC",
+  "https://dahuawiki.com/Remote_Access/Embed_Video_Feed_On_Website",
+  "https://dahuawiki.com/IPCConnection",
+  "https://dahuawiki.com/IPCSnapshot",
+  "https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf",
+  "https://www.dahuasecurity.com/asset/upload/uploads/soft/20181120/Initialization_and_password_reset_for_networking_cameras_V1_EN_20171109.pdf",
+  "https://dahuawiki.com/NVRiSettingNetwork",
+  "https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf",
+  "https://www.shadowserver.org/what-we-do/network-reporting/open-dvr-dhcpdiscover-report/ (secondary, non-vendor)",
+  "https://www.dahuasecurity.com/sa/newsEvents/pressRelease/7717",
+  "https://docs.frigate.video/configuration/camera_specific (secondary; raw: https://raw.githubusercontent.com/blakeblackshear/frigate/dev/docs/docs/configuration/camera_specific.md) (secondary)",
+  "https://github.com/AlexxIT/go2rtc/blob/master/README.md (secondary)"
+ ]
+}

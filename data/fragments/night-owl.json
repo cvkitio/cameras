@@ -1,0 +1,89 @@
+{
+ "brand": "Night Owl",
+ "oems": [
+  "Hikvision OEM: some older DVRs (e.g. TH82-44P1-2) run Hikvision firmware with ISAPI (community)",
+  "minirtsp/Kaga firmware: WNIP2 wireless kit cameras (community)",
+  "Current Night Owl Protect (cloud/Bluetooth) NVRs: no documented RTSP/ONVIF"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": null,
+  "onvif": null,
+  "other": {
+   "hik_sdk": 8000,
+   "wnip2_cam_onvif_discovery": 8089
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "current NVRs: local password created in startup wizard, or Night Owl Protect account creds when online (Apex NT12 manual). Community-reported legacy default admin/12345678 on some older DVRs (unverified)."
+  }
+ ],
+ "onvif": "not documented on current models; legacy Hikvision-OEM units may expose ONVIF",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Streaming/channels/{channel}01",
+   "models": "legacy Hikvision-OEM DVRs e.g. TH82-44P1-2 [Hikvision OEM]; RTSP port may be closed/non-554 (community)",
+   "source": "https://community.home-assistant.io/t/night-owl-security-system/211892"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/Streaming/channels/{channel}02",
+   "models": "legacy Hikvision-OEM DVRs (community)",
+   "source": "https://community.home-assistant.io/t/night-owl-security-system/211892"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{ip}:554/ch{channel}_1.264",
+   "models": "WNIP2 series wireless NVR (0-based channel, ch0_1.264 = cam1 sub) - minirtsp server (community)",
+   "source": "https://community.home-assistant.io/t/night-owl-wnip2/301944"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{ip}:554/ch0_0.264",
+   "models": "WNIP-2LTA-BS cameras directly on the kit's private WiFi (not normally reachable) (community)",
+   "source": "https://community.home-assistant.io/t/night-owl-wnip2/301944"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/ISAPI/Streaming/channels/{channel}01/picture",
+   "auth": "digest",
+   "models": "legacy Hikvision-OEM DVR TH82-44P1-2 (community)",
+   "source": "https://community.home-assistant.io/t/night-owl-security-system/211892"
+  }
+ ],
+ "mjpeg_patterns": [],
+ "substream_setup": "Not documented for RTSP use; on Hikvision-OEM units: Configuration > Video/Audio > Sub-stream. sub-stream H.264, 640x360..704x576, 10-15 fps, CBR/VBR ~512 kbps, I-frame interval = 1-2x fps, H.264+/H.265+/smart codec OFF; main stream H.264 or H.265",
+ "quirks": [
+  "Current manuals (Apex NT12, ENVR) document no RTSP, ONVIF or port configuration - treat current Night Owl recorders as app/cloud-only.",
+  "Night Owl support does not support other brands/third-party software (terms).",
+  "Hikvision-OEM legacy DVRs may need RTSP authentication set to digest/basic under Configuration > System > Security before RTSP works (community).",
+  "WNIP2 kit cameras are locked to their paired WNVR on a private WiFi network.",
+  "nightowlsp.com main site is behind a Cloudflare challenge; support.nightowlsp.com (Freshdesk) is fetchable."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": null,
+  "vendor_tool": "Night Owl Protect app / CMS",
+  "mdns/ssdp": "unknown"
+ },
+ "manuals": [
+  {
+   "title": "Network Video Recorder (NVR) User's Manual - Apex NT12 series",
+   "model_family": "Apex NT12 32-ch NVR (current)",
+   "url": "https://ferrismarketing.box.com/shared/static/e0hd2qs75pp22vblohtbvjvwpqti9xuy.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://support.nightowlsp.com/en/support/solutions/articles/68000004352-apex-nt12-series-32-channel-nvr",
+  "https://support.nightowlsp.com/en/support/solutions/articles/68000004349-envr-series",
+  "https://community.home-assistant.io/t/night-owl-security-system/211892",
+  "https://community.home-assistant.io/t/night-owl-wnip2/301944",
+  "https://support.nightowlsp.com/hc/en-us/articles/360056161734-Night-Owl-Terms-and-Conditions"
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "brand": "Uniview",
+ "oems": [
+  "Uniarch (Uniview's value brand; same firmware/URL scheme)",
+  "UNV is Uniview's abbreviation; various regional OEM/rebadges exist (unverified)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "ws_discovery_udp": 3702
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "123456",
+   "note": "Uniview: 'the username/password of most Uniview products is admin/123456'. First login forces a strong password (9-32 chars incl. digits, letters, special chars) and recovery email. Some older camera manuals also list admin/admin."
+  }
+ ],
+ "onvif": "yes - Profile S/G/T on most IPCs/NVRs. Camera: Setting > Network > Access Platform > ONVIF (ONVIF authentication toggle); Uniview recommends a dedicated ONVIF/admin-group user for third-party NVRs. Digest/WS-UsernameToken auth.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/media/video1",
+   "models": "All common Uniview/Uniarch IPCs (credentials needed when RTSP authentication is enabled)",
+   "source": "https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/media/video2",
+   "models": "All common Uniview IPCs",
+   "source": "https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf"
+  },
+  {
+   "stream": "third",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/media/video3",
+   "models": "All common Uniview IPCs (4th/5th streams video4/video5 on some models)",
+   "source": "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/media2/video1",
+   "models": "Dual-lens cameras, second lens (media2/video2, media2/video3 for sub/third)",
+   "source": "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/media/video8",
+   "models": "Fisheye panorama (video1-3 fisheye, video4-7 4PTZ views)",
+   "source": "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/unicast/c{channel}/s0/live",
+   "models": "Uniview NVR live: c1 = channel 1 ... c10 = channel 10",
+   "source": "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/unicast/c{channel}/s1/live",
+   "models": "Uniview NVR sub stream",
+   "source": "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/media/video1/multicast",
+   "models": "IPC multicast (RTSP multicast address configured in Setup > Video & Audio > Media Stream > RTSP Multicast Address)",
+   "source": "https://www.uniview.com/res/202310/26/20231026_1890309_How%20to%20Get%20a%20Uniview%20Camera's%20Multicast%20Stream_974038_168459_0.pdf"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/images/snapshot.jpg",
+   "auth": "digest (if HTTP auth enabled)",
+   "models": "Common Uniview IPCs; dual-lens: /images/snapshot.jpg/Channels/1/ and /Channels/2/",
+   "source": "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf"
+  },
+  {
+   "url": "http://{ip}/LAPI/V1.0/Channels/{channel}/Media/Video/Streams/0/Snapshot",
+   "auth": "digest",
+   "models": "Uniview NVR (LAPI); requires UNV IPC with snapshot enabled",
+   "source": "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf"
+  }
+ ],
+ "mjpeg_patterns": [
+  {
+   "url": "http://{ip}/video/mjpeg/stream2",
+   "models": "IPCs supporting MJPEG; the stream (stream1 main/stream2 sub/stream3 third) must be set to MJPEG compression",
+   "source": "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf"
+  }
+ ],
+ "substream_setup": "Setup > Video & Audio > Video (Media Stream): Sub Stream - Video Compression H.264, resolution 640x360/640x480 or D1 (704x576), 10-15 fps, Bitrate Type CBR ~512 Kbps, I Frame Interval 1-2x fps, U-Code OFF, SVC OFF, Smoothing low. Main stream H.264 or H.265 (Ultra 265/U-Code off). Bit rate resets to default when switching H.264<->H.265.",
+ "quirks": [
+  "RTSP authentication can be None/Basic/Digest MD5/Digest SHA256 (Setup > Security > Network Security > Authentication); SHA256 digest may not be supported by older ffmpeg/live555 clients (unverified) - use Digest MD5.",
+  "If RTSP authentication is None, URLs work without credentials (Uniview docs show credential-less form).",
+  "U-Code (Uniview's smart codec, 'Ultra 265'): Basic ~25% / Advanced ~50% bitrate reduction; leave OFF for decoders/AI. Not available with MJPEG.",
+  "Default static IP 192.168.1.13 (IPC) but DHCP enabled by default; NVR default 192.168.1.30.",
+  "Password URL-encoding: strong password must contain special characters - percent-encode reserved chars in URLs.",
+  "Uniview docs for third-party NVRs recommend disabling 'illegal login lock' when ONVIF auth fails repeatedly (lockout risk during discovery probing).",
+  "NVR playback via rtsp://{ip}:554/c{channel}/b{unix_begin}/e{unix_end}/replay/."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "EZTools / EZStation LAN search (proprietary protocol and port unverified)",
+  "mdns/ssdp": "UPnP option on device (unverified default)"
+ },
+ "manuals": [
+  {
+   "title": "Network Camera User Manual V3.00 (2022)",
+   "model_family": "Uniview IPC (Prime/Easy series web UI)",
+   "url": "https://global.uniview.com/res/202212/06/20221206_1863439_Network%20Camera%20User%20Manual-V3.00_788622_168459_0.pdf",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "How to Get the URLs for Uniview IPC and NVR V1.1 (2023)",
+   "model_family": "IPC + NVR URL reference",
+   "url": "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf",
+   "retrieved": "2026-12-05"
+  },
+  {
+   "title": "How to Get a Uniview Camera's RTSP Stream V1.1 (2023)",
+   "model_family": "IPC RTSP guide",
+   "url": "https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf",
+   "retrieved": "2026-12-05"
+  }
+ ],
+ "sources": [
+  "https://www.uniview.com/res/202310/26/20231026_1890323_How%20to%20Get%20the%20URLs%20for%20Uniview%20IPC%20and%20NVR_975509_168459_0.pdf",
+  "https://www.uniview.com/res/202310/26/20231026_1890310_How%20to%20Get%20a%20Uniview%20Camera's%20RTSP%20Stream_974039_168459_0.pdf",
+  "https://www.uniview.com/res/202310/26/20231026_1890309_How%20to%20Get%20a%20Uniview%20Camera's%20Multicast%20Stream_974038_168459_0.pdf",
+  "https://global.uniview.com/res/202212/06/20221206_1863439_Network%20Camera%20User%20Manual-V3.00_788622_168459_0.pdf",
+  "https://www.uniview.com/res/202504/30/20250430_1958213_How%20to%20Retrieve%20a%20Uniview%20Camera's%20Password_974041_168459_0.pdf",
+  "https://www.uniview.com/res/202310/27/20231027_1890340_How%20to%20Add%20Third-party%20Cameras%20to%20a%20Uniview%20NVR_975831_168459_0.pdf",
+  "https://global.uniview.com/res/201905/29/20190529_1728620_Uniarch%20Network%20Video%20Recorders%20User%20Manual-V1.00_850801_168459_0.pdf",
+  "https://www.uniview.com/download.do?id=1884571"
+ ]
+}

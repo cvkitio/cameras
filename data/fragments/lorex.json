@@ -1,0 +1,91 @@
+{
+ "brand": "Lorex",
+ "oems": [
+  "Dahua (OEM source for Lorex recorders/IP cameras while Lorex was a Dahua subsidiary 2018-2023; Lorex sold to Skywatch, deal announced Nov 2022, closed ~Feb 2023)"
+ ],
+ "default_ports": {
+  "rtsp": 554,
+  "http": 80,
+  "https": 443,
+  "onvif": 80,
+  "other": {
+   "client_tcp": 35000,
+   "note": "Older Lorex recorders used 35000/35001 client ports (unverified); Dahua-based units may expose 37777"
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "admin",
+   "pass": "000000",
+   "note": "Older Lorex DVR/NVR system default per Lorex FAQ (password prompt during firmware upgrade)."
+  },
+  {
+   "user": "admin",
+   "pass": "admin",
+   "note": "Older standalone Lorex IP cameras (Lorex 'Resetting Passwords on IP Cameras'); U-series NVR guide also says try 'admin' first."
+  },
+  {
+   "user": "admin",
+   "pass": "",
+   "note": "Lorex Connect X-series: NVR admin password created at setup; 'there is no universal default camera password'; some newer cameras have no default and must be initialized."
+  }
+ ],
+ "onvif": "yes on most wired IP products; Lorex Connect X-series NVRs/cameras list ONVIF Profile S/T/G/M; ONVIF compatibility varies by model.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=0",
+   "models": "Lorex DVR/NVR (Dahua-based N/NR/D series) and their IP cameras; subtype 0 = main",
+   "source": "https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel={channel}&subtype=1",
+   "models": "Lorex DVR/NVR; subtype 1 = substream",
+   "source": "https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0",
+   "models": "Lorex standalone Dahua-based IP cameras (E-series e.g. E910AB, E863SD) direct (unverified per model)",
+   "source": "https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "http://{ip}/cgi-bin/snapshot.cgi?channel=1",
+   "auth": "digest",
+   "models": "Dahua-based Lorex cameras/recorders (unverified; inherited from Dahua API)",
+   "source": "https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf"
+  }
+ ],
+ "mjpeg_patterns": [],
+ "substream_setup": "Recorder: Main Menu > Settings > Camera/Recording > Sub Stream (menu names vary). cvkit: H.264, D1/640x480, 10-15 fps, ~512 kbps CBR, I-frame 1-2x fps, Smart codec / H.265 smart OFF. Many Lorex IP cameras are only configurable through the recorder.",
+ "quirks": [
+  "Lorex help articles are behind a bot-verification page; content via search index.",
+  "Lorex says to 'refer to your user manual for your default username and password' - defaults differ by generation (admin/000000 recorders, admin/admin old cams, none on X-series).",
+  "Post-2023 Lorex Connect X-series (XC NVR, X3/X5 cameras) support RTSP and ONVIF but no RTSP path is published; may not be Dahua firmware - probe ONVIF GetStreamUri first.",
+  "Lorex Wi-Fi/battery/doorbell (cloud) products generally have no local RTSP (unverified).",
+  "Remote RTSP needs port 554 forwarded per Lorex; cvkit should stay LAN-only."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": true,
+  "vendor_tool": "Dahua-based units answer Dahua DHDiscover (UDP 37810) (unverified); Lorex Connect/VMS discovers on LAN (protocol unverified)",
+  "mdns/ssdp": "unverified"
+ },
+ "manuals": [],
+ "sources": [
+  "https://help.lorex.com/support/solutions/articles/72000640829-ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr",
+  "https://www.lorex.com/blogs/help/ip-cameras-using-real-time-streaming-protocol-rtsp-with-your-dvr-nvr",
+  "https://www.lorex.com/pages/frequently-asked-questions",
+  "https://www.lorex.com/en-au/blogs/help/resetting-passwords-on-ip-cameras",
+  "https://www.lorex.com/blogs/help/how-to-connect-onvif-confirmant-ip-cameras-to-a-lorex-x-series-nvr",
+  "https://www.lorex.com/blogs/help/how-to-connect-onvif-conformant-ip-cameras-to-a-lorex-u-series-nvr",
+  "https://www.lorex.com/blogs/help/x-series-lorex-connect-xc-4k-8ch-nvr-faqs-troubleshooting",
+  "https://www.lorex.com/blogs/help/x-series-lorex-connect-x5-4k-poe-turret-camera",
+  "https://pro.lorex.com/collections/onvif-security-cameras",
+  "https://www.lorex.com/products/e910ab-4k-plus-12mp-smart-security-lighting-bullet-ip-camera",
+  "https://www.lorex.com/products/e863sd-4k-ip-dome-camera",
+  "https://www.dahuasecurity.com/sa/newsEvents/pressRelease/7717"
+ ]
+}

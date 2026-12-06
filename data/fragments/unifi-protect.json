@@ -1,0 +1,97 @@
+{
+ "brand": "Ubiquiti UniFi Protect",
+ "oems": [],
+ "default_ports": {
+  "rtsp": 7447,
+  "http": 80,
+  "https": 443,
+  "onvif": null,
+  "other": {
+   "rtsps (Protect console)": 7441,
+   "camera direct rtsp (standalone legacy G3/G4)": 554,
+   "camera adoption/management (unverified)": 7442
+  }
+ },
+ "default_credentials": [
+  {
+   "user": "",
+   "pass": "",
+   "note": "Streams are served by the Protect console (UDM/UCG/UNVR/Cloud Key/CK Gen2+/EFG), not the camera; RTSP(S) URLs carry an unguessable per-stream token and need no username/password. Protect Integration API uses an API key (X-API-KEY header) created in the console. Legacy standalone cameras: community reports ubnt/ubnt while unmanaged (unverified, conflicting sources; G5 and newer cannot run standalone)."
+  }
+ ],
+ "onvif": "UniFi cameras do not expose ONVIF servers for third-party NVRs (unverified). Protect itself can ADOPT third-party ONVIF cameras (help.ui.com 'Third-Party Cameras in UniFi Protect'): enable ONVIF + user on the camera, correct date/time, enable discovery in Protect settings, adopt from UniFi Devices or Advanced Adoption by IP for other subnets; Protect pulls one chosen stream; AI features for ONVIF cameras need the UniFi AI Port (max 1x4K / 2x2K / 3x HD ONVIF cams per AI Port); Teleport adoption not supported for 3rd-party cams.",
+ "rtsp_patterns": [
+  {
+   "stream": "main",
+   "url": "rtsps://{ip}:7441/{token}?enableSrtp",
+   "models": "all Protect-managed cameras (G3/G4/G5/G6/AI series, doorbells); {ip} = Protect console; enable per camera and per quality (High/Medium/Low) in Protect: UniFi Devices > camera > Settings > Advanced > RTSPS; each quality gets its own {token}",
+   "source": "https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{ip}:7447/{token}",
+   "models": "plain-RTSP variant of the same token: change scheme rtsps->rtsp, port 7441->7447, drop ?enableSrtp (community workaround; Ubiquiti ports reference lists TCP 7447 as RTSP); reported unreliable on some Protect versions",
+   "source": "https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f"
+  },
+  {
+   "stream": "main",
+   "url": "rtspx://{ip}:7441/{token}",
+   "models": "go2rtc-specific scheme: RTSPS with TLS cert verification disabled and no SRTP; required by go2rtc/Frigate for Protect (drop ?enableSrtp)",
+   "source": "https://github.com/AlexxIT/go2rtc/blob/master/internal/rtsp/README.md"
+  },
+  {
+   "stream": "sub",
+   "url": "rtsps://{ip}:7441/{token}?enableSrtp",
+   "models": "Low (or Medium) quality token - enable Low quality in Protect for detection; Integration API qualities: high, medium, low, package (doorbell package camera)",
+   "source": "https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream"
+  },
+  {
+   "stream": "main",
+   "url": "rtsp://{ip}:554/s0",
+   "models": "legacy UniFi Video/standalone-mode G3/G4 cameras only (s0/s1/s2 channel paths; mapping of s0 to high/low varies by model) - community, unverified; G5s and newer cannot run standalone",
+   "source": "https://dev.to/acalejos/using-unifi-cameras-without-unifi-protect-4k79"
+  }
+ ],
+ "snapshot_patterns": [
+  {
+   "url": "https://{ip}/proxy/protect/integration/v1/cameras/{camera_id}/snapshot?highQuality=true",
+   "auth": "X-API-KEY header (Protect Integration API key)",
+   "models": "Protect consoles with Integration API (Protect 5.x/6.x); returns image/jpeg; highQuality forces 1080p+; the '/proxy/protect/integration' prefix is the console path for the spec's '/integration' server (prefix unverified)",
+   "source": "https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream"
+  }
+ ],
+ "mjpeg_patterns": [],
+ "other_patterns": [
+  {
+   "protocol": "api",
+   "url": "POST https://{ip}/proxy/protect/integration/v1/cameras/{camera_id}/rtsps-stream {\"qualities\":[\"high\",\"low\"]}",
+   "models": "creates/returns RTSPS URLs programmatically (GET /v1/cameras lists camera ids); useful for cvkit auto-setup",
+   "source": "https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream"
+  }
+ ],
+ "substream_setup": "Protect offers fixed High / Medium / Low channels per camera (no manual encoder control; Low is typically 640x360 H.264 (unverified)). For cvkit enable RTSPS for Low (detection) and High (record) on each camera under Settings > Advanced. Newer Protect versions may deliver H.265 on 'Enhanced encoding' capable cameras - disable enhanced encoding/H.265 for H.264-only decoders (unverified).",
+ "quirks": [
+  "Streams come from the console (NVR/UDM), not the camera IP - discovery must target the console.",
+  "Protect generates RTSPS-only links with ?enableSrtp since Protect 1.20; many clients (ffmpeg) fail with SRTP - drop the query and use rtspx (go2rtc) or rtsp on 7447.",
+  "RTSP must be enabled per camera and per quality; disabling/re-enabling may change the token.",
+  "Protect 2.0 changed camera audio sample rate, which breaks some ffmpeg record pipelines (Frigate preset-record-ubiquiti).",
+  "G5 and newer cameras cannot be used standalone; legacy standalone RTSP (port 554, s0/s1) only on older G3/G4 firmware.",
+  "help.ui.com is behind a Cloudflare challenge for automated fetches; details here partly from search excerpts of vendor pages and community.ui.com (vendor-run forum)."
+ ],
+ "discovery": {
+  "onvif_ws_discovery": false,
+  "vendor_tool": "UniFi Protect / UniFi OS (cameras adopt via L2 discovery to console); Protect Integration API GET /v1/cameras on the console",
+  "mdns/ssdp": "consoles advertise via UBNT discovery UDP 10001 (unverified)"
+ },
+ "manuals": [],
+ "sources": [
+  "https://developer.ui.com/protect/v6.2.87/post-v1camerasidrtsps-stream",
+  "https://help.ui.com/hc/en-us/articles/26301104828439-Third-Party-Cameras-in-UniFi-Protect",
+  "https://help.ui.com/hc/en-us/articles/218506997-Required-Ports-Reference",
+  "https://help.ui.com/hc/en-us/articles/28315005177239-Protect-AI-Port-FAQs",
+  "https://community.ui.com/questions/Access-UniFi-Protect-camera-RTSP-stream/b1ba4c62-0764-4223-80d0-650768b0f87f",
+  "https://docs.frigate.video/configuration/camera_specific (secondary)",
+  "https://github.com/AlexxIT/go2rtc/blob/master/internal/rtsp/README.md (secondary)",
+  "https://dev.to/acalejos/using-unifi-cameras-without-unifi-protect-4k79 (community, unverified)"
+ ]
+}
