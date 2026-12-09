@@ -42,6 +42,8 @@ Bosch,"FLEXIDOME IP 5100i (NDV-5702-A/AL, NDV-5703-A/AL, NDV-5704-A/AL, NDE-5702
 Bosch,"FLEXIDOME IP 5100i (NDV-5702-A/AL, NDV-5703-A/AL, NDV-5704-A/AL, NDE-5702-A/AL, NDE-5703-A/AL, NDE-5704-A/AL)",sub,rtsp://{user}:{pass}@{ip}:{port}/?inst=2,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices
 Bosch,"FLEXIDOME IP 5100i (NDV-5702-A/AL, NDV-5703-A/AL, NDV-5704-A/AL, NDE-5702-A/AL, NDE-5703-A/AL, NDE-5704-A/AL)",third,rtsp://{user}:{pass}@{ip}:{port}/?inst=3,rtsp,554,unverified inst=3; 3 H.26x streams per https://resources.keenfinity.tech/public/documents/User_manual___FLEXID_Operation_Manual_enUS_96531169419.pdf
 Bosch,VIDEOJET X40 XF E (4-ch encoder),channel,rtsp://{user}:{pass}@{ip}:{port}/?line={channel}&inst=1,rtsp,554,https://knowledge.keenfinity-group.com/video-systems/article/how-is-rtsp-usage-supported-with-bosch-vip-devices
+Dahua,DH-IPC-PDW3849-A180-AS-PV,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,cvkit field test 2026-12-09
+Dahua,DH-IPC-PDW3849-A180-AS-PV,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,cvkit field test 2026-12-09
 Dahua,IPC-HDW2441T-S,main,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=0,rtsp,554,https://material.dahuasecurity.com/uploads/cpq/DOR/PUM0003428/Dahua-Network-Camera-Web-3.0_OperationManual_V2.1.5.pdf
 Dahua,IPC-HDW2441T-S,snapshot,http://{ip}/cgi-bin/snapshot.cgi?channel=1,http-snapshot,80,https://support.amcrest.com/hc/en-us/article_attachments/360012029291/Amcrest_HTTP_API_3.2017.pdf
 Dahua,IPC-HDW2441T-S,sub,rtsp://{user}:{pass}@{ip}:{port}/cam/realmonitor?channel=1&subtype=1,rtsp,554,https://dahuawiki.com/Remote_Access/RTSP_via_VLC
@@ -143,6 +145,12 @@ Hikvision,DS-7608NI-I2/8P,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channel
 Hikvision,DS-7608NI-M2,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}01,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
 Hikvision,DS-7616NI-I2/16P,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}01,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
 Hikvision,DS-7616NI-I2/16P,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/{channel}02,rtsp,554,https://supportusa.hikvision.com/support/solutions/articles/17000129064-how-do-i-get-my-rtsp-stream-
+Hikvision,IPC-T262H-MU,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,cvkit field test 2026-12-09
+Hikvision,IPC-T262H-MU,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/102,rtsp,554,cvkit field test 2026-12-09
+Hikvision,IPC-T282H-MU,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,cvkit field test 2026-12-09
+Hikvision,IPC-T282H-MU,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/102,rtsp,554,cvkit field test 2026-12-09
+Hikvision,IPC-T289H-MU/SL,main,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/101,rtsp,554,cvkit field test 2026-12-09
+Hikvision,IPC-T289H-MU/SL,sub,rtsp://{user}:{pass}@{ip}:{port}/Streaming/Channels/102,rtsp,554,cvkit field test 2026-12-09
 i-PRO,All i-PRO H.265 cameras,mjpeg,http://{ip}/cgi-bin/mjpeg?stream=1,http-mjpeg,80,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
 i-PRO,All i-PRO H.265 cameras,snapshot,http://{ip}/cgi-bin/camera?resolution=640&stream=1,http-snapshot,80,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models
 i-PRO,"All i-PRO H.265 cameras (legacy, H.264 only)",main,rtsp://{user}:{pass}@{ip}:{port}/Src/MediaInput/h264/stream_1,rtsp,554,https://i-pro.com/products_and_solutions/en/media/documentation_file/command-interface-i-pro_h265models

@@ -3,3 +3,11 @@ tapo,C510W,,main,rtsp://{user}:{pass}@{ip}:554/stream1,h264 High,2304x1296,15,ON
 tapo,C510W,,sub,rtsp://{user}:{pass}@{ip}:554/stream2,h264 High,1280x720,15,ONVIF WS-Discovery (port 2020),2026-12-06
 hikvision,DS-2CD2386G2-I,V5.7.3 build 220112,main,rtsp://{user}:{pass}@{ip}:554/Streaming/Channels/101,h264 Main,3840x2160,25,SADP (UDP 37020),2026-12-06
 hikvision,DS-2CD2386G2-I,V5.7.3 build 220112,sub,rtsp://{user}:{pass}@{ip}:554/Streaming/Channels/102,h264 Main,640x360,25,SADP (UDP 37020),2026-12-06
+hikvision,IPC-T262H-MU,V5.7.0 build 240306,main,rtsp://{user}:{pass}@{ip}:554/Streaming/Channels/101,h264 Main,3200x1800,20,SADP (UDP 37020),2026-12-09
+hikvision,IPC-T262H-MU,V5.7.0 build 240306,sub,rtsp://{user}:{pass}@{ip}:554/Streaming/Channels/102,h264 Main,640x360,20,SADP (UDP 37020),2026-12-09
+hikvision,IPC-T282H-MU,V5.7.1 build 240306,main,rtsp://{user}:{pass}@{ip}:554/Streaming/Channels/101,h264 Main,3840x2160,12,SADP (UDP 37020),2026-12-09
+hikvision,IPC-T282H-MU,V5.7.1 build 240306,sub,rtsp://{user}:{pass}@{ip}:554/Streaming/Channels/102,h264 Main,640x360,12,SADP (UDP 37020),2026-12-09
+hikvision,IPC-T289H-MU/SL,V5.7.18 build 241112 / 250219,main,rtsp://{user}:{pass}@{ip}:554/Streaming/Channels/101,h264 Main,3840x2160,20,SADP (UDP 37020),2026-12-09
+hikvision,IPC-T289H-MU/SL,V5.7.18 build 241112 / 250219,sub,rtsp://{user}:{pass}@{ip}:554/Streaming/Channels/102,h264 Main,640x360,20,SADP (UDP 37020),2026-12-09
+dahua,DH-IPC-PDW3849-A180-AS-PV-ANZ,3.140.0000000.39.R build 2025-07-18,main,rtsp://{user}:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=0,h265 Main,4096x1860,20,DHDiscover (UDP 37810),2026-12-09
+dahua,DH-IPC-PDW3849-A180-AS-PV-ANZ,3.140.0000000.39.R build 2025-07-18,sub,rtsp://{user}:{pass}@{ip}:554/cam/realmonitor?channel=1&subtype=1,h265 Main,1200x536,20,DHDiscover (UDP 37810),2026-12-09
