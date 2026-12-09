@@ -8,7 +8,7 @@ and setup tools, and anyone building an NVR, Home Assistant integration or video
 | File | What |
 |---|---|
 | `data/brands.json` | 33 entries (31 brands, plus generic Xiongmai/XMEye modules and generic ONVIF paths). Placeholders: `{user} {pass} {ip} {port} {channel}`. |
-| `data/models.csv` | 375 rows: `brand, model, stream, url_pattern, protocol, port, source`. |
+| `data/models.csv` | 383 rows: `brand, model, stream, url_pattern, protocol, port, source`. |
 | `data/tested.csv` | Cameras we have connected to ourselves, with codec, resolution and frame rate as observed. |
 | `data/fragments/` | One JSON file per brand plus model CSVs. Edit these, then run `python3 tools/merge.py`. |
 
